@@ -73,6 +73,43 @@ const routes = [
         meta: { title: '聊天', requiresAuth: true }
       }
     ]
+  },
+  {
+    path: '/admin/login',
+    name: 'AdminLogin',
+    component: () => import('@/views/admin/Login.vue'),
+    meta: { title: '管理员登录' }
+  },
+  {
+    path: '/admin',
+    component: () => import('@/layouts/AdminLayout.vue'),
+    redirect: '/admin/dashboard',
+    children: [
+      {
+        path: 'dashboard',
+        name: 'Dashboard',
+        component: () => import('@/views/admin/Dashboard.vue'),
+        meta: { title: '数据概览' }
+      },
+      {
+        path: 'users',
+        name: 'UserManage',
+        component: () => import('@/views/admin/UserManage.vue'),
+        meta: { title: '用户管理' }
+      },
+      {
+        path: 'orders',
+        name: 'OrderManage',
+        component: () => import('@/views/admin/OrderManage.vue'),
+        meta: { title: '订单管理' }
+      },
+      {
+        path: 'withdraws',
+        name: 'WithdrawManage',
+        component: () => import('@/views/admin/WithdrawManage.vue'),
+        meta: { title: '提现管理' }
+      }
+    ]
   }
 ]
 
@@ -84,9 +121,20 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   document.title = to.meta.title ? `${to.meta.title} - 校园跑腿` : '校园跑腿互助平台'
   
-  const token = localStorage.getItem('token')
-  if (to.meta.requiresAuth && !token) {
-    next({ name: 'Login', query: { redirect: to.fullPath } })
+  if (to.path.startsWith('/admin') && to.path !== '/admin/login') {
+    const token = localStorage.getItem('adminToken')
+    if (!token) {
+      next({ path: '/admin/login' })
+    } else {
+      next()
+    }
+  } else if (to.meta.requiresAuth) {
+    const token = localStorage.getItem('token')
+    if (!token) {
+      next({ name: 'Login', query: { redirect: to.fullPath } })
+    } else {
+      next()
+    }
   } else {
     next()
   }
