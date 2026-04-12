@@ -59,6 +59,18 @@ const routes = [
         name: 'Wallet',
         component: () => import('@/views/wallet/Wallet.vue'),
         meta: { title: '我的钱包', requiresAuth: true }
+      },
+      {
+        path: 'address',
+        name: 'AddressList',
+        component: () => import('@/views/user/AddressList.vue'),
+        meta: { title: '我的地址', requiresAuth: true }
+      },
+      {
+        path: 'chat/:orderId',
+        name: 'ChatRoom',
+        component: () => import('@/views/chat/ChatRoom.vue'),
+        meta: { title: '聊天', requiresAuth: true }
       }
     ]
   }
