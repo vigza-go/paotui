@@ -1,0 +1,55 @@
+package com.campus.runner.api.controller;
+
+import com.campus.runner.common.result.Result;
+import com.campus.runner.service.dto.UserUpdateDTO;
+import com.campus.runner.service.service.UserService;
+import com.campus.runner.service.vo.UserVO;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@Tag(name = "用户管理", description = "用户信息管理接口")
+@RestController
+@RequestMapping("/api/user")
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @Operation(summary = "获取当前用户信息")
+    @GetMapping("/current")
+    public Result<UserVO> getCurrentUser() {
+        UserVO userVO = userService.getCurrentUser();
+        return Result.success(userVO);
+    }
+
+    @Operation(summary = "获取用户信息")
+    @GetMapping("/{userId}")
+    public Result<UserVO> getUserById(@PathVariable Long userId) {
+        UserVO userVO = userService.getUserById(userId);
+        return Result.success(userVO);
+    }
+
+    @Operation(summary = "更新用户信息")
+    @PutMapping
+    public Result<Void> updateUser(@Valid @RequestBody UserUpdateDTO updateDTO) {
+        userService.updateUser(updateDTO);
+        return Result.success();
+    }
+
+    @Operation(summary = "修改密码")
+    @PutMapping("/password")
+    public Result<Void> updatePassword(@RequestParam String oldPassword, @RequestParam String newPassword) {
+        userService.updatePassword(oldPassword, newPassword);
+        return Result.success();
+    }
+
+    @Operation(summary = "修改手机号")
+    @PutMapping("/phone")
+    public Result<Void> updatePhone(@RequestParam String phone, @RequestParam String code) {
+        userService.updatePhone(phone, code);
+        return Result.success();
+    }
+}

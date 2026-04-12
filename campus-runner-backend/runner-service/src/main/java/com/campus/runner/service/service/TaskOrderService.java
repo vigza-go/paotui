@@ -1,0 +1,34 @@
+package com.campus.runner.service.service;
+
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.campus.runner.service.dto.TaskCreateDTO;
+import com.campus.runner.service.dto.TaskQueryDTO;
+import com.campus.runner.service.entity.TaskOrder;
+import com.campus.runner.service.vo.TaskDetailVO;
+import com.campus.runner.service.vo.TaskListVO;
+
+public interface TaskOrderService extends IService<TaskOrder> {
+
+    Long createTask(TaskCreateDTO createDTO);
+
+    void cancelTask(Long taskId, String reason);
+
+    void acceptTask(Long taskId);
+
+    void updateTaskStatus(Long taskId, Integer status);
+
+    void pickupTask(Long taskId, String pickupImage);
+
+    void completeTask(Long taskId, String deliveryImage);
+
+    void confirmTask(Long taskId);
+
+    Page<TaskListVO> queryTaskList(TaskQueryDTO queryDTO);
+
+    TaskDetailVO getTaskDetail(Long taskId);
+
+    Page<TaskListVO> getMyPublishedTasks(Long userId, Integer status, Integer pageNum, Integer pageSize);
+
+    Page<TaskListVO> getMyAcceptedTasks(Long userId, Integer status, Integer pageNum, Integer pageSize);
+}
