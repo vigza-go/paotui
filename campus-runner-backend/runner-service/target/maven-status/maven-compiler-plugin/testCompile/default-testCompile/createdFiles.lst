@@ -1,4 +1,4 @@
-com/campus/runner/service/WalletServiceTest.class
-com/campus/runner/service/TaskOrderServiceTest.class
 com/campus/runner/service/UserServiceTest.class
 com/campus/runner/service/SensitiveWordServiceTest.class
+com/campus/runner/service/WalletServiceTest.class
+com/campus/runner/service/TaskOrderServiceTest.class
