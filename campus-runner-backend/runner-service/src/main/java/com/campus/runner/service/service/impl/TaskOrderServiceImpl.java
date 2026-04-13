@@ -8,7 +8,9 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.runner.common.constant.SystemConstant;
 import com.campus.runner.common.enums.OrderStatusEnum;
 import com.campus.runner.common.exception.BusinessException;
+import com.campus.runner.common.exception.OrderException;
 import com.campus.runner.common.utils.SnowflakeIdGenerator;
+import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.TaskCreateDTO;
 import com.campus.runner.service.dto.TaskQueryDTO;
 import com.campus.runner.service.entity.TaskCategory;
@@ -71,15 +73,15 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         TaskOrder order = getById(taskId);
         
         if (order == null) {
-            throw new BusinessException("任务不存在");
+            throw OrderException.notFound();
         }
         
         if (!order.getPublisherId().equals(userId)) {
-            throw new BusinessException("无权取消此任务");
+            throw OrderException.noPermission();
         }
         
         if (order.getStatus() != OrderStatusEnum.PENDING.getCode()) {
-            throw new BusinessException("当前状态无法取消");
+            throw OrderException.cannotCancel();
         }
         
         order.setStatus(OrderStatusEnum.CANCELLED.getCode());
@@ -97,15 +99,15 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         TaskOrder order = getById(taskId);
         
         if (order == null) {
-            throw new BusinessException("任务不存在");
+            throw OrderException.notFound();
         }
         
         if (order.getStatus() != OrderStatusEnum.PENDING.getCode()) {
-            throw new BusinessException("任务已被接单");
+            throw OrderException.alreadyAccepted();
         }
         
         if (order.getPublisherId().equals(userId)) {
-            throw new BusinessException("不能接自己发布的任务");
+            throw OrderException.cannotAcceptOwn();
         }
         
         order.setRunnerId(userId);
@@ -119,7 +121,7 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     public void updateTaskStatus(Long taskId, Integer status) {
         TaskOrder order = getById(taskId);
         if (order == null) {
-            throw new BusinessException("任务不存在");
+            throw OrderException.notFound();
         }
         order.setStatus(status);
         updateById(order);
@@ -132,15 +134,15 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         TaskOrder order = getById(taskId);
         
         if (order == null) {
-            throw new BusinessException("任务不存在");
+            throw OrderException.notFound();
         }
         
         if (!order.getRunnerId().equals(userId)) {
-            throw new BusinessException("无权操作此任务");
+            throw OrderException.noPermission();
         }
         
         if (order.getStatus() != OrderStatusEnum.ACCEPTED.getCode()) {
-            throw new BusinessException("当前状态无法取件");
+            throw OrderException.statusError();
         }
         
         order.setStatus(OrderStatusEnum.IN_PROGRESS.getCode());
@@ -159,15 +161,15 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         TaskOrder order = getById(taskId);
         
         if (order == null) {
-            throw new BusinessException("任务不存在");
+            throw OrderException.notFound();
         }
         
         if (!order.getRunnerId().equals(userId)) {
-            throw new BusinessException("无权操作此任务");
+            throw OrderException.noPermission();
         }
         
         if (order.getStatus() != OrderStatusEnum.IN_PROGRESS.getCode()) {
-            throw new BusinessException("当前状态无法完成");
+            throw OrderException.statusError();
         }
         
         order.setStatus(OrderStatusEnum.WAITING_CONFIRM.getCode());
@@ -186,15 +188,15 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         TaskOrder order = getById(taskId);
         
         if (order == null) {
-            throw new BusinessException("任务不存在");
+            throw OrderException.notFound();
         }
         
         if (!order.getPublisherId().equals(userId)) {
-            throw new BusinessException("无权操作此任务");
+            throw OrderException.noPermission();
         }
         
         if (order.getStatus() != OrderStatusEnum.WAITING_CONFIRM.getCode()) {
-            throw new BusinessException("当前状态无法确认");
+            throw OrderException.statusError();
         }
         
         order.setStatus(OrderStatusEnum.COMPLETED.getCode());
@@ -251,7 +253,7 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     public TaskDetailVO getTaskDetail(Long taskId) {
         TaskOrder order = getById(taskId);
         if (order == null) {
-            throw new BusinessException("任务不存在");
+            throw OrderException.notFound();
         }
         
         TaskDetailVO vo = new TaskDetailVO();
@@ -348,7 +350,11 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     }
 
     private Long getCurrentUserId() {
-        return 1L;
+        Long userId = UserContextHolder.getUserId();
+        if (userId == null) {
+            throw new BusinessException(401, "用户未登录");
+        }
+        return userId;
     }
 
     private TaskListVO convertToListVO(TaskOrder order) {

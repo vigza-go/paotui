@@ -3,6 +3,7 @@ package com.campus.runner.api.controller;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campus.runner.common.result.PageResult;
 import com.campus.runner.common.result.Result;
+import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.TaskCreateDTO;
 import com.campus.runner.service.dto.TaskQueryDTO;
 import com.campus.runner.service.service.TaskOrderService;
@@ -84,7 +85,7 @@ public class TaskController {
             @RequestParam(required = false) Integer status,
             @RequestParam(defaultValue = "1") Integer pageNum,
             @RequestParam(defaultValue = "10") Integer pageSize) {
-        Long userId = 1L;
+        Long userId = UserContextHolder.getUserId();
         Page<TaskListVO> page = taskOrderService.getMyPublishedTasks(userId, status, pageNum, pageSize);
         return Result.success(PageResult.of(page));
     }
@@ -95,7 +96,7 @@ public class TaskController {
             @RequestParam(required = false) Integer status,
             @RequestParam(defaultValue = "1") Integer pageNum,
             @RequestParam(defaultValue = "10") Integer pageSize) {
-        Long userId = 1L;
+        Long userId = UserContextHolder.getUserId();
         Page<TaskListVO> page = taskOrderService.getMyAcceptedTasks(userId, status, pageNum, pageSize);
         return Result.success(PageResult.of(page));
     }

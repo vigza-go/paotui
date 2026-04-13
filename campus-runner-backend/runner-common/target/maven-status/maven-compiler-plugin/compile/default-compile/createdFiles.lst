@@ -24,6 +24,7 @@ com/campus/runner/common/annotation/RequireRole.class
 com/campus/runner/common/constant/CacheConstant.class
 com/campus/runner/common/exception/GlobalExceptionHandler.class
 com/campus/runner/common/utils/SnowflakeIdGenerator.class
+com/campus/runner/common/utils/UserContextHolder.class
 com/campus/runner/common/filter/TraceIdFilter.class
 com/campus/runner/common/exception/WalletException.class
 com/campus/runner/common/config/WebSocketConfig.class
