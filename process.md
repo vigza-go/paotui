@@ -218,6 +218,18 @@ mysql -u root -p < database/schema.sql
 5. 添加404页面
 6. 优化路由守卫和权限控制
 
+### 第二轮优化 (2026-04-13)
+
+**后端优化:**
+1. 完善DTO校验注解（手机号格式、金额范围、长度限制等）
+2. 添加缓存常量类 `CacheConstant`
+3. 优化application.yml配置（Druid监控、Jackson配置、文件上传配置、日志格式）
+
+**单元测试:**
+1. 添加 `NewExceptionTest` - 测试新增异常类
+2. 添加 `DtoValidationTest` - 测试DTO校验注解
+3. 总计79个单元测试全部通过
+
 ---
 
 *最后更新时间: 2026-04-13*
