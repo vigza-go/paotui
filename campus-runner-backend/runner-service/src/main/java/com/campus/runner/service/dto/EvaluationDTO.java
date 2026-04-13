@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.util.List;
@@ -42,14 +43,17 @@ public class EvaluationDTO {
     private Integer qualityScore;
 
     @Schema(description = "评价标签")
+    @Size(max = 5, message = "评价标签不能超过5个")
     private List<String> tags;
 
     @Schema(description = "评价内容")
+    @Size(max = 200, message = "评价内容不能超过200个字符")
     private String content;
 
     @Schema(description = "评价图片")
+    @Size(max = 5, message = "评价图片不能超过5张")
     private List<String> images;
 
-    @Schema(description = "是否匿名")
+    @Schema(description = "是否匿名: 0-否 1-是")
     private Integer isAnonymous;
 }

@@ -1,8 +1,11 @@
 package com.campus.runner.service.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -13,6 +16,8 @@ public class WithdrawApplyDTO {
 
     @Schema(description = "提现金额")
     @NotNull(message = "提现金额不能为空")
+    @DecimalMin(value = "1.00", message = "最低提现金额为1元")
+    @DecimalMax(value = "5000.00", message = "单次提现金额不能超过5000元")
     private BigDecimal amount;
 
     @Schema(description = "真实姓名")

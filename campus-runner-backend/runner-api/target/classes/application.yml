@@ -25,6 +25,15 @@ spring:
       test-on-return: false
       pool-prepared-statements: true
       max-pool-prepared-statement-per-connection-size: 20
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: admin
+        login-password: admin123
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
   data:
     redis:
       host: localhost
@@ -42,6 +51,11 @@ spring:
     multipart:
       max-file-size: 10MB
       max-request-size: 20MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
 
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
@@ -59,6 +73,13 @@ mybatis-plus:
 jwt:
   secret: campus-runner-jwt-secret-key-must-be-at-least-256-bits-long
   expiration: 604800000
+  header: Authorization
+  prefix: "Bearer "
+
+file:
+  upload-path: /data/upload/
+  allowed-types: jpg,jpeg,png,gif,bmp,webp
+  max-size: 10485760
 
 knife4j:
   enable: true
@@ -69,3 +90,5 @@ logging:
   level:
     com.campus.runner: debug
     org.springframework: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId}] %-5level %logger{50} - %msg%n"
