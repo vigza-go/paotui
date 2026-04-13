@@ -12,8 +12,6 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
-import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "聊天管理", description = "即时聊天相关接口")
@@ -24,9 +22,6 @@ public class ChatController {
     @Autowired
     private ChatService chatService;
 
-    @Autowired
-    private SimpMessagingTemplate messagingTemplate;
-
     @Operation(summary = "获取或创建会话")
     @GetMapping("/session/{orderId}")
     public Result<?> getOrCreateSession(@PathVariable Long orderId) {
@@ -35,14 +30,8 @@ public class ChatController {
 
     @Operation(summary = "发送消息(WebSocket)")
     @MessageMapping("/chat.sendMessage")
-    public void sendMessage(@Payload ChatMessageDTO messageDTO, SimpMessageHeaderAccessor headerAccessor) {
+    public void sendMessage(@Payload ChatMessageDTO messageDTO) {
         chatService.sendMessage(messageDTO);
-        
-        messagingTemplate.convertAndSendToUser(
-                messageDTO.getReceiverId().toString(),
-                "/queue/messages",
-                messageDTO
-        );
     }
 
     @Operation(summary = "发送消息(HTTP)")

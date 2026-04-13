@@ -57,7 +57,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { getOrderList } getCategories } from '@/api/admin'
+import { getOrderList } from '@/api/admin'
 import { ElMessage } from 'element-plus'
 
 const loading = ref(false)

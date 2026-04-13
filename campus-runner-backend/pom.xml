@@ -37,7 +37,7 @@
         <minio.version>8.5.7</minio.version>
         <aliyun-oss.version>3.17.4</aliyun-oss.version>
         <weixin-java.version>4.6.0</weixin-java.version>
-        <alipay-sdk.version>4.39.0.ALL</alipay-sdk.version>
+        <alipay-sdk.version>4.38.10.ALL</alipay-sdk.version>
     </properties>
 
     <dependencyManagement>

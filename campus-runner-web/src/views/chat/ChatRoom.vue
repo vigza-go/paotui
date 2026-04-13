@@ -92,7 +92,7 @@ const sendMessage = async () => {
     content: inputMessage.value
   }
   
-  await sendHttpMessage(messageDTO)
+  await sendMessage(messageDTO)
   inputMessage.value = ''
   loadMessages()
 }
@@ -120,7 +120,7 @@ const handleImageUpload = async (options) => {
     mediaUrl: URL.createObjectURL(options.file)
   }
   
-  await sendHttpMessage(messageDTO)
+  await sendMessage(messageDTO)
   loadMessages()
 }
 
