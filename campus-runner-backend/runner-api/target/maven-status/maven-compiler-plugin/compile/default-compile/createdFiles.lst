@@ -1,4 +1,5 @@
 com/campus/runner/api/controller/AddressController.class
+com/campus/runner/api/controller/FileController.class
 com/campus/runner/api/ApiApplication.class
 com/campus/runner/api/controller/EvaluationController.class
 com/campus/runner/api/controller/AuthController.class

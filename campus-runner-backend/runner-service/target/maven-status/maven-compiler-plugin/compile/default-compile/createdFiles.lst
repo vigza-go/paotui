@@ -1,4 +1,5 @@
 com/campus/runner/service/entity/Evaluation.class
+com/campus/runner/service/service/impl/LocalFileServiceImpl.class
 com/campus/runner/service/vo/LoginVO.class
 com/campus/runner/service/entity/ChatSession.class
 com/campus/runner/service/entity/ChatMessage.class
@@ -47,6 +48,7 @@ com/campus/runner/service/dto/ChatMessageDTO.class
 com/campus/runner/service/service/EvaluationService.class
 com/campus/runner/service/service/WalletService.class
 com/campus/runner/service/dto/LoginDTO.class
+com/campus/runner/service/service/FileService.class
 com/campus/runner/service/mapper/ChatSessionMapper.class
 com/campus/runner/service/mapper/EvaluationMapper.class
 com/campus/runner/service/entity/SensitiveWord.class

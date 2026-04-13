@@ -37,6 +37,7 @@
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/mapper/WithdrawApplyMapper.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/ChatService.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/EvaluationService.java
+/home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/FileService.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/SensitiveWordService.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/TaskOrderService.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/UserAddressService.java
@@ -44,6 +45,7 @@
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/WalletService.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/impl/ChatServiceImpl.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/impl/EvaluationServiceImpl.java
+/home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/impl/LocalFileServiceImpl.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/impl/SensitiveWordServiceImpl.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/impl/TaskOrderServiceImpl.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-service/src/main/java/com/campus/runner/service/service/impl/UserAddressServiceImpl.java

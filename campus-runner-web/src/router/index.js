@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { setupPermissionGuard, setupAdminPermissionGuard } from '@/utils/permission'
 
 const routes = [
   {
@@ -28,7 +29,7 @@ const routes = [
         path: 'task/create',
         name: 'TaskCreate',
         component: () => import('@/views/task/TaskCreate.vue'),
-        meta: { title: '发布任务', requiresAuth: true }
+        meta: { title: '发布任务', requiresAuth: true, requireVerified: true }
       },
       {
         path: 'task/:id',
@@ -46,7 +47,7 @@ const routes = [
         path: 'my/accepted',
         name: 'MyAccepted',
         component: () => import('@/views/task/MyAccepted.vue'),
-        meta: { title: '我接的任务', requiresAuth: true }
+        meta: { title: '我接的任务', requiresAuth: true, requireVerified: true }
       },
       {
         path: 'user',
@@ -84,6 +85,7 @@ const routes = [
     path: '/admin',
     component: () => import('@/layouts/AdminLayout.vue'),
     redirect: '/admin/dashboard',
+    meta: { requiresAdmin: true },
     children: [
       {
         path: 'dashboard',
@@ -110,6 +112,12 @@ const routes = [
         meta: { title: '提现管理' }
       }
     ]
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('@/views/error/NotFound.vue'),
+    meta: { title: '页面不存在' }
   }
 ]
 
@@ -118,26 +126,7 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to, from, next) => {
-  document.title = to.meta.title ? `${to.meta.title} - 校园跑腿` : '校园跑腿互助平台'
-  
-  if (to.path.startsWith('/admin') && to.path !== '/admin/login') {
-    const token = localStorage.getItem('adminToken')
-    if (!token) {
-      next({ path: '/admin/login' })
-    } else {
-      next()
-    }
-  } else if (to.meta.requiresAuth) {
-    const token = localStorage.getItem('token')
-    if (!token) {
-      next({ name: 'Login', query: { redirect: to.fullPath } })
-    } else {
-      next()
-    }
-  } else {
-    next()
-  }
-})
+setupPermissionGuard(router)
+setupAdminPermissionGuard(router)
 
 export default router
