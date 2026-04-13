@@ -230,6 +230,18 @@ mysql -u root -p < database/schema.sql
 2. 添加 `DtoValidationTest` - 测试DTO校验注解
 3. 总计79个单元测试全部通过
 
+### 第三轮优化 (2026-04-13)
+
+**新增工具类:**
+1. 添加 `UserContextHolder` - 用户上下文工具类（ThreadLocal存储用户ID和IP）
+
+**代码重构:**
+1. 认证拦截器设置用户ID到ThreadLocal，请求结束后清除
+2. 认证拦截器获取客户端真实IP（支持代理）
+3. `TaskOrderServiceImpl` 使用 `UserContextHolder` 获取当前用户
+4. `TaskOrderServiceImpl` 使用 `OrderException` 替换 `BusinessException`
+5. `TaskController` 使用 `UserContextHolder` 获取当前用户
+
 ---
 
 *最后更新时间: 2026-04-13*
