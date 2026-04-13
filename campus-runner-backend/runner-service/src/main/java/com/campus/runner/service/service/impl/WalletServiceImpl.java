@@ -29,6 +29,9 @@ import java.util.stream.Collectors;
 public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> implements WalletService {
 
     @Autowired
+    private WalletMapper walletMapper;
+
+    @Autowired
     private TransactionRecordMapper transactionRecordMapper;
 
     @Autowired
@@ -182,9 +185,9 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     }
 
     private Wallet getWalletByUserId(Long userId) {
-        Wallet wallet = lambdaQuery()
-                .eq(Wallet::getUserId, userId)
-                .one();
+        LambdaQueryWrapper<Wallet> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Wallet::getUserId, userId);
+        Wallet wallet = walletMapper.selectOne(wrapper);
         
         if (wallet == null) {
             wallet = new Wallet();
@@ -194,7 +197,7 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
             wallet.setTotalIncome(BigDecimal.ZERO);
             wallet.setTotalWithdraw(BigDecimal.ZERO);
             wallet.setVersion(0);
-            save(wallet);
+            walletMapper.insert(wallet);
         }
         
         return wallet;
