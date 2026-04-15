@@ -1,0 +1,91 @@
+nohup: ignoring input
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2026-04-15 22:38:34.935 [main] [] INFO  com.campus.runner.api.ApiApplication - Starting ApiApplication using Java 17.0.9 with PID 63545 (/home/vigza/桌面/test/new/campus-runner-backend/runner-api/target/runner-api-1.0.0.jar started by vigza in /home/vigza/桌面/test/new/campus-runner-backend/runner-api)
+2026-04-15 22:38:34.938 [main] [] DEBUG com.campus.runner.api.ApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-04-15 22:38:34.939 [main] [] INFO  com.campus.runner.api.ApiApplication - The following 1 profile is active: "dev"
+2026-04-15 22:38:36.332 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-15 22:38:36.335 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-15 22:38:36.364 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 13 ms. Found 0 Redis repository interfaces.
+2026-04-15 22:38:37.492 [main] [] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-04-15 22:38:37.510 [main] [] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-15 22:38:37.511 [main] [] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-04-15 22:38:37.592 [main] [] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-15 22:38:37.594 [main] [] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2559 ms
+2026-04-15 22:38:37.733 [main] [] DEBUG com.campus.runner.common.filter.TraceIdFilter - Filter 'traceIdFilter' configured for use
+2026-04-15 22:38:37.818 [main] [] INFO  c.a.d.s.b.a.DruidDataSourceAutoConfigure - Init DruidDataSource
+2026-04-15 22:38:38.196 [main] [] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} inited
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Initialization Sequence datacenterId:1 workerId:8
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7474196] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+==>  Preparing: SELECT id,word,type,replacement,status,create_time,update_time,deleted FROM sensitive_word WHERE deleted=0 AND (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: id, word, type, replacement, status, create_time, update_time, deleted
+<==        Row: 1, 代考, 1, null, 1, 2026-04-15 22:38:22, 2026-04-15 22:38:22, 0
+<==        Row: 2, 代课, 1, null, 1, 2026-04-15 22:38:22, 2026-04-15 22:38:22, 0
+<==        Row: 3, 代写作业, 1, null, 1, 2026-04-15 22:38:22, 2026-04-15 22:38:22, 0
+<==        Row: 4, 作弊, 1, null, 1, 2026-04-15 22:38:22, 2026-04-15 22:38:22, 0
+<==        Row: 5, 枪手, 1, null, 1, 2026-04-15 22:38:22, 2026-04-15 22:38:22, 0
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7474196]
+2026-04-15 22:38:41.164 [main] [] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-04-15 22:38:41.166 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - Starting...
+2026-04-15 22:38:41.167 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@49482761]]
+2026-04-15 22:38:41.167 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - Started.
+2026-04-15 22:38:41.178 [main] [] INFO  com.campus.runner.api.ApiApplication - Started ApiApplication in 6.944 seconds (process running for 7.698)
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4496ad7f] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4dbd75cb] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T22:38:41.190375813(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:08:41.190375863(LocalDateTime)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4496ad7f]
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4dbd75cb]
+2026-04-15 22:39:32.576 [http-nio-8080-exec-1] [] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-15 22:39:32.576 [http-nio-8080-exec-1] [] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-04-15 22:39:32.580 [http-nio-8080-exec-1] [] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2026-04-15 22:39:34.093 [http-nio-8080-exec-2] [15e068c0be6e4bc2] INFO  com.campus.runner.common.aspect.LogAspect - [15e068c0be6e4bc2] 请求开始 => IP: 127.0.0.1, 方法: GET /api/task/list, 类: TaskController, 方法: queryTaskList, 参数: {"pageNum":1,"pageSize":10}
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ca3cf2c] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM task_order WHERE deleted = 0 AND (status = ?)
+==> Parameters: 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ca3cf2c]
+2026-04-15 22:39:34.190 [http-nio-8080-exec-2] [15e068c0be6e4bc2] INFO  com.campus.runner.common.aspect.LogAspect - [15e068c0be6e4bc2] 请求结束 => 耗时: 177ms, 结果: {"code":200,"message":"操作成功","data":{"pageNum":1,"pageSize":10,"totalPage":0,"total":0,"list":[]},"timestamp":1776263974187}
+2026-04-15 22:39:41.141 [MessageBroker-3] [] INFO  o.s.web.socket.config.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 5, active threads = 1, queued tasks = 2, completed tasks = 2]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@672bbed9] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@415876fb] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T22:39:41.177409586(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:09:41.177605351(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@672bbed9]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@415876fb]
