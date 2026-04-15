@@ -242,6 +242,19 @@ mysql -u root -p < database/schema.sql
 4. `TaskOrderServiceImpl` 使用 `OrderException` 替换 `BusinessException`
 5. `TaskController` 使用 `UserContextHolder` 获取当前用户
 
+### 第四轮修复 (2026-04-15)
+
+**启动问题修复:**
+1. 移除Redisson依赖，使用原生Redis
+2. 修复ApiApplication排除类错误
+3. 修复sensitive_word表缺少deleted字段
+4. 更新docker-compose移除Redis密码配置
+
+**验证结果:**
+- 后端服务成功启动在端口8080
+- Swagger文档可访问: http://localhost:8080/doc.html
+- API接口正常响应
+
 ---
 
-*最后更新时间: 2026-04-13*
+*最后更新时间: 2026-04-15*
