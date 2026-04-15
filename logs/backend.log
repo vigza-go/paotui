@@ -89,3 +89,209 @@ JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed 
 <==      Total: 0
 Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@672bbed9]
 Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@415876fb]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5aa38598] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1a812664] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 0(Integer), 2026-04-15T22:10:41.177507071(LocalDateTime)
+==> Parameters: 3(Integer), 2026-04-14T22:40:41.177223437(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1a812664]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5aa38598]
+2026-04-15 22:40:48.462 [http-nio-8080-exec-7] [08583f0770be4fa6] ERROR c.c.runner.common.exception.GlobalExceptionHandler - 系统异常: No static resource @vite/client.
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource @vite/client.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at com.alibaba.druid.support.jakarta.WebStatFilter.doFilter(WebStatFilter.java:113)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at com.campus.runner.common.filter.TraceIdFilter.doFilterInternal(TraceIdFilter.java:37)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-04-15 22:40:49.132 [http-nio-8080-exec-5] [739a89c524dd409c] INFO  org.springdoc.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 633 ms
+2026-04-15 22:41:15.661 [http-nio-8080-exec-9] [a4c5bd4c5387455b] ERROR c.c.runner.common.exception.GlobalExceptionHandler - 系统异常: No static resource api/chat/session.
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/chat/session.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at com.alibaba.druid.support.jakarta.WebStatFilter.doFilter(WebStatFilter.java:113)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at com.campus.runner.common.filter.TraceIdFilter.doFilterInternal(TraceIdFilter.java:37)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@22c41aec] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49e10bb7] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 0(Integer), 2026-04-15T22:11:41.177612677(LocalDateTime)
+==> Parameters: 3(Integer), 2026-04-14T22:41:41.177402296(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@22c41aec]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49e10bb7]
+2026-04-15 22:42:40.771 [http-nio-8080-exec-1] [54396fb51ee247a9] INFO  com.campus.runner.common.aspect.LogAspect - [54396fb51ee247a9] 请求开始 => IP: 127.0.0.1, 方法: GET /api/task/list, 类: TaskController, 方法: queryTaskList, 参数: {"pageNum":1,"pageSize":10}
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@184bea5b] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM task_order WHERE deleted = 0 AND (status = ?)
+==> Parameters: 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@184bea5b]
+2026-04-15 22:42:40.784 [http-nio-8080-exec-1] [54396fb51ee247a9] INFO  com.campus.runner.common.aspect.LogAspect - [54396fb51ee247a9] 请求结束 => 耗时: 13ms, 结果: {"code":200,"message":"操作成功","data":{"pageNum":1,"pageSize":10,"totalPage":0,"total":0,"list":[]},"timestamp":1776264160783}
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@48feb938] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@258367c3] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T22:42:41.177304221(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:12:41.177538836(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@48feb938]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@258367c3]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@15597a87] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44ce4b09] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 0(Integer), 2026-04-15T22:13:41.177566223(LocalDateTime)
+==> Parameters: 3(Integer), 2026-04-14T22:43:41.177267220(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@15597a87]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44ce4b09]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@133f4e83] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d355d5b] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T22:44:41.177306072(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:14:41.177489345(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d355d5b]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@133f4e83]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@10e0bcb0] was not registered for synchronization because synchronization is not active
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27d435da] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T22:45:41.177218517(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:15:41.177521417(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@10e0bcb0]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27d435da]

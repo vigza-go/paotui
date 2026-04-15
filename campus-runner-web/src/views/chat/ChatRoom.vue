@@ -48,7 +48,7 @@
 import { ref, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getTaskDetail } from '@/api/task'
-import { getOrCreateSession, getMessageHistory, sendHttpMessage } from '@/api/chat'
+import { getOrCreateSession, getMessageHistory, sendMessage as sendChatMessage } from '@/api/chat'
 import { ElMessage } from 'element-plus'
 import { Picture } from '@element-plus/icons-vue'
 import dayjs from 'dayjs'
@@ -92,7 +92,7 @@ const sendMessage = async () => {
     content: inputMessage.value
   }
   
-  await sendMessage(messageDTO)
+  await sendChatMessage(messageDTO)
   inputMessage.value = ''
   loadMessages()
 }
@@ -120,7 +120,7 @@ const handleImageUpload = async (options) => {
     mediaUrl: URL.createObjectURL(options.file)
   }
   
-  await sendMessage(messageDTO)
+  await sendChatMessage(messageDTO)
   loadMessages()
 }
 
