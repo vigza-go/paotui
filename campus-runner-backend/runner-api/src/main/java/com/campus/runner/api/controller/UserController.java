@@ -1,5 +1,6 @@
 package com.campus.runner.api.controller;
 
+import com.campus.runner.common.annotation.RequireLogin;
 import com.campus.runner.common.result.Result;
 import com.campus.runner.service.dto.UserUpdateDTO;
 import com.campus.runner.service.service.UserService;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "用户管理", description = "用户信息管理接口")
 @RestController
 @RequestMapping("/api/user")
+@RequireLogin
 public class UserController {
 
     @Autowired
@@ -41,14 +43,16 @@ public class UserController {
 
     @Operation(summary = "修改密码")
     @PutMapping("/password")
-    public Result<Void> updatePassword(@RequestParam String oldPassword, @RequestParam String newPassword) {
+    public Result<Void> updatePassword(@RequestParam("oldPassword") String oldPassword, 
+                                        @RequestParam("newPassword") String newPassword) {
         userService.updatePassword(oldPassword, newPassword);
         return Result.success();
     }
 
     @Operation(summary = "修改手机号")
     @PutMapping("/phone")
-    public Result<Void> updatePhone(@RequestParam String phone, @RequestParam String code) {
+    public Result<Void> updatePhone(@RequestParam("phone") String phone, 
+                                     @RequestParam("code") String code) {
         userService.updatePhone(phone, code);
         return Result.success();
     }

@@ -32,7 +32,7 @@ public class FileController {
 
     @Operation(summary = "删除文件")
     @DeleteMapping
-    public Result<Void> deleteFile(@RequestParam String fileUrl) {
+    public Result<Void> deleteFile(@RequestParam("fileUrl") String fileUrl) {
         fileService.deleteFile(fileUrl);
         return Result.success();
     }

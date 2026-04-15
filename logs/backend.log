@@ -8,29 +8,29 @@ nohup: ignoring input
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v3.2.0)
 
-2026-04-15 22:38:34.935 [main] [] INFO  com.campus.runner.api.ApiApplication - Starting ApiApplication using Java 17.0.9 with PID 63545 (/home/vigza/桌面/test/new/campus-runner-backend/runner-api/target/runner-api-1.0.0.jar started by vigza in /home/vigza/桌面/test/new/campus-runner-backend/runner-api)
-2026-04-15 22:38:34.938 [main] [] DEBUG com.campus.runner.api.ApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
-2026-04-15 22:38:34.939 [main] [] INFO  com.campus.runner.api.ApiApplication - The following 1 profile is active: "dev"
-2026-04-15 22:38:36.332 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-15 22:38:36.335 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2026-04-15 22:38:36.364 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 13 ms. Found 0 Redis repository interfaces.
-2026-04-15 22:38:37.492 [main] [] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-04-15 22:38:37.510 [main] [] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
-2026-04-15 22:38:37.511 [main] [] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
-2026-04-15 22:38:37.592 [main] [] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-04-15 22:38:37.594 [main] [] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2559 ms
-2026-04-15 22:38:37.733 [main] [] DEBUG com.campus.runner.common.filter.TraceIdFilter - Filter 'traceIdFilter' configured for use
-2026-04-15 22:38:37.818 [main] [] INFO  c.a.d.s.b.a.DruidDataSourceAutoConfigure - Init DruidDataSource
-2026-04-15 22:38:38.196 [main] [] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} inited
+2026-04-15 23:03:57.373 [main] [] INFO  com.campus.runner.api.ApiApplication - Starting ApiApplication using Java 17.0.9 with PID 210329 (/home/vigza/桌面/test/new/campus-runner-backend/runner-api/target/runner-api-1.0.0.jar started by vigza in /home/vigza/桌面/test/new/campus-runner-backend/runner-api)
+2026-04-15 23:03:57.375 [main] [] DEBUG com.campus.runner.api.ApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-04-15 23:03:57.376 [main] [] INFO  com.campus.runner.api.ApiApplication - The following 1 profile is active: "dev"
+2026-04-15 23:03:58.557 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-15 23:03:58.559 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-15 23:03:58.588 [main] [] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 0 Redis repository interfaces.
+2026-04-15 23:03:59.530 [main] [] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-04-15 23:03:59.545 [main] [] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-15 23:03:59.545 [main] [] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-04-15 23:03:59.602 [main] [] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-15 23:03:59.604 [main] [] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2149 ms
+2026-04-15 23:03:59.748 [main] [] DEBUG com.campus.runner.common.filter.TraceIdFilter - Filter 'traceIdFilter' configured for use
+2026-04-15 23:03:59.835 [main] [] INFO  c.a.d.s.b.a.DruidDataSourceAutoConfigure - Init DruidDataSource
+2026-04-15 23:04:00.144 [main] [] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} inited
 Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
-Initialization Sequence datacenterId:1 workerId:8
+Initialization Sequence datacenterId:1 workerId:26
  _ _   |_  _ _|_. ___ _ |    _ 
 | | |\/|_)(_| | |_\  |_)||_|_\ 
      /               |         
                         3.5.5 
 Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7474196] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42db955e] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
 ==>  Preparing: SELECT id,word,type,replacement,status,create_time,update_time,deleted FROM sensitive_word WHERE deleted=0 AND (status = ?)
 ==> Parameters: 1(Integer)
 <==    Columns: id, word, type, replacement, status, create_time, update_time, deleted
@@ -40,258 +40,140 @@ JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed 
 <==        Row: 4, 作弊, 1, null, 1, 2026-04-15 22:38:22, 2026-04-15 22:38:22, 0
 <==        Row: 5, 枪手, 1, null, 1, 2026-04-15 22:38:22, 2026-04-15 22:38:22, 0
 <==      Total: 5
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7474196]
-2026-04-15 22:38:41.164 [main] [] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
-2026-04-15 22:38:41.166 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - Starting...
-2026-04-15 22:38:41.167 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@49482761]]
-2026-04-15 22:38:41.167 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - Started.
-2026-04-15 22:38:41.178 [main] [] INFO  com.campus.runner.api.ApiApplication - Started ApiApplication in 6.944 seconds (process running for 7.698)
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42db955e]
+2026-04-15 23:04:03.056 [main] [] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-04-15 23:04:03.058 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - Starting...
+2026-04-15 23:04:03.059 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@7ca7bddd]]
+2026-04-15 23:04:03.059 [main] [] INFO  o.s.m.simp.broker.SimpleBrokerMessageHandler - Started.
+2026-04-15 23:04:03.070 [main] [] INFO  com.campus.runner.api.ApiApplication - Started ApiApplication in 6.256 seconds (process running for 6.819)
 Creating a new SqlSession
 Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4496ad7f] was not registered for synchronization because synchronization is not active
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4dbd75cb] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@230ddcce] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9f5a2d0] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
 ==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
-==> Parameters: 3(Integer), 2026-04-14T22:38:41.190375813(LocalDateTime)
-==> Parameters: 0(Integer), 2026-04-15T22:08:41.190375863(LocalDateTime)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 0(Integer), 2026-04-15T22:34:03.077854993(LocalDateTime)
+==> Parameters: 3(Integer), 2026-04-14T23:04:03.077855073(LocalDateTime)
 <==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4496ad7f]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@230ddcce]
 <==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4dbd75cb]
-2026-04-15 22:39:32.576 [http-nio-8080-exec-1] [] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-04-15 22:39:32.576 [http-nio-8080-exec-1] [] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-04-15 22:39:32.580 [http-nio-8080-exec-1] [] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 3 ms
-2026-04-15 22:39:34.093 [http-nio-8080-exec-2] [15e068c0be6e4bc2] INFO  com.campus.runner.common.aspect.LogAspect - [15e068c0be6e4bc2] 请求开始 => IP: 127.0.0.1, 方法: GET /api/task/list, 类: TaskController, 方法: queryTaskList, 参数: {"pageNum":1,"pageSize":10}
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9f5a2d0]
+2026-04-15 23:04:46.615 [http-nio-8080-exec-1] [] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-15 23:04:46.616 [http-nio-8080-exec-1] [] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-04-15 23:04:46.617 [http-nio-8080-exec-1] [] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-04-15 23:04:46.845 [http-nio-8080-exec-1] [8c12abb267ca412a] INFO  com.campus.runner.common.aspect.LogAspect - [8c12abb267ca412a] 请求开始 => IP: 127.0.0.1, 方法: POST /api/auth/login, 类: AuthController, 方法: login, 参数: {"phone":"13800138001","password":"Test123456","loginType":"password"}
 Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ca3cf2c] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-==>  Preparing: SELECT COUNT(*) AS total FROM task_order WHERE deleted = 0 AND (status = ?)
-==> Parameters: 0(Integer)
-<==    Columns: total
-<==        Row: 0
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57c26bfc] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,user_no,real_name,nickname,avatar,phone,email,password,user_type,gender,auth_status,credit_score,credit_level,status,wechat_openid,wechat_unionid,last_login_time,last_login_ip,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (phone = ?)
+==> Parameters: 13800138001(String)
+<==    Columns: id, user_no, real_name, nickname, avatar, phone, email, password, user_type, gender, auth_status, credit_score, credit_level, status, wechat_openid, wechat_unionid, last_login_time, last_login_ip, create_time, update_time, deleted
+<==        Row: 1, 2020001, 测试用户, 测试用户, null, 13800138001, null, $2a$10$xgywc0fJjHK.XtBb1gH95OW8xn39jiJWopPgQMDe7bsPAmgjwPhii, 1, 0, 0, 100, 1, 1, null, null, 2026-04-15 23:00:32, null, 2026-04-15 22:59:52, 2026-04-15 23:00:32, 0
 <==      Total: 1
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ca3cf2c]
-2026-04-15 22:39:34.190 [http-nio-8080-exec-2] [15e068c0be6e4bc2] INFO  com.campus.runner.common.aspect.LogAspect - [15e068c0be6e4bc2] 请求结束 => 耗时: 177ms, 结果: {"code":200,"message":"操作成功","data":{"pageNum":1,"pageSize":10,"totalPage":0,"total":0,"list":[]},"timestamp":1776263974187}
-2026-04-15 22:39:41.141 [MessageBroker-3] [] INFO  o.s.web.socket.config.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 5, active threads = 1, queued tasks = 2, completed tasks = 2]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57c26bfc]
 Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@50709082] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: UPDATE sys_user SET last_login_time=?, update_time=? WHERE id=? AND deleted=0
+==> Parameters: 2026-04-15T23:04:46.939000718(LocalDateTime), 2026-04-15T23:04:46.944392740(LocalDateTime), 1(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@50709082]
+2026-04-15 23:04:47.355 [http-nio-8080-exec-1] [8c12abb267ca412a] INFO  com.campus.runner.common.aspect.LogAspect - [8c12abb267ca412a] 请求结束 => 耗时: 566ms, 结果: {"code":200,"message":"操作成功","data":{"token":"eyJhbGciOiJIUzM4NCJ9.eyJ1c2VyVHlwZSI6MSwidXNlcklkIjoxLCJ1c2VybmFtZSI6IjEzODAwMTM4MDAxIiwiaWF0IjoxNzc2MjY1NDg2LCJleHAiOjE3NzY4NzAyODZ9.sGFATUYlFAIMZYB-OlEBURPuJw4r8BBc3bFD_cnjAiNuAPGtzZEOUzsoIAFTp02t","userId":1,"nickname":"测试用户","phone":"13800138001","authStatus":0},"timestamp":1776265487351}
+2026-04-15 23:04:55.724 [http-nio-8080-exec-3] [b444d0477dee4020] INFO  com.campus.runner.common.aspect.LogAspect - [b444d0477dee4020] 请求开始 => IP: 127.0.0.1, 方法: GET /api/user/current, 类: UserController, 方法: getCurrentUser, 参数: 无
 Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@672bbed9] was not registered for synchronization because synchronization is not active
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@415876fb] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
-==> Parameters: 3(Integer), 2026-04-14T22:39:41.177409586(LocalDateTime)
-==> Parameters: 0(Integer), 2026-04-15T22:09:41.177605351(LocalDateTime)
-<==      Total: 0
-<==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@672bbed9]
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@415876fb]
-Creating a new SqlSession
-Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5aa38598] was not registered for synchronization because synchronization is not active
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1a812664] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
-==> Parameters: 0(Integer), 2026-04-15T22:10:41.177507071(LocalDateTime)
-==> Parameters: 3(Integer), 2026-04-14T22:40:41.177223437(LocalDateTime)
-<==      Total: 0
-<==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1a812664]
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5aa38598]
-2026-04-15 22:40:48.462 [http-nio-8080-exec-7] [08583f0770be4fa6] ERROR c.c.runner.common.exception.GlobalExceptionHandler - 系统异常: No static resource @vite/client.
-org.springframework.web.servlet.resource.NoResourceFoundException: No static resource @vite/client.
-	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
-	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at com.alibaba.druid.support.jakarta.WebStatFilter.doFilter(WebStatFilter.java:113)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at com.campus.runner.common.filter.TraceIdFilter.doFilterInternal(TraceIdFilter.java:37)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-2026-04-15 22:40:49.132 [http-nio-8080-exec-5] [739a89c524dd409c] INFO  org.springdoc.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 633 ms
-2026-04-15 22:41:15.661 [http-nio-8080-exec-9] [a4c5bd4c5387455b] ERROR c.c.runner.common.exception.GlobalExceptionHandler - 系统异常: No static resource api/chat/session.
-org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/chat/session.
-	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
-	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at com.alibaba.druid.support.jakarta.WebStatFilter.doFilter(WebStatFilter.java:113)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at com.campus.runner.common.filter.TraceIdFilter.doFilterInternal(TraceIdFilter.java:37)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Creating a new SqlSession
-Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@22c41aec] was not registered for synchronization because synchronization is not active
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49e10bb7] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
-==> Parameters: 0(Integer), 2026-04-15T22:11:41.177612677(LocalDateTime)
-==> Parameters: 3(Integer), 2026-04-14T22:41:41.177402296(LocalDateTime)
-<==      Total: 0
-<==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@22c41aec]
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49e10bb7]
-2026-04-15 22:42:40.771 [http-nio-8080-exec-1] [54396fb51ee247a9] INFO  com.campus.runner.common.aspect.LogAspect - [54396fb51ee247a9] 请求开始 => IP: 127.0.0.1, 方法: GET /api/task/list, 类: TaskController, 方法: queryTaskList, 参数: {"pageNum":1,"pageSize":10}
-Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@184bea5b] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-==>  Preparing: SELECT COUNT(*) AS total FROM task_order WHERE deleted = 0 AND (status = ?)
-==> Parameters: 0(Integer)
-<==    Columns: total
-<==        Row: 0
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e87749b] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,user_no,real_name,nickname,avatar,phone,email,password,user_type,gender,auth_status,credit_score,credit_level,status,wechat_openid,wechat_unionid,last_login_time,last_login_ip,create_time,update_time,deleted FROM sys_user WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, user_no, real_name, nickname, avatar, phone, email, password, user_type, gender, auth_status, credit_score, credit_level, status, wechat_openid, wechat_unionid, last_login_time, last_login_ip, create_time, update_time, deleted
+<==        Row: 1, 2020001, 测试用户, 测试用户, null, 13800138001, null, $2a$10$xgywc0fJjHK.XtBb1gH95OW8xn39jiJWopPgQMDe7bsPAmgjwPhii, 1, 0, 0, 100, 1, 1, null, null, 2026-04-15 23:04:47, null, 2026-04-15 22:59:52, 2026-04-15 23:04:47, 0
 <==      Total: 1
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@184bea5b]
-2026-04-15 22:42:40.784 [http-nio-8080-exec-1] [54396fb51ee247a9] INFO  com.campus.runner.common.aspect.LogAspect - [54396fb51ee247a9] 请求结束 => 耗时: 13ms, 结果: {"code":200,"message":"操作成功","data":{"pageNum":1,"pageSize":10,"totalPage":0,"total":0,"list":[]},"timestamp":1776264160783}
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e87749b]
+2026-04-15 23:04:55.737 [http-nio-8080-exec-3] [b444d0477dee4020] INFO  com.campus.runner.common.aspect.LogAspect - [b444d0477dee4020] 请求结束 => 耗时: 12ms, 结果: {"code":200,"message":"操作成功","data":{"id":1,"userNo":"2020001","realName":"测试用户","nickname":"测试用户","phone":"13800138001","userType":1,"gender":0,"authStatus":0,"creditScore":100,"creditLevel":1,"createTime":1776265192000},"timestamp":1776265495736}
+2026-04-15 23:05:03.033 [MessageBroker-3] [] INFO  o.s.web.socket.config.WebSocketMessageBrokerStats - WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 5, active threads = 1, queued tasks = 2, completed tasks = 2]
+2026-04-15 23:05:03.041 [http-nio-8080-exec-5] [9ca84e7be32a409e] INFO  com.campus.runner.common.aspect.LogAspect - [9ca84e7be32a409e] 请求开始 => IP: 127.0.0.1, 方法: GET /api/user/current, 类: UserController, 方法: getCurrentUser, 参数: 无
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27ea2aa2] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,user_no,real_name,nickname,avatar,phone,email,password,user_type,gender,auth_status,credit_score,credit_level,status,wechat_openid,wechat_unionid,last_login_time,last_login_ip,create_time,update_time,deleted FROM sys_user WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, user_no, real_name, nickname, avatar, phone, email, password, user_type, gender, auth_status, credit_score, credit_level, status, wechat_openid, wechat_unionid, last_login_time, last_login_ip, create_time, update_time, deleted
+<==        Row: 1, 2020001, 测试用户, 测试用户, null, 13800138001, null, $2a$10$xgywc0fJjHK.XtBb1gH95OW8xn39jiJWopPgQMDe7bsPAmgjwPhii, 1, 0, 0, 100, 1, 1, null, null, 2026-04-15 23:04:47, null, 2026-04-15 22:59:52, 2026-04-15 23:04:47, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27ea2aa2]
+2026-04-15 23:05:03.047 [http-nio-8080-exec-5] [9ca84e7be32a409e] INFO  com.campus.runner.common.aspect.LogAspect - [9ca84e7be32a409e] 请求结束 => 耗时: 5ms, 结果: {"code":200,"message":"操作成功","data":{"id":1,"userNo":"2020001","realName":"测试用户","nickname":"测试用户","phone":"13800138001","userType":1,"gender":0,"authStatus":0,"creditScore":100,"creditLevel":1,"createTime":1776265192000},"timestamp":1776265503046}
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@296e1491] was not registered for synchronization because synchronization is not active
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f3f0952] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 0(Integer), 2026-04-15T22:35:03.069314788(LocalDateTime)
+==> Parameters: 3(Integer), 2026-04-14T23:05:03.069051972(LocalDateTime)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@296e1491]
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f3f0952]
+2026-04-15 23:05:40.861 [http-nio-8080-exec-7] [9ec3443163b04f36] WARN  c.c.runner.common.exception.GlobalExceptionHandler - 业务异常: 未登录，请先登录
+2026-04-15 23:05:40.925 [http-nio-8080-exec-9] [6f8f6026a7464cac] INFO  com.campus.runner.common.aspect.LogAspect - [6f8f6026a7464cac] 请求开始 => IP: 127.0.0.1, 方法: POST /api/auth/login, 类: AuthController, 方法: login, 参数: {"phone":"13800138001","password":"WrongPassword","loginType":"password"}
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b383ca5] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,user_no,real_name,nickname,avatar,phone,email,password,user_type,gender,auth_status,credit_score,credit_level,status,wechat_openid,wechat_unionid,last_login_time,last_login_ip,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (phone = ?)
+==> Parameters: 13800138001(String)
+<==    Columns: id, user_no, real_name, nickname, avatar, phone, email, password, user_type, gender, auth_status, credit_score, credit_level, status, wechat_openid, wechat_unionid, last_login_time, last_login_ip, create_time, update_time, deleted
+<==        Row: 1, 2020001, 测试用户, 测试用户, null, 13800138001, null, $2a$10$xgywc0fJjHK.XtBb1gH95OW8xn39jiJWopPgQMDe7bsPAmgjwPhii, 1, 0, 0, 100, 1, 1, null, null, 2026-04-15 23:04:47, null, 2026-04-15 22:59:52, 2026-04-15 23:04:47, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b383ca5]
+2026-04-15 23:05:40.989 [http-nio-8080-exec-9] [6f8f6026a7464cac] INFO  com.campus.runner.common.aspect.LogAspect - [6f8f6026a7464cac] 请求结束 => 耗时: 64ms, 结果: null
+2026-04-15 23:05:40.990 [http-nio-8080-exec-9] [6f8f6026a7464cac] WARN  c.c.runner.common.exception.GlobalExceptionHandler - 业务异常: 密码错误
+2026-04-15 23:05:41.054 [http-nio-8080-exec-1] [6bcda9bd8c614ba8] INFO  com.campus.runner.common.aspect.LogAspect - [6bcda9bd8c614ba8] 请求开始 => IP: 127.0.0.1, 方法: POST /api/auth/login, 类: AuthController, 方法: login, 参数: {"phone":"19999999999","password":"Test123456","loginType":"password"}
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53a08390] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,user_no,real_name,nickname,avatar,phone,email,password,user_type,gender,auth_status,credit_score,credit_level,status,wechat_openid,wechat_unionid,last_login_time,last_login_ip,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (phone = ?)
+==> Parameters: 19999999999(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53a08390]
+2026-04-15 23:05:41.057 [http-nio-8080-exec-1] [6bcda9bd8c614ba8] INFO  com.campus.runner.common.aspect.LogAspect - [6bcda9bd8c614ba8] 请求结束 => 耗时: 3ms, 结果: null
+2026-04-15 23:05:41.058 [http-nio-8080-exec-1] [6bcda9bd8c614ba8] WARN  c.c.runner.common.exception.GlobalExceptionHandler - 业务异常: 用户不存在
+2026-04-15 23:05:55.252 [http-nio-8080-exec-3] [f3b8bb8ff2744781] INFO  com.campus.runner.common.aspect.LogAspect - [f3b8bb8ff2744781] 请求开始 => IP: 127.0.0.1, 方法: POST /api/auth/login, 类: AuthController, 方法: login, 参数: {"phone":"13800138001","password":"WrongPassword","loginType":"password"}
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@50f97d12] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,user_no,real_name,nickname,avatar,phone,email,password,user_type,gender,auth_status,credit_score,credit_level,status,wechat_openid,wechat_unionid,last_login_time,last_login_ip,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (phone = ?)
+==> Parameters: 13800138001(String)
+<==    Columns: id, user_no, real_name, nickname, avatar, phone, email, password, user_type, gender, auth_status, credit_score, credit_level, status, wechat_openid, wechat_unionid, last_login_time, last_login_ip, create_time, update_time, deleted
+<==        Row: 1, 2020001, 测试用户, 测试用户, null, 13800138001, null, $2a$10$xgywc0fJjHK.XtBb1gH95OW8xn39jiJWopPgQMDe7bsPAmgjwPhii, 1, 0, 0, 100, 1, 1, null, null, 2026-04-15 23:04:47, null, 2026-04-15 22:59:52, 2026-04-15 23:04:47, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@50f97d12]
+2026-04-15 23:05:55.310 [http-nio-8080-exec-3] [f3b8bb8ff2744781] INFO  com.campus.runner.common.aspect.LogAspect - [f3b8bb8ff2744781] 请求结束 => 耗时: 58ms, 结果: null
+2026-04-15 23:05:55.310 [http-nio-8080-exec-3] [f3b8bb8ff2744781] WARN  c.c.runner.common.exception.GlobalExceptionHandler - 业务异常: 密码错误
 Creating a new SqlSession
 Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@48feb938] was not registered for synchronization because synchronization is not active
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@258367c3] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62a496da] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2923fde6] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
 ==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
 ==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
-==> Parameters: 3(Integer), 2026-04-14T22:42:41.177304221(LocalDateTime)
-==> Parameters: 0(Integer), 2026-04-15T22:12:41.177538836(LocalDateTime)
+==> Parameters: 3(Integer), 2026-04-14T23:06:03.069091881(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:36:03.069263865(LocalDateTime)
 <==      Total: 0
 <==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@48feb938]
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@258367c3]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62a496da]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2923fde6]
+2026-04-15 23:06:11.841 [http-nio-8080-exec-5] [2b1fb053322f4155] INFO  com.campus.runner.common.aspect.LogAspect - [2b1fb053322f4155] 请求开始 => IP: 127.0.0.1, 方法: POST /api/auth/login, 类: AuthController, 方法: login, 参数: {"phone":"19999999999","password":"Test123456","loginType":"password"}
 Creating a new SqlSession
-Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@15597a87] was not registered for synchronization because synchronization is not active
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44ce4b09] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
-==> Parameters: 0(Integer), 2026-04-15T22:13:41.177566223(LocalDateTime)
-==> Parameters: 3(Integer), 2026-04-14T22:43:41.177267220(LocalDateTime)
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2d1241d2] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,user_no,real_name,nickname,avatar,phone,email,password,user_type,gender,auth_status,credit_score,credit_level,status,wechat_openid,wechat_unionid,last_login_time,last_login_ip,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (phone = ?)
+==> Parameters: 19999999999(String)
 <==      Total: 0
-<==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@15597a87]
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44ce4b09]
-Creating a new SqlSession
-Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@133f4e83] was not registered for synchronization because synchronization is not active
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d355d5b] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
-==> Parameters: 3(Integer), 2026-04-14T22:44:41.177306072(LocalDateTime)
-==> Parameters: 0(Integer), 2026-04-15T22:14:41.177489345(LocalDateTime)
-<==      Total: 0
-<==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d355d5b]
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@133f4e83]
-Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@10e0bcb0] was not registered for synchronization because synchronization is not active
-Creating a new SqlSession
-SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27d435da] was not registered for synchronization because synchronization is not active
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@441016d6] will not be managed by Spring
-JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@3644af76] will not be managed by Spring
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
-==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
-==> Parameters: 3(Integer), 2026-04-14T22:45:41.177218517(LocalDateTime)
-==> Parameters: 0(Integer), 2026-04-15T22:15:41.177521417(LocalDateTime)
-<==      Total: 0
-<==      Total: 0
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@10e0bcb0]
-Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27d435da]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2d1241d2]
+2026-04-15 23:06:11.844 [http-nio-8080-exec-5] [2b1fb053322f4155] INFO  com.campus.runner.common.aspect.LogAspect - [2b1fb053322f4155] 请求结束 => 耗时: 3ms, 结果: null
+2026-04-15 23:06:11.845 [http-nio-8080-exec-5] [2b1fb053322f4155] WARN  c.c.runner.common.exception.GlobalExceptionHandler - 业务异常: 用户不存在

@@ -54,7 +54,7 @@ public class AdminWithdrawController {
 
     @Operation(summary = "审核拒绝")
     @PostMapping("/{id}/reject")
-    public Result<Void> reject(@PathVariable Long id, @RequestParam String reason) {
+    public Result<Void> reject(@PathVariable Long id, @RequestParam("reason") String reason) {
         WithdrawApply apply = new WithdrawApply();
         apply.setId(id);
         apply.setStatus(2);
@@ -66,7 +66,7 @@ public class AdminWithdrawController {
 
     @Operation(summary = "确认打款")
     @PostMapping("/{id}/transfer")
-    public Result<Void> transfer(@PathVariable Long id, @RequestParam String transferNo) {
+    public Result<Void> transfer(@PathVariable Long id, @RequestParam("transferNo") String transferNo) {
         WithdrawApply apply = new WithdrawApply();
         apply.setId(id);
         apply.setStatus(3);

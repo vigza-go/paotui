@@ -37,14 +37,14 @@ public class AuthController {
 
     @Operation(summary = "发送短信验证码")
     @PostMapping("/sms/code")
-    public Result<Void> sendSmsCode(@RequestParam String phone) {
+    public Result<Void> sendSmsCode(@RequestParam("phone") String phone) {
         userService.sendSmsCode(phone);
         return Result.success();
     }
 
     @Operation(summary = "微信登录")
     @PostMapping("/wechat/login")
-    public Result<LoginVO> wechatLogin(@RequestParam String code) {
+    public Result<LoginVO> wechatLogin(@RequestParam("code") String code) {
         LoginVO loginVO = userService.loginByWechat(code);
         return Result.success(loginVO);
     }

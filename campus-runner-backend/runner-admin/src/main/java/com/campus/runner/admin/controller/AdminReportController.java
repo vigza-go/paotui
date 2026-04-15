@@ -48,7 +48,7 @@ public class AdminReportController {
 
     @Operation(summary = "处理举报申诉")
     @PostMapping("/{id}/handle")
-    public Result<Void> handle(@PathVariable Long id, @RequestParam String result) {
+    public Result<Void> handle(@PathVariable Long id, @RequestParam("result") String result) {
         ReportAppeal report = new ReportAppeal();
         report.setId(id);
         report.setStatus(2);
@@ -60,7 +60,7 @@ public class AdminReportController {
 
     @Operation(summary = "驳回")
     @PostMapping("/{id}/reject")
-    public Result<Void> reject(@PathVariable Long id, @RequestParam String result) {
+    public Result<Void> reject(@PathVariable Long id, @RequestParam("result") String result) {
         ReportAppeal report = new ReportAppeal();
         report.setId(id);
         report.setStatus(3);

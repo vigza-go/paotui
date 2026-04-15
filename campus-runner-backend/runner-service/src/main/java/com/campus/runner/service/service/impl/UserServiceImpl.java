@@ -9,6 +9,7 @@ import com.campus.runner.common.exception.BusinessException;
 import com.campus.runner.common.utils.JwtUtils;
 import com.campus.runner.common.utils.PasswordUtils;
 import com.campus.runner.common.utils.SmsUtils;
+import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.LoginDTO;
 import com.campus.runner.service.dto.RegisterDTO;
 import com.campus.runner.service.dto.UserUpdateDTO;
@@ -183,7 +184,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     private Long getCurrentUserId() {
-        return null;
+        Long userId = UserContextHolder.getUserId();
+        if (userId == null) {
+            throw new BusinessException("用户未登录");
+        }
+        return userId;
     }
 
     private void updateLoginInfo(User user) {
