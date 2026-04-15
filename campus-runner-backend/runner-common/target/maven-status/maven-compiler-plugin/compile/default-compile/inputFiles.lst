@@ -29,6 +29,9 @@
 /home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/result/PageResult.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/result/Result.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/result/ResultCode.java
+/home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/sms/AliyunSmsService.java
+/home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/sms/ConsoleSmsService.java
+/home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/sms/SmsService.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/utils/JwtUtils.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/utils/PasswordUtils.java
 /home/vigza/桌面/test/new/campus-runner-backend/runner-common/src/main/java/com/campus/runner/common/utils/RedisUtils.java

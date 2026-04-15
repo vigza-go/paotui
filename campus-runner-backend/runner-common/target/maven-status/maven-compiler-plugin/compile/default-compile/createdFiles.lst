@@ -15,10 +15,13 @@ com/campus/runner/common/enums/UserTypeEnum.class
 com/campus/runner/common/utils/RedisUtils.class
 com/campus/runner/common/config/CorsConfig.class
 com/campus/runner/common/enums/TransactionTypeEnum.class
+com/campus/runner/common/sms/AliyunSmsService.class
 com/campus/runner/common/config/MybatisPlusConfig.class
 com/campus/runner/common/utils/SmsUtils.class
+com/campus/runner/common/sms/ConsoleSmsService.class
 com/campus/runner/common/aspect/RateLimitAspect$1.class
 com/campus/runner/common/entity/BaseEntity.class
+com/campus/runner/common/sms/SmsService.class
 com/campus/runner/common/result/Result.class
 com/campus/runner/common/annotation/RequireRole.class
 com/campus/runner/common/constant/CacheConstant.class

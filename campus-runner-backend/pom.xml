@@ -38,6 +38,7 @@
         <aliyun-oss.version>3.17.4</aliyun-oss.version>
         <weixin-java.version>4.6.0</weixin-java.version>
         <alipay-sdk.version>4.38.10.ALL</alipay-sdk.version>
+        <aliyun-dysms.version>2.0.24</aliyun-dysms.version>
     </properties>
 
     <dependencyManagement>
@@ -124,6 +125,12 @@
                 <groupId>com.alipay.sdk</groupId>
                 <artifactId>alipay-sdk-java</artifactId>
                 <version>${alipay-sdk.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>dysmsapi20170525</artifactId>
+                <version>${aliyun-dysms.version}</version>
             </dependency>
 
             <dependency>

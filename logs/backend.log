@@ -177,3 +177,115 @@ JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed b
 Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2d1241d2]
 2026-04-15 23:06:11.844 [http-nio-8080-exec-5] [2b1fb053322f4155] INFO  com.campus.runner.common.aspect.LogAspect - [2b1fb053322f4155] 请求结束 => 耗时: 3ms, 结果: null
 2026-04-15 23:06:11.845 [http-nio-8080-exec-5] [2b1fb053322f4155] WARN  c.c.runner.common.exception.GlobalExceptionHandler - 业务异常: 用户不存在
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e56ae98] was not registered for synchronization because synchronization is not active
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fc648a7] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T23:07:03.069016847(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:37:03.069302393(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fc648a7]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e56ae98]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7a59e271] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c6d6921] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T23:08:03.069090388(LocalDateTime)
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 0(Integer), 2026-04-15T22:38:03.069274716(LocalDateTime)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7a59e271]
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c6d6921]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2e2bee9d] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66d90c89] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T23:09:03.069095365(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:39:03.069317286(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66d90c89]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2e2bee9d]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@30ea11b1] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1db76eb0] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T23:10:03.069013698(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:40:03.069264838(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@30ea11b1]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1db76eb0]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2d18a36e] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@8591e4] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T23:11:03.069028962(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:41:03.069318449(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2d18a36e]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@8591e4]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32cdc80d] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3600293f] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T23:12:03.069061407(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:42:03.069298301(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32cdc80d]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3600293f]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3835a37d] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@28650f07] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T23:13:03.069022728(LocalDateTime)
+==> Parameters: 0(Integer), 2026-04-15T22:43:03.069264329(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3835a37d]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@28650f07]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@21660814] was not registered for synchronization because synchronization is not active
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@235c972d] was not registered for synchronization because synchronization is not active
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@2ff4c0b] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND delivery_time < ?)
+==> Parameters: 3(Integer), 2026-04-14T23:14:03.069018928(LocalDateTime)
+JDBC Connection [com.mysql.cj.jdbc.ConnectionImpl@23d23d98] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,category_id,publisher_id,runner_id,title,description,pickup_name,pickup_phone,pickup_address,pickup_longitude,pickup_latitude,pickup_code,delivery_name,delivery_phone,delivery_address,delivery_longitude,delivery_latitude,item_name,item_description,item_weight,item_image,expect_time,pickup_time,delivery_time,complete_time,cancel_time,reward,platform_fee,actual_amount,status,cancel_reason,cancel_by,pickup_image,delivery_image,remark,distance,create_time,update_time,deleted FROM task_order WHERE deleted=0 AND (status = ? AND create_time < ?)
+==> Parameters: 0(Integer), 2026-04-15T22:44:03.069328219(LocalDateTime)
+<==      Total: 0
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@21660814]
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@235c972d]
