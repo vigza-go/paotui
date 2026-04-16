@@ -10,7 +10,6 @@ import com.campus.runner.common.enums.OrderStatusEnum;
 import com.campus.runner.common.exception.BusinessException;
 import com.campus.runner.common.exception.OrderException;
 import com.campus.runner.common.utils.SnowflakeIdGenerator;
-import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.TaskCreateDTO;
 import com.campus.runner.service.dto.TaskQueryDTO;
 import com.campus.runner.service.entity.TaskCategory;
@@ -20,7 +19,6 @@ import com.campus.runner.service.mapper.TaskCategoryMapper;
 import com.campus.runner.service.mapper.TaskOrderMapper;
 import com.campus.runner.service.mapper.UserMapper;
 import com.campus.runner.service.service.TaskOrderService;
-import com.campus.runner.service.service.WalletService;
 import com.campus.runner.service.vo.TaskDetailVO;
 import com.campus.runner.service.vo.TaskListVO;
 import com.campus.runner.service.vo.UserSimpleVO;
@@ -42,13 +40,9 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     @Autowired
     private TaskCategoryMapper categoryMapper;
 
-    @Autowired
-    private WalletService walletService;
-
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Long createTask(TaskCreateDTO createDTO) {
-        Long userId = getCurrentUserId();
+    public Long createTask(TaskCreateDTO createDTO, Long userId) {
         User user = userMapper.selectById(userId);
         if (user == null) {
             throw new BusinessException("用户不存在");
@@ -61,58 +55,56 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         order.setStatus(OrderStatusEnum.PENDING.getCode());
         order.setPlatformFee(createDTO.getReward().multiply(new BigDecimal("0.05")));
         order.setActualAmount(createDTO.getReward().subtract(order.getPlatformFee()));
-        
+
         save(order);
         return order.getId();
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void cancelTask(Long taskId, String reason) {
-        Long userId = getCurrentUserId();
+    public void cancelTask(Long taskId, Long userId, String reason) {
         TaskOrder order = getById(taskId);
-        
+
         if (order == null) {
             throw OrderException.notFound();
         }
-        
+
         if (!order.getPublisherId().equals(userId)) {
             throw OrderException.noPermission();
         }
-        
+
         if (order.getStatus() != OrderStatusEnum.PENDING.getCode()) {
             throw OrderException.cannotCancel();
         }
-        
+
         order.setStatus(OrderStatusEnum.CANCELLED.getCode());
         order.setCancelReason(reason);
         order.setCancelBy(userId);
         order.setCancelTime(LocalDateTime.now());
-        
+
         updateById(order);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void acceptTask(Long taskId) {
-        Long userId = getCurrentUserId();
+    public void acceptTask(Long taskId, Long userId) {
         TaskOrder order = getById(taskId);
-        
+
         if (order == null) {
             throw OrderException.notFound();
         }
-        
+
         if (order.getStatus() != OrderStatusEnum.PENDING.getCode()) {
             throw OrderException.alreadyAccepted();
         }
-        
+
         if (order.getPublisherId().equals(userId)) {
             throw OrderException.cannotAcceptOwn();
         }
-        
+
         order.setRunnerId(userId);
         order.setStatus(OrderStatusEnum.ACCEPTED.getCode());
-        
+
         updateById(order);
     }
 
@@ -129,124 +121,102 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void pickupTask(Long taskId, String pickupImage) {
-        Long userId = getCurrentUserId();
+    public void pickupTask(Long taskId, Long userId, String pickupImage) {
         TaskOrder order = getById(taskId);
-        
+
         if (order == null) {
             throw OrderException.notFound();
         }
-        
+
         if (!order.getRunnerId().equals(userId)) {
             throw OrderException.noPermission();
         }
-        
+
         if (order.getStatus() != OrderStatusEnum.ACCEPTED.getCode()) {
             throw OrderException.statusError();
         }
-        
+
         order.setStatus(OrderStatusEnum.IN_PROGRESS.getCode());
         order.setPickupTime(LocalDateTime.now());
         if (StrUtil.isNotBlank(pickupImage)) {
             order.setPickupImage(pickupImage);
         }
-        
+
         updateById(order);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void completeTask(Long taskId, String deliveryImage) {
-        Long userId = getCurrentUserId();
+    public void completeTask(Long taskId, Long userId, String deliveryImage) {
         TaskOrder order = getById(taskId);
-        
+
         if (order == null) {
             throw OrderException.notFound();
         }
-        
+
         if (!order.getRunnerId().equals(userId)) {
             throw OrderException.noPermission();
         }
-        
+
         if (order.getStatus() != OrderStatusEnum.IN_PROGRESS.getCode()) {
             throw OrderException.statusError();
         }
-        
+
         order.setStatus(OrderStatusEnum.WAITING_CONFIRM.getCode());
         order.setDeliveryTime(LocalDateTime.now());
         if (StrUtil.isNotBlank(deliveryImage)) {
             order.setDeliveryImage(deliveryImage);
         }
-        
+
         updateById(order);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void confirmTask(Long taskId) {
-        Long userId = getCurrentUserId();
+    public void confirmTask(Long taskId, Long userId) {
         TaskOrder order = getById(taskId);
-        
+
         if (order == null) {
             throw OrderException.notFound();
         }
-        
+
         if (!order.getPublisherId().equals(userId)) {
             throw OrderException.noPermission();
         }
-        
+
         if (order.getStatus() != OrderStatusEnum.WAITING_CONFIRM.getCode()) {
             throw OrderException.statusError();
         }
-        
+
         order.setStatus(OrderStatusEnum.COMPLETED.getCode());
         order.setCompleteTime(LocalDateTime.now());
-        
-        walletService.income(order.getRunnerId(), order.getActualAmount(), order.getId(), "任务完成收入");
-        
+
         updateById(order);
     }
 
     @Override
     public Page<TaskListVO> queryTaskList(TaskQueryDTO queryDTO) {
         Page<TaskOrder> page = new Page<>(queryDTO.getPageNum(), queryDTO.getPageSize());
-        
         LambdaQueryWrapper<TaskOrder> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(TaskOrder::getStatus, OrderStatusEnum.PENDING.getCode());
-        
+
         if (queryDTO.getCategoryId() != null) {
             wrapper.eq(TaskOrder::getCategoryId, queryDTO.getCategoryId());
         }
-        
-        if (StrUtil.isNotBlank(queryDTO.getKeyword())) {
-            wrapper.and(w -> w.like(TaskOrder::getTitle, queryDTO.getKeyword())
-                    .or().like(TaskOrder::getDescription, queryDTO.getKeyword()));
+        if (queryDTO.getStatus() != null) {
+            wrapper.eq(TaskOrder::getStatus, queryDTO.getStatus());
         }
-        
-        if (queryDTO.getMinReward() != null) {
-            wrapper.ge(TaskOrder::getReward, queryDTO.getMinReward());
-        }
-        
-        if (queryDTO.getMaxReward() != null) {
-            wrapper.le(TaskOrder::getReward, queryDTO.getMaxReward());
-        }
-        
+        wrapper.eq(TaskOrder::getStatus, OrderStatusEnum.PENDING.getCode());
         wrapper.orderByDesc(TaskOrder::getCreateTime);
-        
-        Page<TaskOrder> orderPage = page(page, wrapper);
-        
-        Page<TaskListVO> resultPage = new Page<>();
-        resultPage.setCurrent(orderPage.getCurrent());
-        resultPage.setSize(orderPage.getSize());
-        resultPage.setTotal(orderPage.getTotal());
-        resultPage.setPages(orderPage.getPages());
-        
-        List<TaskListVO> voList = orderPage.getRecords().stream()
-                .map(this::convertToListVO)
-                .collect(Collectors.toList());
-        resultPage.setRecords(voList);
-        
-        return resultPage;
+
+        Page<TaskOrder> orderPage = baseMapper.selectPage(page, wrapper);
+
+        Page<TaskListVO> voPage = new Page<>();
+        BeanUtil.copyProperties(orderPage, voPage);
+
+        List<TaskListVO> voList = orderPage.getRecords().stream().map(this::convertToVO).collect(Collectors.toList());
+        voPage.setRecords(voList);
+
+        return voPage;
     }
 
     @Override
@@ -255,27 +225,21 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         if (order == null) {
             throw OrderException.notFound();
         }
-        
+
         TaskDetailVO vo = new TaskDetailVO();
         BeanUtil.copyProperties(order, vo);
-        
-        TaskCategory category = categoryMapper.selectById(order.getCategoryId());
-        if (category != null) {
-            vo.setCategoryName(category.getName());
+
+        if (order.getPublisherId() != null) {
+            User publisher = userMapper.selectById(order.getPublisherId());
+            if (publisher != null) {
+                UserSimpleVO publisherVO = new UserSimpleVO();
+                publisherVO.setId(publisher.getId());
+                publisherVO.setNickname(publisher.getNickname());
+                publisherVO.setAvatar(publisher.getAvatar());
+                vo.setPublisher(publisherVO);
+            }
         }
-        
-        vo.setStatusDesc(OrderStatusEnum.getByCode(order.getStatus()).getDesc());
-        
-        User publisher = userMapper.selectById(order.getPublisherId());
-        if (publisher != null) {
-            UserSimpleVO publisherVO = new UserSimpleVO();
-            publisherVO.setId(publisher.getId());
-            publisherVO.setNickname(publisher.getNickname());
-            publisherVO.setAvatar(publisher.getAvatar());
-            publisherVO.setCreditLevel(publisher.getCreditLevel());
-            vo.setPublisher(publisherVO);
-        }
-        
+
         if (order.getRunnerId() != null) {
             User runner = userMapper.selectById(order.getRunnerId());
             if (runner != null) {
@@ -283,97 +247,66 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
                 runnerVO.setId(runner.getId());
                 runnerVO.setNickname(runner.getNickname());
                 runnerVO.setAvatar(runner.getAvatar());
-                runnerVO.setCreditLevel(runner.getCreditLevel());
                 vo.setRunner(runnerVO);
             }
         }
-        
+
         return vo;
     }
 
     @Override
     public Page<TaskListVO> getMyPublishedTasks(Long userId, Integer status, Integer pageNum, Integer pageSize) {
         Page<TaskOrder> page = new Page<>(pageNum, pageSize);
-        
         LambdaQueryWrapper<TaskOrder> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(TaskOrder::getPublisherId, userId);
-        
+
         if (status != null) {
             wrapper.eq(TaskOrder::getStatus, status);
         }
-        
+
         wrapper.orderByDesc(TaskOrder::getCreateTime);
-        
-        Page<TaskOrder> orderPage = page(page, wrapper);
-        
-        Page<TaskListVO> resultPage = new Page<>();
-        resultPage.setCurrent(orderPage.getCurrent());
-        resultPage.setSize(orderPage.getSize());
-        resultPage.setTotal(orderPage.getTotal());
-        resultPage.setPages(orderPage.getPages());
-        
-        List<TaskListVO> voList = orderPage.getRecords().stream()
-                .map(this::convertToListVO)
-                .collect(Collectors.toList());
-        resultPage.setRecords(voList);
-        
-        return resultPage;
+        Page<TaskOrder> orderPage = baseMapper.selectPage(page, wrapper);
+
+        Page<TaskListVO> voPage = new Page<>();
+        BeanUtil.copyProperties(orderPage, voPage);
+        List<TaskListVO> voList = orderPage.getRecords().stream().map(this::convertToVO).collect(Collectors.toList());
+        voPage.setRecords(voList);
+
+        return voPage;
     }
 
     @Override
     public Page<TaskListVO> getMyAcceptedTasks(Long userId, Integer status, Integer pageNum, Integer pageSize) {
         Page<TaskOrder> page = new Page<>(pageNum, pageSize);
-        
         LambdaQueryWrapper<TaskOrder> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(TaskOrder::getRunnerId, userId);
-        
+
         if (status != null) {
             wrapper.eq(TaskOrder::getStatus, status);
         }
-        
+
         wrapper.orderByDesc(TaskOrder::getCreateTime);
-        
-        Page<TaskOrder> orderPage = page(page, wrapper);
-        
-        Page<TaskListVO> resultPage = new Page<>();
-        resultPage.setCurrent(orderPage.getCurrent());
-        resultPage.setSize(orderPage.getSize());
-        resultPage.setTotal(orderPage.getTotal());
-        resultPage.setPages(orderPage.getPages());
-        
-        List<TaskListVO> voList = orderPage.getRecords().stream()
-                .map(this::convertToListVO)
-                .collect(Collectors.toList());
-        resultPage.setRecords(voList);
-        
-        return resultPage;
+        Page<TaskOrder> orderPage = baseMapper.selectPage(page, wrapper);
+
+        Page<TaskListVO> voPage = new Page<>();
+        BeanUtil.copyProperties(orderPage, voPage);
+        List<TaskListVO> voList = orderPage.getRecords().stream().map(this::convertToVO).collect(Collectors.toList());
+        voPage.setRecords(voList);
+
+        return voPage;
     }
 
-    private Long getCurrentUserId() {
-        Long userId = UserContextHolder.getUserId();
-        if (userId == null) {
-            throw new BusinessException(401, "用户未登录");
-        }
-        return userId;
-    }
-
-    private TaskListVO convertToListVO(TaskOrder order) {
+    private TaskListVO convertToVO(TaskOrder order) {
         TaskListVO vo = new TaskListVO();
         BeanUtil.copyProperties(order, vo);
-        
-        TaskCategory category = categoryMapper.selectById(order.getCategoryId());
-        if (category != null) {
-            vo.setCategoryName(category.getName());
+
+        if (order.getCategoryId() != null) {
+            TaskCategory category = categoryMapper.selectById(order.getCategoryId());
+            if (category != null) {
+                vo.setCategoryName(category.getName());
+            }
         }
-        
-        vo.setStatusDesc(OrderStatusEnum.getByCode(order.getStatus()).getDesc());
-        
-        User publisher = userMapper.selectById(order.getPublisherId());
-        if (publisher != null) {
-            vo.setPublisherNickname(publisher.getNickname());
-            vo.setPublisherAvatar(publisher.getAvatar());
-        }
-        
+
         return vo;
     }
 }

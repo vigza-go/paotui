@@ -15,6 +15,9 @@ public class TaskQueryDTO {
     @Schema(description = "关键字")
     private String keyword;
 
+    @Schema(description = "状态")
+    private Integer status;
+
     @Schema(description = "最小赏金")
     private BigDecimal minReward;
 

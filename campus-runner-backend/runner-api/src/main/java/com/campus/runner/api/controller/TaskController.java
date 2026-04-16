@@ -1,6 +1,7 @@
 package com.campus.runner.api.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.campus.runner.common.annotation.RequireLogin;
 import com.campus.runner.common.result.PageResult;
 import com.campus.runner.common.result.Result;
 import com.campus.runner.common.utils.UserContextHolder;
@@ -23,45 +24,57 @@ public class TaskController {
     @Autowired
     private TaskOrderService taskOrderService;
 
+    @RequireLogin
     @Operation(summary = "创建任务")
     @PostMapping
     public Result<Long> createTask(@Valid @RequestBody TaskCreateDTO createDTO) {
-        Long taskId = taskOrderService.createTask(createDTO);
+        Long userId = UserContextHolder.getUserId();
+        Long taskId = taskOrderService.createTask(createDTO, userId);
         return Result.success(taskId);
     }
 
+    @RequireLogin
     @Operation(summary = "取消任务")
     @PostMapping("/{taskId}/cancel")
     public Result<Void> cancelTask(@PathVariable(name = "taskId") Long taskId, @RequestParam(name = "reason", required = false) String reason) {
-        taskOrderService.cancelTask(taskId, reason);
+        Long userId = UserContextHolder.getUserId();
+        taskOrderService.cancelTask(taskId, userId, reason);
         return Result.success();
     }
 
+    @RequireLogin
     @Operation(summary = "接单")
     @PostMapping("/{taskId}/accept")
     public Result<Void> acceptTask(@PathVariable(name = "taskId") Long taskId) {
-        taskOrderService.acceptTask(taskId);
+        Long userId = UserContextHolder.getUserId();
+        taskOrderService.acceptTask(taskId, userId);
         return Result.success();
     }
 
+    @RequireLogin
     @Operation(summary = "取件")
     @PostMapping("/{taskId}/pickup")
     public Result<Void> pickupTask(@PathVariable(name = "taskId") Long taskId, @RequestParam(name = "pickupImage", required = false) String pickupImage) {
-        taskOrderService.pickupTask(taskId, pickupImage);
+        Long userId = UserContextHolder.getUserId();
+        taskOrderService.pickupTask(taskId, userId, pickupImage);
         return Result.success();
     }
 
+    @RequireLogin
     @Operation(summary = "送达完成")
     @PostMapping("/{taskId}/complete")
     public Result<Void> completeTask(@PathVariable(name = "taskId") Long taskId, @RequestParam(name = "deliveryImage", required = false) String deliveryImage) {
-        taskOrderService.completeTask(taskId, deliveryImage);
+        Long userId = UserContextHolder.getUserId();
+        taskOrderService.completeTask(taskId, userId, deliveryImage);
         return Result.success();
     }
 
+    @RequireLogin
     @Operation(summary = "确认收货")
     @PostMapping("/{taskId}/confirm")
     public Result<Void> confirmTask(@PathVariable(name = "taskId") Long taskId) {
-        taskOrderService.confirmTask(taskId);
+        Long userId = UserContextHolder.getUserId();
+        taskOrderService.confirmTask(taskId, userId);
         return Result.success();
     }
 
@@ -79,6 +92,7 @@ public class TaskController {
         return Result.success(detail);
     }
 
+    @RequireLogin
     @Operation(summary = "我发布的任务")
     @GetMapping("/my/published")
     public Result<PageResult<TaskListVO>> getMyPublishedTasks(
@@ -90,6 +104,7 @@ public class TaskController {
         return Result.success(PageResult.of(page));
     }
 
+    @RequireLogin
     @Operation(summary = "我接的任务")
     @GetMapping("/my/accepted")
     public Result<PageResult<TaskListVO>> getMyAcceptedTasks(

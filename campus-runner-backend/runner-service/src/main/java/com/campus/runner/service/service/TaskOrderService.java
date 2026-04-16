@@ -10,19 +10,19 @@ import com.campus.runner.service.vo.TaskListVO;
 
 public interface TaskOrderService extends IService<TaskOrder> {
 
-    Long createTask(TaskCreateDTO createDTO);
+    Long createTask(TaskCreateDTO createDTO, Long userId);
 
-    void cancelTask(Long taskId, String reason);
+    void cancelTask(Long taskId, Long userId, String reason);
 
-    void acceptTask(Long taskId);
+    void acceptTask(Long taskId, Long userId);
 
     void updateTaskStatus(Long taskId, Integer status);
 
-    void pickupTask(Long taskId, String pickupImage);
+    void pickupTask(Long taskId, Long userId, String pickupImage);
 
-    void completeTask(Long taskId, String deliveryImage);
+    void completeTask(Long taskId, Long userId, String deliveryImage);
 
-    void confirmTask(Long taskId);
+    void confirmTask(Long taskId, Long userId);
 
     Page<TaskListVO> queryTaskList(TaskQueryDTO queryDTO);
 
