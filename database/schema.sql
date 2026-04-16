@@ -67,6 +67,7 @@ CREATE TABLE user_auth (
     audit_time DATETIME COMMENT '审核时间',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     KEY idx_user_id (user_id),
     KEY idx_auth_status (auth_status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户认证表';
@@ -85,6 +86,7 @@ CREATE TABLE task_category (
     status TINYINT NOT NULL DEFAULT 1 COMMENT '状态: 0-禁用 1-启用',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     KEY idx_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='任务类型表';
 
@@ -117,6 +119,7 @@ CREATE TABLE user_address (
     is_default TINYINT NOT NULL DEFAULT 0 COMMENT '是否默认: 0-否 1-是',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     KEY idx_user_id (user_id),
     KEY idx_is_default (is_default)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户地址表';
@@ -134,7 +137,7 @@ CREATE TABLE task_order (
     runner_id BIGINT COMMENT '接单者ID',
     title VARCHAR(100) NOT NULL COMMENT '任务标题',
     description TEXT COMMENT '任务描述',
-    
+
     -- 取件/起始地址信息
     pickup_name VARCHAR(50) COMMENT '取件联系人',
     pickup_phone VARCHAR(20) COMMENT '取件联系电话',
@@ -142,48 +145,48 @@ CREATE TABLE task_order (
     pickup_longitude DECIMAL(10, 7) COMMENT '取件经度',
     pickup_latitude DECIMAL(10, 7) COMMENT '取件纬度',
     pickup_code VARCHAR(50) COMMENT '取件码',
-    
+
     -- 送达/目的地址信息
     delivery_name VARCHAR(50) COMMENT '收件人姓名',
     delivery_phone VARCHAR(20) COMMENT '收件人电话',
     delivery_address VARCHAR(255) NOT NULL COMMENT '送达地址',
     delivery_longitude DECIMAL(10, 7) COMMENT '送达经度',
     delivery_latitude DECIMAL(10, 7) COMMENT '送达纬度',
-    
+
     -- 物品信息
     item_name VARCHAR(100) COMMENT '物品名称',
     item_description TEXT COMMENT '物品描述',
     item_weight DECIMAL(10, 2) COMMENT '物品重量(kg)',
     item_image VARCHAR(255) COMMENT '物品图片',
-    
+
     -- 时间信息
     expect_time DATETIME COMMENT '期望送达时间',
     pickup_time DATETIME COMMENT '实际取件时间',
     delivery_time DATETIME COMMENT '实际送达时间',
     complete_time DATETIME COMMENT '完成时间',
     cancel_time DATETIME COMMENT '取消时间',
-    
+
     -- 金额信息
     reward DECIMAL(10, 2) NOT NULL COMMENT '赏金金额',
     platform_fee DECIMAL(10, 2) DEFAULT 0 COMMENT '平台服务费',
     actual_amount DECIMAL(10, 2) COMMENT '实际到账金额',
-    
+
     -- 状态信息
     status TINYINT NOT NULL DEFAULT 0 COMMENT '订单状态: 0-待接单 1-已接单 2-执行中 3-待确认 4-已完成 5-已取消 6-申诉中',
     cancel_reason VARCHAR(255) COMMENT '取消原因',
     cancel_by BIGINT COMMENT '取消操作人ID',
-    
+
     -- 凭证信息
     pickup_image VARCHAR(255) COMMENT '取件凭证图片',
     delivery_image VARCHAR(255) COMMENT '送达凭证图片',
-    
+
     -- 其他
     remark TEXT COMMENT '备注',
     distance DECIMAL(10, 2) COMMENT '预估距离(米)',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
-    
+
     UNIQUE KEY uk_order_no (order_no),
     KEY idx_publisher_id (publisher_id),
     KEY idx_runner_id (runner_id),
@@ -208,6 +211,7 @@ CREATE TABLE wallet (
     version INT NOT NULL DEFAULT 0 COMMENT '乐观锁版本号',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_user_id (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='钱包表';
 
@@ -231,6 +235,7 @@ CREATE TABLE transaction_record (
     remark VARCHAR(255) COMMENT '备注',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_transaction_no (transaction_no),
     KEY idx_user_id (user_id),
     KEY idx_order_id (order_id),
@@ -261,6 +266,7 @@ CREATE TABLE withdraw_apply (
     remark VARCHAR(255) COMMENT '备注',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_apply_no (apply_no),
     KEY idx_user_id (user_id),
     KEY idx_status (status)
@@ -284,6 +290,7 @@ CREATE TABLE chat_session (
     status TINYINT NOT NULL DEFAULT 1 COMMENT '状态: 0-已关闭 1-进行中',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_session_no (session_no),
     KEY idx_order_id (order_id),
     KEY idx_user1_id (user1_id),
@@ -308,6 +315,7 @@ CREATE TABLE chat_message (
     is_read TINYINT NOT NULL DEFAULT 0 COMMENT '是否已读: 0-未读 1-已读',
     read_time DATETIME COMMENT '阅读时间',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_message_no (message_no),
     KEY idx_session_id (session_id),
     KEY idx_order_id (order_id),
@@ -338,6 +346,7 @@ CREATE TABLE evaluation (
     reply_time DATETIME COMMENT '回复时间',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_order_evaluator (order_id, evaluator_id),
     KEY idx_evaluated_id (evaluated_id),
     KEY idx_score (score)
@@ -364,6 +373,7 @@ CREATE TABLE report_appeal (
     handle_time DATETIME COMMENT '处理时间',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_report_no (report_no),
     KEY idx_order_id (order_id),
     KEY idx_reporter_id (reporter_id),
@@ -386,6 +396,7 @@ CREATE TABLE system_notice (
     publish_time DATETIME COMMENT '发布时间',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     KEY idx_status (status),
     KEY idx_is_top (is_top)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统公告表';
@@ -405,6 +416,7 @@ CREATE TABLE user_notification (
     is_read TINYINT NOT NULL DEFAULT 0 COMMENT '是否已读: 0-未读 1-已读',
     read_time DATETIME COMMENT '阅读时间',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     KEY idx_user_id (user_id),
     KEY idx_type (type),
     KEY idx_is_read (is_read)
@@ -428,6 +440,7 @@ CREATE TABLE operation_log (
     error_msg TEXT COMMENT '错误信息',
     duration BIGINT COMMENT '执行时长(ms)',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     KEY idx_user_id (user_id),
     KEY idx_operation (operation),
     KEY idx_create_time (create_time)
@@ -499,6 +512,7 @@ CREATE TABLE sys_config (
     description VARCHAR(255) COMMENT '配置描述',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_config_key (config_key)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统配置表';
 
@@ -520,6 +534,7 @@ CREATE TABLE task_favorite (
     user_id BIGINT NOT NULL COMMENT '用户ID',
     task_id BIGINT NOT NULL COMMENT '任务ID',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     UNIQUE KEY uk_user_task (user_id, task_id),
     KEY idx_user_id (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='任务收藏表';
@@ -542,6 +557,7 @@ CREATE TABLE user_feedback (
     handler_id BIGINT COMMENT '处理人ID',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     KEY idx_user_id (user_id),
     KEY idx_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户反馈表';
