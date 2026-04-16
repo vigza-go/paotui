@@ -24,26 +24,26 @@ public class AdminWithdrawController {
     @Operation(summary = "提现列表")
     @GetMapping("/list")
     public Result<PageResult<WithdrawApply>> list(
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize,
-            @RequestParam(required = false) Integer status) {
-        
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize,
+            @RequestParam(name = "status", required = false) Integer status) {
+
         Page<WithdrawApply> page = new Page<>(pageNum, pageSize);
         LambdaQueryWrapper<WithdrawApply> wrapper = new LambdaQueryWrapper<>();
-        
+
         if (status != null) {
             wrapper.eq(WithdrawApply::getStatus, status);
         }
-        
+
         wrapper.orderByDesc(WithdrawApply::getCreateTime);
-        
+
         Page<WithdrawApply> applyPage = withdrawApplyMapper.selectPage(page, wrapper);
         return Result.success(PageResult.of(applyPage));
     }
 
     @Operation(summary = "审核通过")
     @PostMapping("/{id}/approve")
-    public Result<Void> approve(@PathVariable Long id) {
+    public Result<Void> approve(@PathVariable(name = "id") Long id) {
         WithdrawApply apply = new WithdrawApply();
         apply.setId(id);
         apply.setStatus(1);
@@ -54,7 +54,7 @@ public class AdminWithdrawController {
 
     @Operation(summary = "审核拒绝")
     @PostMapping("/{id}/reject")
-    public Result<Void> reject(@PathVariable Long id, @RequestParam("reason") String reason) {
+    public Result<Void> reject(@PathVariable(name = "id") Long id, @RequestParam(name = "reason") String reason) {
         WithdrawApply apply = new WithdrawApply();
         apply.setId(id);
         apply.setStatus(2);
@@ -66,7 +66,7 @@ public class AdminWithdrawController {
 
     @Operation(summary = "确认打款")
     @PostMapping("/{id}/transfer")
-    public Result<Void> transfer(@PathVariable Long id, @RequestParam("transferNo") String transferNo) {
+    public Result<Void> transfer(@PathVariable(name = "id") Long id, @RequestParam(name = "transferNo") String transferNo) {
         WithdrawApply apply = new WithdrawApply();
         apply.setId(id);
         apply.setStatus(3);

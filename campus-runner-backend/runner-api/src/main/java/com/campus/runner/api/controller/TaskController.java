@@ -32,35 +32,35 @@ public class TaskController {
 
     @Operation(summary = "取消任务")
     @PostMapping("/{taskId}/cancel")
-    public Result<Void> cancelTask(@PathVariable Long taskId, @RequestParam(required = false) String reason) {
+    public Result<Void> cancelTask(@PathVariable(name = "taskId") Long taskId, @RequestParam(name = "reason", required = false) String reason) {
         taskOrderService.cancelTask(taskId, reason);
         return Result.success();
     }
 
     @Operation(summary = "接单")
     @PostMapping("/{taskId}/accept")
-    public Result<Void> acceptTask(@PathVariable Long taskId) {
+    public Result<Void> acceptTask(@PathVariable(name = "taskId") Long taskId) {
         taskOrderService.acceptTask(taskId);
         return Result.success();
     }
 
     @Operation(summary = "取件")
     @PostMapping("/{taskId}/pickup")
-    public Result<Void> pickupTask(@PathVariable Long taskId, @RequestParam(required = false) String pickupImage) {
+    public Result<Void> pickupTask(@PathVariable(name = "taskId") Long taskId, @RequestParam(name = "pickupImage", required = false) String pickupImage) {
         taskOrderService.pickupTask(taskId, pickupImage);
         return Result.success();
     }
 
     @Operation(summary = "送达完成")
     @PostMapping("/{taskId}/complete")
-    public Result<Void> completeTask(@PathVariable Long taskId, @RequestParam(required = false) String deliveryImage) {
+    public Result<Void> completeTask(@PathVariable(name = "taskId") Long taskId, @RequestParam(name = "deliveryImage", required = false) String deliveryImage) {
         taskOrderService.completeTask(taskId, deliveryImage);
         return Result.success();
     }
 
     @Operation(summary = "确认收货")
     @PostMapping("/{taskId}/confirm")
-    public Result<Void> confirmTask(@PathVariable Long taskId) {
+    public Result<Void> confirmTask(@PathVariable(name = "taskId") Long taskId) {
         taskOrderService.confirmTask(taskId);
         return Result.success();
     }
@@ -74,7 +74,7 @@ public class TaskController {
 
     @Operation(summary = "获取任务详情")
     @GetMapping("/{taskId}")
-    public Result<TaskDetailVO> getTaskDetail(@PathVariable Long taskId) {
+    public Result<TaskDetailVO> getTaskDetail(@PathVariable(name = "taskId") Long taskId) {
         TaskDetailVO detail = taskOrderService.getTaskDetail(taskId);
         return Result.success(detail);
     }
@@ -82,9 +82,9 @@ public class TaskController {
     @Operation(summary = "我发布的任务")
     @GetMapping("/my/published")
     public Result<PageResult<TaskListVO>> getMyPublishedTasks(
-            @RequestParam(required = false) Integer status,
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize) {
+            @RequestParam(name = "status", required = false) Integer status,
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize) {
         Long userId = UserContextHolder.getUserId();
         Page<TaskListVO> page = taskOrderService.getMyPublishedTasks(userId, status, pageNum, pageSize);
         return Result.success(PageResult.of(page));
@@ -93,9 +93,9 @@ public class TaskController {
     @Operation(summary = "我接的任务")
     @GetMapping("/my/accepted")
     public Result<PageResult<TaskListVO>> getMyAcceptedTasks(
-            @RequestParam(required = false) Integer status,
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize) {
+            @RequestParam(name = "status", required = false) Integer status,
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize) {
         Long userId = UserContextHolder.getUserId();
         Page<TaskListVO> page = taskOrderService.getMyAcceptedTasks(userId, status, pageNum, pageSize);
         return Result.success(PageResult.of(page));

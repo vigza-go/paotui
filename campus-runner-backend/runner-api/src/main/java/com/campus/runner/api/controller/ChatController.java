@@ -24,7 +24,7 @@ public class ChatController {
 
     @Operation(summary = "获取或创建会话")
     @GetMapping("/session/{orderId}")
-    public Result<?> getOrCreateSession(@PathVariable Long orderId) {
+    public Result<?> getOrCreateSession(@PathVariable(name = "orderId") Long orderId) {
         return Result.success(chatService.getOrCreateSession(orderId));
     }
 
@@ -44,16 +44,16 @@ public class ChatController {
     @Operation(summary = "获取聊天记录")
     @GetMapping("/history/{sessionId}")
     public Result<PageResult<ChatMessageVO>> getMessageHistory(
-            @PathVariable Long sessionId,
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "20") Integer pageSize) {
+            @PathVariable(name = "sessionId") Long sessionId,
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "20") Integer pageSize) {
         Page<ChatMessageVO> page = chatService.getMessageHistory(sessionId, pageNum, pageSize);
         return Result.success(PageResult.of(page));
     }
 
     @Operation(summary = "标记已读")
     @PostMapping("/read/{sessionId}")
-    public Result<Void> markAsRead(@PathVariable Long sessionId) {
+    public Result<Void> markAsRead(@PathVariable(name = "sessionId") Long sessionId) {
         Long userId = 1L;
         chatService.markAsRead(sessionId, userId);
         return Result.success();

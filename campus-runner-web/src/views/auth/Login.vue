@@ -102,12 +102,23 @@ const sendCode = async () => {
 
 const handleLogin = async () => {
   await formRef.value.validate()
-  
+
   loading.value = true
   try {
-    await userStore.login(form)
+    const loginData = {
+      phone: form.phone,
+      loginType: form.loginType
+    }
+
+    if (form.loginType === 'password') {
+      loginData.password = form.password
+    } else {
+      loginData.code = form.code
+    }
+
+    await userStore.login(loginData)
     ElMessage.success('登录成功')
-    
+
     const redirect = route.query.redirect || '/home'
     router.push(redirect)
   } finally {

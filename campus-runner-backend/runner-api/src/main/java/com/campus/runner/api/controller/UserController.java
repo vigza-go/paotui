@@ -29,7 +29,7 @@ public class UserController {
 
     @Operation(summary = "获取用户信息")
     @GetMapping("/{userId}")
-    public Result<UserVO> getUserById(@PathVariable Long userId) {
+    public Result<UserVO> getUserById(@PathVariable(name = "userId") Long userId) {
         UserVO userVO = userService.getUserById(userId);
         return Result.success(userVO);
     }

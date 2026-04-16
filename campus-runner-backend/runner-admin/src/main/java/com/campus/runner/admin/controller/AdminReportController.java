@@ -24,31 +24,31 @@ public class AdminReportController {
     @Operation(summary = "举报申诉列表")
     @GetMapping("/list")
     public Result<PageResult<ReportAppeal>> list(
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize,
-            @RequestParam(required = false) Integer type,
-            @RequestParam(required = false) Integer status) {
-        
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize,
+            @RequestParam(name = "type", required = false) Integer type,
+            @RequestParam(name = "status", required = false) Integer status) {
+
         Page<ReportAppeal> page = new Page<>(pageNum, pageSize);
         LambdaQueryWrapper<ReportAppeal> wrapper = new LambdaQueryWrapper<>();
-        
+
         if (type != null) {
             wrapper.eq(ReportAppeal::getType, type);
         }
-        
+
         if (status != null) {
             wrapper.eq(ReportAppeal::getStatus, status);
         }
-        
+
         wrapper.orderByDesc(ReportAppeal::getCreateTime);
-        
+
         Page<ReportAppeal> reportPage = reportAppealMapper.selectPage(page, wrapper);
         return Result.success(PageResult.of(reportPage));
     }
 
     @Operation(summary = "处理举报申诉")
     @PostMapping("/{id}/handle")
-    public Result<Void> handle(@PathVariable Long id, @RequestParam("result") String result) {
+    public Result<Void> handle(@PathVariable(name = "id") Long id, @RequestParam(name = "result") String result) {
         ReportAppeal report = new ReportAppeal();
         report.setId(id);
         report.setStatus(2);
@@ -60,7 +60,7 @@ public class AdminReportController {
 
     @Operation(summary = "驳回")
     @PostMapping("/{id}/reject")
-    public Result<Void> reject(@PathVariable Long id, @RequestParam("result") String result) {
+    public Result<Void> reject(@PathVariable(name = "id") Long id, @RequestParam(name = "result") String result) {
         ReportAppeal report = new ReportAppeal();
         report.setId(id);
         report.setStatus(3);

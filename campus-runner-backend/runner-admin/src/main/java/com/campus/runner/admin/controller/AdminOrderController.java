@@ -37,49 +37,49 @@ public class AdminOrderController {
     @Operation(summary = "订单列表")
     @GetMapping("/list")
     public Result<PageResult<TaskListVO>> list(
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize,
-            @RequestParam(required = false) String keyword,
-            @RequestParam(required = false) Integer status,
-            @RequestParam(required = false) Long categoryId) {
-        
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize,
+            @RequestParam(name = "keyword", required = false) String keyword,
+            @RequestParam(name = "status", required = false) Integer status,
+            @RequestParam(name = "categoryId", required = false) Long categoryId) {
+
         Page<TaskOrder> page = new Page<>(pageNum, pageSize);
         LambdaQueryWrapper<TaskOrder> wrapper = new LambdaQueryWrapper<>();
-        
+
         if (keyword != null && !keyword.isEmpty()) {
             wrapper.and(w -> w.like(TaskOrder::getOrderNo, keyword)
                     .or().like(TaskOrder::getTitle, keyword));
         }
-        
+
         if (status != null) {
             wrapper.eq(TaskOrder::getStatus, status);
         }
-        
+
         if (categoryId != null) {
             wrapper.eq(TaskOrder::getCategoryId, categoryId);
         }
-        
+
         wrapper.orderByDesc(TaskOrder::getCreateTime);
-        
+
         Page<TaskOrder> orderPage = orderMapper.selectPage(page, wrapper);
-        
+
         Page<TaskListVO> resultPage = new Page<>();
         resultPage.setCurrent(orderPage.getCurrent());
         resultPage.setSize(orderPage.getSize());
         resultPage.setTotal(orderPage.getTotal());
         resultPage.setPages(orderPage.getPages());
-        
+
         List<TaskListVO> voList = orderPage.getRecords().stream()
                 .map(this::convertToVO)
                 .collect(Collectors.toList());
         resultPage.setRecords(voList);
-        
+
         return Result.success(PageResult.of(resultPage));
     }
 
     @Operation(summary = "订单详情")
     @GetMapping("/{id}")
-    public Result<TaskOrder> detail(@PathVariable Long id) {
+    public Result<TaskOrder> detail(@PathVariable(name = "id") Long id) {
         TaskOrder order = orderMapper.selectById(id);
         return Result.success(order);
     }

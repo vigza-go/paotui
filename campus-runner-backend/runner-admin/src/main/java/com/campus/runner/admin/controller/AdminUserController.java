@@ -22,45 +22,45 @@ public class AdminUserController {
     @Operation(summary = "用户列表")
     @GetMapping("/list")
     public Result<PageResult<User>> list(
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize,
-            @RequestParam(required = false) String keyword,
-            @RequestParam(required = false) Integer status,
-            @RequestParam(required = false) Integer authStatus) {
-        
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize,
+            @RequestParam(name = "keyword", required = false) String keyword,
+            @RequestParam(name = "status", required = false) Integer status,
+            @RequestParam(name = "authStatus", required = false) Integer authStatus) {
+
         Page<User> page = new Page<>(pageNum, pageSize);
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
-        
+
         if (keyword != null && !keyword.isEmpty()) {
             wrapper.and(w -> w.like(User::getNickname, keyword)
                     .or().like(User::getPhone, keyword)
                     .or().like(User::getUserNo, keyword));
         }
-        
+
         if (status != null) {
             wrapper.eq(User::getStatus, status);
         }
-        
+
         if (authStatus != null) {
             wrapper.eq(User::getAuthStatus, authStatus);
         }
-        
+
         wrapper.orderByDesc(User::getCreateTime);
-        
+
         Page<User> userPage = userMapper.selectPage(page, wrapper);
         return Result.success(PageResult.of(userPage));
     }
 
     @Operation(summary = "用户详情")
     @GetMapping("/{id}")
-    public Result<User> detail(@PathVariable Long id) {
+    public Result<User> detail(@PathVariable(name = "id") Long id) {
         User user = userMapper.selectById(id);
         return Result.success(user);
     }
 
     @Operation(summary = "封禁用户")
     @PostMapping("/{id}/ban")
-    public Result<Void> ban(@PathVariable Long id) {
+    public Result<Void> ban(@PathVariable(name = "id") Long id) {
         User user = new User();
         user.setId(id);
         user.setStatus(0);
@@ -70,7 +70,7 @@ public class AdminUserController {
 
     @Operation(summary = "解封用户")
     @PostMapping("/{id}/unban")
-    public Result<Void> unban(@PathVariable Long id) {
+    public Result<Void> unban(@PathVariable(name = "id") Long id) {
         User user = new User();
         user.setId(id);
         user.setStatus(1);

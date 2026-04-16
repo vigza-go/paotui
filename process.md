@@ -255,6 +255,34 @@ mysql -u root -p < database/schema.sql
 - Swagger文档可访问: http://localhost:8080/doc.html
 - API接口正常响应
 
+### 第五轮修复 (2026-04-16)
+
+**Spring Boot编译参数问题修复:**
+问题: Java编译时未保留方法参数名称，导致@RequestParam和@PathVariable无法通过反射获取参数名，返回500错误 "Name for argument of type [java.lang.Integer] not specified"
+
+**修复方案:**
+为所有Controller的方法参数显式添加name属性：
+
+**修复的文件:**
+- `TaskController.java` - 所有@PathVariable和@RequestParam
+- `WalletController.java` - @RequestParam
+- `ChatController.java` - @PathVariable和@RequestParam
+- `EvaluationController.java` - @PathVariable和@RequestParam
+- `UserController.java` - @PathVariable
+- `AddressController.java` - @PathVariable
+- `AdminWithdrawController.java` - @PathVariable和@RequestParam
+- `AdminReportController.java` - @PathVariable和@RequestParam
+- `AdminStatisticsController.java` - @RequestParam
+- `AdminOrderController.java` - @PathVariable和@RequestParam
+- `AdminUserController.java` - @PathVariable和@RequestParam
+
+**修复后验证:**
+- curl http://localhost:8080/api/wallet/transactions - 返回200
+- curl http://localhost:8080/api/chat/history/1 - 返回200
+- curl http://localhost:8080/api/task/1 - 返回200
+- curl http://localhost:8080/api/evaluation/order/1 - 返回200
+- curl http://localhost:8081/admin/statistics/overview - 返回200
+
 ---
 
 *最后更新时间: 2026-04-15*

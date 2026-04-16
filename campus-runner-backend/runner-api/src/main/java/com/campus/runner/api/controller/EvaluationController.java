@@ -29,7 +29,7 @@ public class EvaluationController {
 
     @Operation(summary = "获取订单评价")
     @GetMapping("/order/{orderId}")
-    public Result<EvaluationVO> getByOrder(@PathVariable Long orderId) {
+    public Result<EvaluationVO> getByOrder(@PathVariable(name = "orderId") Long orderId) {
         Long userId = 1L;
         EvaluationVO vo = evaluationService.getEvaluationByOrder(orderId, userId);
         return Result.success(vo);
@@ -38,9 +38,9 @@ public class EvaluationController {
     @Operation(summary = "获取用户收到的评价")
     @GetMapping("/user/{userId}")
     public Result<PageResult<EvaluationVO>> getUserEvaluations(
-            @PathVariable Long userId,
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize) {
+            @PathVariable(name = "userId") Long userId,
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize) {
         Page<EvaluationVO> page = evaluationService.getUserEvaluations(userId, pageNum, pageSize);
         return Result.success(PageResult.of(page));
     }

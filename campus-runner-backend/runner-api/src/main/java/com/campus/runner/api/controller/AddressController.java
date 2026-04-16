@@ -29,7 +29,7 @@ public class AddressController {
 
     @Operation(summary = "获取地址详情")
     @GetMapping("/{id}")
-    public Result<AddressVO> detail(@PathVariable Long id) {
+    public Result<AddressVO> detail(@PathVariable(name = "id") Long id) {
         return Result.success(addressService.getAddressDetail(id));
     }
 
@@ -51,7 +51,7 @@ public class AddressController {
 
     @Operation(summary = "删除地址")
     @DeleteMapping("/{id}")
-    public Result<Void> delete(@PathVariable Long id) {
+    public Result<Void> delete(@PathVariable(name = "id") Long id) {
         Long userId = getCurrentUserId();
         addressService.deleteAddress(userId, id);
         return Result.success();
@@ -59,7 +59,7 @@ public class AddressController {
 
     @Operation(summary = "设为默认地址")
     @PostMapping("/{id}/default")
-    public Result<Void> setDefault(@PathVariable Long id) {
+    public Result<Void> setDefault(@PathVariable(name = "id") Long id) {
         Long userId = getCurrentUserId();
         addressService.setDefaultAddress(userId, id);
         return Result.success();

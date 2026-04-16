@@ -40,9 +40,9 @@ public class WalletController {
     @Operation(summary = "交易记录")
     @GetMapping("/transactions")
     public Result<PageResult<TransactionRecordVO>> getTransactionRecords(
-            @RequestParam(required = false) Integer type,
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize) {
+            @RequestParam(name = "type", required = false) Integer type,
+            @RequestParam(name = "pageNum", defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize) {
         Long userId = 1L;
         Page<TransactionRecordVO> page = walletService.getTransactionRecords(userId, type, pageNum, pageSize);
         return Result.success(PageResult.of(page));
