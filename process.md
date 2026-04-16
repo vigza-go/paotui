@@ -283,6 +283,16 @@ mysql -u root -p < database/schema.sql
 - curl http://localhost:8080/api/evaluation/order/1 - 返回200
 - curl http://localhost:8081/admin/statistics/overview - 返回200
 
+### 数据库初始化脚本同步 (2026-04-16)
+
+**同步内容:**
+将运行时添加的deleted字段同步到schema.sql，确保新环境部署时表结构完整。
+
+**同步的表:**
+- user_auth, task_category, user_address, wallet, transaction_record
+- withdraw_apply, chat_session, chat_message, evaluation, report_appeal
+- system_notice, user_notification, operation_log, task_favorite, user_feedback, sys_config
+
 ---
 
-*最后更新时间: 2026-04-15*
+*最后更新时间: 2026-04-16*
