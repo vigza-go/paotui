@@ -293,6 +293,23 @@ mysql -u root -p < database/schema.sql
 - withdraw_apply, chat_session, chat_message, evaluation, report_appeal
 - system_notice, user_notification, operation_log, task_favorite, user_feedback, sys_config
 
----
+### 第六轮调试 (2026-04-16)
 
-*最后更新时间: 2026-04-16*
+**问题: POST请求认证异常**
+- GET请求正常，POST /api/task返回401"用户未登录"
+- 日志显示拦截器正常通过，UserContextHolder已设置userId
+- Service层getCurrentUserId()获取到null
+- 分析: 可能是异步处理或线程上下文问题
+
+**环境切换:**
+- 切换到系统MySQL (localhost:3306)
+- 已执行schema.sql初始化完整表结构
+- Redis和MySQL运行正常
+
+**测试结果:**
+- 注册/登录API正常
+- 用户信息、钱包、地址等GET接口正常
+- 任务列表GET接口正常
+- POST创建任务接口异常(401)
+
+---
