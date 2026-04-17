@@ -229,6 +229,17 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         TaskDetailVO vo = new TaskDetailVO();
         BeanUtil.copyProperties(order, vo);
 
+        // 设置分类名称
+        if (order.getCategoryId() != null) {
+            TaskCategory category = categoryMapper.selectById(order.getCategoryId());
+            if (category != null) {
+                vo.setCategoryName(category.getName());
+            }
+        }
+
+        // 设置状态描述
+        vo.setStatusDesc(OrderStatusEnum.getDescByCode(order.getStatus()));
+
         if (order.getPublisherId() != null) {
             User publisher = userMapper.selectById(order.getPublisherId());
             if (publisher != null) {
@@ -306,6 +317,8 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
                 vo.setCategoryName(category.getName());
             }
         }
+
+        vo.setStatusDesc(OrderStatusEnum.getDescByCode(order.getStatus()));
 
         return vo;
     }

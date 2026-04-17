@@ -28,4 +28,9 @@ public enum OrderStatusEnum {
         }
         return null;
     }
+
+    public static String getDescByCode(Integer code) {
+        OrderStatusEnum status = getByCode(code);
+        return status != null ? status.getDesc() : "";
+    }
 }

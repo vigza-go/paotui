@@ -27,9 +27,15 @@
           </template>
         </el-table-column>
         <el-table-column prop="createTime" label="接单时间" width="180" />
-        <el-table-column label="操作" width="150" fixed="right">
+        <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
             <el-button type="primary" text @click="viewDetail(row.id)">查看</el-button>
+            <template v-if="row.status === 1">
+              <el-button type="success" text @click="handlePickup(row)">确认取件</el-button>
+            </template>
+            <template v-else-if="row.status === 2">
+              <el-button type="success" text @click="handleComplete(row)">确认送达</el-button>
+            </template>
           </template>
         </el-table-column>
       </el-table>
@@ -50,7 +56,8 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getMyAcceptedTasks } from '@/api/task'
+import { getMyAcceptedTasks, pickupTask, completeTask } from '@/api/task'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const router = useRouter()
 const loading = ref(false)
@@ -77,6 +84,20 @@ const loadTasks = async () => {
 
 const viewDetail = (id) => {
   router.push(`/task/${id}`)
+}
+
+const handlePickup = async (row) => {
+  await ElMessageBox.confirm('确认已取件？', '提示')
+  await pickupTask(row.id)
+  ElMessage.success('已确认取件')
+  loadTasks()
+}
+
+const handleComplete = async (row) => {
+  await ElMessageBox.confirm('确认已送达？', '提示')
+  await completeTask(row.id)
+  ElMessage.success('已确认送达')
+  loadTasks()
 }
 
 const getStatusType = (status) => {

@@ -36,11 +36,17 @@
         <template v-if="task.status === 0">
           <el-button type="primary" size="large" @click="handleAccept">接单</el-button>
         </template>
-        <template v-else-if="task.status === 2">
+        <template v-else-if="task.status === 1">
           <el-button type="primary" size="large" @click="handlePickup">确认取件</el-button>
+          <el-button size="large" @click="goChat">联系对方</el-button>
+        </template>
+        <template v-else-if="task.status === 2">
+          <el-button type="primary" size="large" @click="handleComplete">确认送达</el-button>
+          <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
         <template v-else-if="task.status === 3">
           <el-button type="primary" size="large" @click="handleConfirm">确认收货</el-button>
+          <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
       </div>
     </el-card>
@@ -50,7 +56,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getTaskDetail, acceptTask, confirmTask } from '@/api/task'
+import { getTaskDetail, acceptTask, pickupTask, completeTask, confirmTask } from '@/api/task'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const route = useRoute()
@@ -77,7 +83,15 @@ const handleAccept = async () => {
 
 const handlePickup = async () => {
   await ElMessageBox.confirm('确认已取件？', '提示')
+  await pickupTask(task.value.id)
   ElMessage.success('已确认取件')
+  loadDetail()
+}
+
+const handleComplete = async () => {
+  await ElMessageBox.confirm('确认已送达？', '提示')
+  await completeTask(task.value.id)
+  ElMessage.success('已确认送达')
   loadDetail()
 }
 
@@ -86,6 +100,10 @@ const handleConfirm = async () => {
   await confirmTask(task.value.id)
   ElMessage.success('已确认收货')
   loadDetail()
+}
+
+const goChat = () => {
+  router.push(`/chat/${task.value.id}`)
 }
 
 const getCategoryType = (name) => {
