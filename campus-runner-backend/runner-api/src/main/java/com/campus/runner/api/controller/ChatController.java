@@ -1,8 +1,10 @@
 package com.campus.runner.api.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.campus.runner.common.annotation.RequireLogin;
 import com.campus.runner.common.result.PageResult;
 import com.campus.runner.common.result.Result;
+import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.ChatMessageDTO;
 import com.campus.runner.service.service.ChatService;
 import com.campus.runner.service.vo.ChatMessageVO;
@@ -22,6 +24,7 @@ public class ChatController {
     @Autowired
     private ChatService chatService;
 
+    @RequireLogin
     @Operation(summary = "获取或创建会话")
     @GetMapping("/session/{orderId}")
     public Result<?> getOrCreateSession(@PathVariable(name = "orderId") Long orderId) {
@@ -34,6 +37,7 @@ public class ChatController {
         chatService.sendMessage(messageDTO);
     }
 
+    @RequireLogin
     @Operation(summary = "发送消息(HTTP)")
     @PostMapping("/send")
     public Result<Void> sendHttpMessage(@Valid @RequestBody ChatMessageDTO messageDTO) {
@@ -41,6 +45,7 @@ public class ChatController {
         return Result.success();
     }
 
+    @RequireLogin
     @Operation(summary = "获取聊天记录")
     @GetMapping("/history/{sessionId}")
     public Result<PageResult<ChatMessageVO>> getMessageHistory(
@@ -51,18 +56,20 @@ public class ChatController {
         return Result.success(PageResult.of(page));
     }
 
+    @RequireLogin
     @Operation(summary = "标记已读")
     @PostMapping("/read/{sessionId}")
     public Result<Void> markAsRead(@PathVariable(name = "sessionId") Long sessionId) {
-        Long userId = 1L;
+        Long userId = UserContextHolder.getUserId();
         chatService.markAsRead(sessionId, userId);
         return Result.success();
     }
 
+    @RequireLogin
     @Operation(summary = "获取未读消息数")
     @GetMapping("/unread")
     public Result<Integer> getUnreadCount() {
-        Long userId = 1L;
+        Long userId = UserContextHolder.getUserId();
         return Result.success(chatService.getUnreadCount(userId));
     }
 }

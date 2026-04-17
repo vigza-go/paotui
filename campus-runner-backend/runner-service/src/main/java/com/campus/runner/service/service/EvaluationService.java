@@ -8,9 +8,9 @@ import com.campus.runner.service.vo.EvaluationVO;
 
 public interface EvaluationService extends IService<Evaluation> {
 
-    void evaluate(EvaluationDTO evaluationDTO);
+    void evaluate(EvaluationDTO evaluationDTO, Long userId);
 
-    EvaluationVO getEvaluationByOrder(Long orderId, Long userId);
+    EvaluationVO getEvaluationByOrder(Long orderId);
 
     Page<EvaluationVO> getUserEvaluations(Long userId, Integer pageNum, Integer pageSize);
 }

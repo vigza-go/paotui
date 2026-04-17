@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.runner.common.exception.BusinessException;
-import com.campus.runner.common.utils.SnowflakeIdGenerator;
+import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.EvaluationDTO;
 import com.campus.runner.service.entity.Evaluation;
 import com.campus.runner.service.entity.TaskOrder;
@@ -35,8 +35,7 @@ public class EvaluationServiceImpl extends ServiceImpl<EvaluationMapper, Evaluat
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void evaluate(EvaluationDTO evaluationDTO) {
-        Long userId = getCurrentUserId();
+    public void evaluate(EvaluationDTO evaluationDTO, Long userId) {
         
         TaskOrder order = orderMapper.selectById(evaluationDTO.getOrderId());
         if (order == null) {
@@ -78,16 +77,15 @@ public class EvaluationServiceImpl extends ServiceImpl<EvaluationMapper, Evaluat
     }
 
     @Override
-    public EvaluationVO getEvaluationByOrder(Long orderId, Long userId) {
+    public EvaluationVO getEvaluationByOrder(Long orderId) {
         Evaluation evaluation = lambdaQuery()
                 .eq(Evaluation::getOrderId, orderId)
-                .eq(Evaluation::getEvaluatorId, userId)
                 .one();
-        
+
         if (evaluation == null) {
             return null;
         }
-        
+
         return convertToVO(evaluation);
     }
 
@@ -113,10 +111,6 @@ public class EvaluationServiceImpl extends ServiceImpl<EvaluationMapper, Evaluat
         resultPage.setRecords(voList);
         
         return resultPage;
-    }
-
-    private Long getCurrentUserId() {
-        return 1L;
     }
 
     private void updateUserCredit(Long userId, Integer score) {
