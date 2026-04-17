@@ -423,3 +423,59 @@ mysql -u root -p < database/schema.sql
 **Git提交:** 待提交
 
 ---
+
+### 第十二轮完善 (2026-04-17)
+
+**前端功能完善:**
+1. TaskDetail.vue添加订单完成后评价功能
+   - 确认收货后自动弹出评价对话框
+   - 支持综合评分、服务态度、速度多维度评价
+   - 已评价订单显示"已评价"标签
+2. OrderManage.vue添加订单详情查看功能
+   - 点击查看按钮弹出订单详情对话框
+   - 显示订单完整信息（地址、电话、时间等）
+
+**Git提交:** 待提交
+
+### 后续工作
+- [ ] 完成所有功能的自测验证
+- [ ] 编写项目README文档
+
+### 当前项目状态
+
+**后端API (Spring Boot):**
+- ✅ 用户认证: 登录、注册、发送验证码
+- ✅ 用户管理: 个人信息、密码修改
+- ✅ 任务管理: 发布、接单、取件、送达、确认、取消
+- ✅ 钱包管理: 余额查询、交易记录、提现申请
+- ✅ 聊天管理: 会话、消息收发
+- ✅ 评价管理: 评价提交、查询
+- ✅ 地址管理: CRUD、默认地址
+- ✅ 后台管理: 用户、订单、提现、数据统计
+
+**前端页面 (Vue 3):**
+- ✅ 登录/注册
+- ✅ 首页任务列表
+- ✅ 任务发布
+- ✅ 任务详情（含评价功能）
+- ✅ 我的发布
+- ✅ 我接的任务
+- ✅ 个人中心
+- ✅ 钱包
+- ✅ 聊天
+- ✅ 后台管理: 仪表盘、用户管理、订单管理（含详情查看）、提现管理
+- ✅ 底部导航栏
+
+**数据库:**
+- ✅ 20张核心表，schema.sql完整
+- ✅ 包含deleted字段（逻辑删除）
+
+**主要修复内容:**
+1. TaskOrderServiceImpl.getTaskDetail添加categoryName和statusDesc
+2. OrderStatusEnum添加getDescByCode方法
+3. TaskDetail.vue和MyAccepted.vue操作按钮修复
+4. Controller层userId硬编码问题修复
+5. EvaluationServiceImpl.getCurrentUserId硬编码问题修复
+6. MainLayout.vue添加底部导航栏
+7. TaskDetail.vue添加订单完成后评价功能
+8. OrderManage.vue添加订单详情查看功能

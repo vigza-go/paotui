@@ -8,7 +8,7 @@
         </div>
         <div class="reward">赏金: ¥{{ task.reward }}</div>
       </div>
-      
+
       <el-descriptions :column="2" border>
         <el-descriptions-item label="订单状态">
           <el-tag :type="getStatusType(task.status)">{{ task.statusDesc }}</el-tag>
@@ -21,17 +21,17 @@
         <el-descriptions-item label="期望时间" v-if="task.expectTime">{{ task.expectTime }}</el-descriptions-item>
         <el-descriptions-item label="物品名称" v-if="task.itemName">{{ task.itemName }}</el-descriptions-item>
       </el-descriptions>
-      
+
       <div class="description" v-if="task.description">
         <h4>任务描述</h4>
         <p>{{ task.description }}</p>
       </div>
-      
+
       <div class="remark" v-if="task.remark">
         <h4>备注</h4>
         <p>{{ task.remark }}</p>
       </div>
-      
+
       <div class="actions">
         <template v-if="task.status === 0">
           <el-button type="primary" size="large" @click="handleAccept">接单</el-button>
@@ -48,29 +48,77 @@
           <el-button type="primary" size="large" @click="handleConfirm">确认收货</el-button>
           <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
+        <template v-else-if="task.status === 4">
+          <el-button size="large" @click="goChat">联系对方</el-button>
+          <el-button v-if="!hasEvaluated" type="success" size="large" @click="showEvaluateDialog">立即评价</el-button>
+          <el-tag v-else type="success" size="large">已评价</el-tag>
+        </template>
       </div>
     </el-card>
+
+    <el-dialog v-model="evaluateVisible" title="服务评价" width="500px">
+      <el-form :model="evaluateForm" label-width="80px">
+        <el-form-item label="综合评分">
+          <el-rate v-model="evaluateForm.rating" show-text :texts="['极差', '较差', '一般', '满意', '非常满意']" />
+        </el-form-item>
+        <el-form-item label="服务态度">
+          <el-rate v-model="evaluateForm.serviceScore" />
+        </el-form-item>
+        <el-form-item label="完成速度">
+          <el-rate v-model="evaluateForm.speedScore" />
+        </el-form-item>
+        <el-form-item label="评价内容">
+          <el-input v-model="evaluateForm.content" type="textarea" :rows="3" placeholder="请输入评价内容" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="evaluateVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleSubmitEvaluation">提交评价</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getTaskDetail, acceptTask, pickupTask, completeTask, confirmTask } from '@/api/task'
+import { submitEvaluation, getOrderEvaluation } from '@/api/evaluation'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const route = useRoute()
 const router = useRouter()
 const loading = ref(false)
 const task = ref(null)
+const hasEvaluated = ref(false)
+const evaluateVisible = ref(false)
+
+const evaluateForm = reactive({
+  rating: 5,
+  serviceScore: 5,
+  speedScore: 5,
+  content: ''
+})
 
 const loadDetail = async () => {
   loading.value = true
   try {
     const res = await getTaskDetail(route.params.id)
     task.value = res.data
+    if (task.value.status === 4) {
+      checkEvaluation()
+    }
   } finally {
     loading.value = false
+  }
+}
+
+const checkEvaluation = async () => {
+  try {
+    const res = await getOrderEvaluation(route.params.id)
+    hasEvaluated.value = !!res.data
+  } catch {
+    hasEvaluated.value = false
   }
 }
 
@@ -99,6 +147,31 @@ const handleConfirm = async () => {
   await ElMessageBox.confirm('确认已收到物品？', '提示')
   await confirmTask(task.value.id)
   ElMessage.success('已确认收货')
+  loadDetail()
+  setTimeout(() => {
+    showEvaluateDialog()
+  }, 500)
+}
+
+const showEvaluateDialog = () => {
+  evaluateVisible.value = true
+}
+
+const handleSubmitEvaluation = async () => {
+  if (evaluateForm.rating === 0) {
+    ElMessage.warning('请选择评分')
+    return
+  }
+  await submitEvaluation({
+    orderId: task.value.id,
+    rating: evaluateForm.rating,
+    serviceScore: evaluateForm.serviceScore,
+    speedScore: evaluateForm.speedScore,
+    content: evaluateForm.content
+  })
+  ElMessage.success('评价成功')
+  evaluateVisible.value = false
+  hasEvaluated.value = true
   loadDetail()
 }
 

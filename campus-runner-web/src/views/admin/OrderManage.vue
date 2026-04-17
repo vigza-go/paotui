@@ -52,6 +52,26 @@
         />
       </div>
     </el-card>
+
+    <el-dialog v-model="detailVisible" title="订单详情" width="700px">
+      <el-descriptions v-if="currentOrder" :column="2" border>
+        <el-descriptions-item label="订单号">{{ currentOrder.orderNo }}</el-descriptions-item>
+        <el-descriptions-item label="订单状态">
+          <el-tag :type="getStatusType(currentOrder.status)">{{ currentOrder.statusDesc }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="任务类型">{{ currentOrder.categoryName }}</el-descriptions-item>
+        <el-descriptions-item label="赏金">¥{{ currentOrder.reward }}</el-descriptions-item>
+        <el-descriptions-item label="取件地址" :span="2">{{ currentOrder.pickupAddress }}</el-descriptions-item>
+        <el-descriptions-item label="取件电话">{{ currentOrder.pickupPhone }}</el-descriptions-item>
+        <el-descriptions-item label="送达地址" :span="2">{{ currentOrder.deliveryAddress }}</el-descriptions-item>
+        <el-descriptions-item label="收件电话">{{ currentOrder.deliveryPhone }}</el-descriptions-item>
+        <el-descriptions-item label="发布时间">{{ currentOrder.createTime }}</el-descriptions-item>
+        <el-descriptions-item label="完成时间">{{ currentOrder.completeTime || '-' }}</el-descriptions-item>
+      </el-descriptions>
+      <template #footer>
+        <el-button @click="detailVisible = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -68,6 +88,8 @@ const pageSize = ref(10)
 const keyword = ref('')
 const orderStatus = ref(null)
 const categories = ref([])
+const detailVisible = ref(false)
+const currentOrder = ref(null)
 
 const loadOrders = async () => {
   loading.value = true
@@ -91,7 +113,8 @@ const getStatusType = (status) => {
 }
 
 const viewDetail = (row) => {
-  ElMessage.info(`查看订单: ${row.orderNo}`)
+  currentOrder.value = row
+  detailVisible.value = true
 }
 
 onMounted(() => {
