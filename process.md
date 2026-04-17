@@ -343,9 +343,26 @@ mysql -u root -p < database/schema.sql
 
 ### 第九轮完善 (2026-04-17)
 
-**继续完善内容:**
-1. 完善前端页面细节
-2. 前后端接口联调
-3. 数据库初始化脚本完善
+**前后端接口修复:**
+1. 修复TaskOrderServiceImpl.getTaskDetail缺失categoryName和statusDesc
+2. 修复OrderStatusEnum添加getDescByCode方法
+3. 修复TaskDetail.vue状态判断(1-确认取件, 2-确认送达)
+4. 修复MyAccepted.vue添加确认取件和确认送达按钮
+
+### 第十轮修复 (2026-04-17)
+
+**Controller层userId硬编码问题修复:**
+1. WalletController使用UserContextHolder获取userId
+2. ChatController使用UserContextHolder获取userId
+3. EvaluationController添加@RequireLogin和userId参数
+4. AddressController使用UserContextHolder获取userId
+5. EvaluationServiceImpl修复getCurrentUserId硬编码返回1L问题
+6. EvaluationService接口方法签名更新
+
+### 后续工作
+- [ ] 完善前端评价功能
+- [ ] 完善前端地址管理
+- [ ] 完善前端钱包页面
+- [ ] 完善后台管理功能
 
 ---
