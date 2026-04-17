@@ -57,6 +57,13 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 
+redisson:
+  config:
+    singleServerConfig:
+      address: "redis://localhost:6379"
+      password: ~
+      database: 0
+
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
   type-aliases-package: com.campus.runner.service.entity
@@ -84,10 +91,10 @@ file:
 sms:
   provider: console
   aliyun:
-    access-key-id: 
-    access-key-secret: 
-    sign-name: 
-    template-code: 
+    access-key-id:
+    access-key-secret:
+    sign-name:
+    template-code:
 
 knife4j:
   enable: true
