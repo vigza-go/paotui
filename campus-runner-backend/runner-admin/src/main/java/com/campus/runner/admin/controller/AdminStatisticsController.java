@@ -63,8 +63,9 @@ public class AdminStatisticsController {
 
     @Operation(summary = "管理员登录")
     @PostMapping("/login")
-    public Result<Map<String, Object>> login(@RequestParam(name = "username") String username,
-                                              @RequestParam(name = "password") String password) {
+    public Result<Map<String, Object>> login(@RequestBody Map<String, String> loginData) {
+        String username = loginData.get("username");
+        String password = loginData.get("password");
         SysAdmin admin = adminMapper.selectOne(
                 new LambdaQueryWrapper<SysAdmin>()
                         .eq(SysAdmin::getUsername, username)

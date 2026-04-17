@@ -70,8 +70,8 @@ const loadUsers = async () => {
     const res = await getUserList({
       pageNum: pageNum.value,
       pageSize: pageSize.value,
-      keyword: keyword.value,
-      status: status.value
+      keyword: keyword.value || undefined,
+      status: status.value || undefined
     })
     users.value = res.data.list || []
     total.value = res.data.total || 0

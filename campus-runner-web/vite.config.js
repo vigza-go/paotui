@@ -30,7 +30,23 @@ export default defineConfig({
         target: 'http://localhost:8080',
         changeOrigin: true
       },
-      '/admin': {
+      '/admin/statistics': {
+        target: 'http://localhost:8081',
+        changeOrigin: true
+      },
+      '/admin/user': {
+        target: 'http://localhost:8081',
+        changeOrigin: true
+      },
+      '/admin/order': {
+        target: 'http://localhost:8081',
+        changeOrigin: true
+      },
+      '/admin/withdraw': {
+        target: 'http://localhost:8081',
+        changeOrigin: true
+      },
+      '/admin/report': {
         target: 'http://localhost:8081',
         changeOrigin: true
       }

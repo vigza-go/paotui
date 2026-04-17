@@ -62,26 +62,24 @@ adminRequest.interceptors.response.use(
 
 export default adminRequest
 
-const ADMIN_BASE = '/admin'
-
 export function adminLogin(username, password) {
   return adminRequest({
-    url: `${ADMIN_BASE}/statistics/login`,
+    url: `/statistics/login`,
     method: 'post',
-    params: { username, password }
+    data: { username, password }
   })
 }
 
 export function getOverview() {
   return adminRequest({
-    url: `${ADMIN_BASE}/statistics/overview`,
+    url: `/statistics/overview`,
     method: 'get'
   })
 }
 
 export function getUserList(params) {
   return adminRequest({
-    url: `${ADMIN_BASE}/user/list`,
+    url: `/user/list`,
     method: 'get',
     params
   })
@@ -89,21 +87,21 @@ export function getUserList(params) {
 
 export function banUser(id) {
   return adminRequest({
-    url: `${ADMIN_BASE}/user/${id}/ban`,
+    url: `/user/${id}/ban`,
     method: 'post'
   })
 }
 
 export function unbanUser(id) {
   return adminRequest({
-    url: `${ADMIN_BASE}/user/${id}/unban`,
+    url: `/user/${id}/unban`,
     method: 'post'
   })
 }
 
 export function getOrderList(params) {
   return adminRequest({
-    url: `${ADMIN_BASE}/order/list`,
+    url: `/order/list`,
     method: 'get',
     params
   })
@@ -111,7 +109,7 @@ export function getOrderList(params) {
 
 export function getWithdrawList(params) {
   return adminRequest({
-    url: `${ADMIN_BASE}/withdraw/list`,
+    url: `/withdraw/list`,
     method: 'get',
     params
   })
@@ -119,22 +117,22 @@ export function getWithdrawList(params) {
 
 export function approveWithdraw(id) {
   return adminRequest({
-    url: `${ADMIN_BASE}/withdraw/${id}/approve`,
+    url: `/withdraw/${id}/approve`,
     method: 'post'
   })
 }
 
 export function rejectWithdraw(id, reason) {
   return adminRequest({
-    url: `${ADMIN_BASE}/withdraw/${id}/reject`,
+    url: `/withdraw/${id}/reject`,
     method: 'post',
-    params: { reason }
+    data: { reason }
   })
 }
 
 export function getReportList(params) {
   return adminRequest({
-    url: `${ADMIN_BASE}/report/list`,
+    url: `/report/list`,
     method: 'get',
     params
   })
@@ -142,8 +140,8 @@ export function getReportList(params) {
 
 export function handleReport(id, result) {
   return adminRequest({
-    url: `${ADMIN_BASE}/report/${id}/handle`,
+    url: `/report/${id}/handle`,
     method: 'post',
-    params: { result }
+    data: { result }
   })
 }
