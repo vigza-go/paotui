@@ -312,4 +312,40 @@ mysql -u root -p < database/schema.sql
 - 任务列表GET接口正常
 - POST创建任务接口异常(401)
 
+**问题根因找到:**
+- TaskController的createTask等方法缺少@RequireLogin注解
+- 拦截器根据方法上的@RequireLogin注解决定是否验证登录
+- 由于缺少注解，拦截器跳过了登录验证，导致UserContextHolder未设置userId
+
+**第七轮修复 (2026-04-16):**
+
+**修复内容:**
+1. TaskController添加@RequireLogin注解到需要认证的方法
+2. TaskOrderServiceImpl.createTask等方法添加userId参数
+3. TaskQueryDTO添加pageNum和pageSize字段
+4. TaskOrderService接口更新方法签名
+
+**Git提交:** be11578 - 修复任务创建API认证问题
+
+**注意:** 后端进程在长时间运行后可能崩溃，需要进一步调查原因
+
+---
+
+### 第八轮完善 (2026-04-17)
+
+**前端UI完善:**
+1. MainLayout.vue添加底部常驻导航栏（首页、发布任务、我的订单、个人中心）
+2. 底部导航栏样式适配移动端
+
+**第八轮Git提交:** 提交前端UI完善代码
+
+---
+
+### 第九轮完善 (2026-04-17)
+
+**继续完善内容:**
+1. 完善前端页面细节
+2. 前后端接口联调
+3. 数据库初始化脚本完善
+
 ---

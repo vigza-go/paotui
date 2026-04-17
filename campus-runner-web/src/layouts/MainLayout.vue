@@ -55,6 +55,25 @@
       <el-footer class="footer">
         <p>© 2026 校园跑腿互助平台 | 服务于本校师生</p>
       </el-footer>
+
+      <div class="bottom-nav">
+        <div class="nav-item" @click="router.push('/home')">
+          <el-icon><HomeFilled /></el-icon>
+          <span>首页</span>
+        </div>
+        <div class="nav-item publish-btn" @click="router.push('/task/create')">
+          <el-icon><Plus /></el-icon>
+          <span>发布</span>
+        </div>
+        <div class="nav-item" @click="router.push('/my/published')">
+          <el-icon><List /></el-icon>
+          <span>订单</span>
+        </div>
+        <div class="nav-item" @click="router.push('/user')">
+          <el-icon><UserFilled /></el-icon>
+          <span>我的</span>
+        </div>
+      </div>
     </el-container>
   </div>
 </template>
@@ -144,6 +163,7 @@ const handleCommand = (command) => {
   width: 100%;
   margin: 0 auto;
   padding: 20px;
+  padding-bottom: 80px;
 }
 
 .footer {
@@ -152,5 +172,45 @@ const handleCommand = (command) => {
   color: #999;
   font-size: 12px;
   border-top: 1px solid #eee;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #999;
+    font-size: 12px;
+    cursor: pointer;
+    flex: 1;
+
+    .el-icon {
+      font-size: 22px;
+    }
+
+    &.active {
+      color: #409eff;
+    }
+  }
+
+  .publish-btn {
+    .el-icon {
+      font-size: 28px;
+      color: #409eff;
+    }
+  }
 }
 </style>
