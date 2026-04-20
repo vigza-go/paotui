@@ -19,6 +19,7 @@ import com.campus.runner.service.mapper.TaskCategoryMapper;
 import com.campus.runner.service.mapper.TaskOrderMapper;
 import com.campus.runner.service.mapper.UserMapper;
 import com.campus.runner.service.service.TaskOrderService;
+import com.campus.runner.service.service.SensitiveWordService;
 import com.campus.runner.service.service.WalletService;
 import com.campus.runner.service.vo.TaskDetailVO;
 import com.campus.runner.service.vo.TaskListVO;
@@ -44,12 +45,23 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     @Autowired
     private WalletService walletService;
 
+    @Autowired
+    private SensitiveWordService sensitiveWordService;
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createTask(TaskCreateDTO createDTO, Long userId) {
         User user = userMapper.selectById(userId);
         if (user == null) {
             throw new BusinessException("用户不存在");
+        }
+
+        // 敏感词检查
+        String title = createDTO.getTitle() != null ? createDTO.getTitle() : "";
+        String description = createDTO.getDescription() != null ? createDTO.getDescription() : "";
+        String fullText = title + " " + description;
+        if (sensitiveWordService.containsSensitiveWord(fullText)) {
+            throw new BusinessException("任务内容包含敏感词，请修改后重试");
         }
 
         // 冻结赏金
