@@ -492,69 +492,71 @@ mysql -u root -p < database/schema.sql
 
 ### 第一阶段：修复 P0 级严重 Bug（最高优先级）
 
-| 序号 | 任务 | 问题 | 修复方案 |
-|------|------|------|----------|
-| 1 | **任务发布冻结钱包** | createTask() 未冻结赏金，资金流断裂 | 在 TaskOrderServiceImpl.createTask() 添加 walletService.freeze() |
-| 2 | **聊天 senderId 硬编码** | ChatServiceImpl.getCurrentUserId() 返回 1L | 改用 UserContextHolder.getUserId() |
-| 3 | **后台登录无 token** | AdminStatisticsController.login() 不返回 JWT | 添加 token 生成与返回，配置 AdminInterceptor |
-| 4 | **WebSocket 前端连接** | 前端无 WebSocket 代码，聊天靠轮询 | 实现 ws 连接、消息订阅、发送 |
+| 序号 | 任务 | 问题 | 状态 |
+|------|------|------|------|
+| 1 | **任务发布冻结钱包** | createTask() 未冻结赏金，资金流断裂 | ✅ 已修复 |
+| 2 | **聊天 senderId 硬编码** | ChatServiceImpl.getCurrentUserId() 返回 1L | ✅ 已修复 |
+| 3 | **后台登录无 token** | AdminStatisticsController.login() 不返回 JWT | ✅ 已修复 |
+| 4 | **WebSocket 前端连接** | 前端无 WebSocket 代码，聊天靠轮询 | ⚠️ 待完成 |
 
 ---
 
 ### 第二阶段：完善 P0 核心功能
 
-| 序号 | 任务 | 说明 |
-|------|------|------|
-| 5 | **微信登录** | 当前返回"暂未开放"，需对接微信授权 |
-| 6 | **身份认证审核** | 学号/edu邮箱认证缺后端审核流程 |
-| 7 | **充值对接支付** | 当前充值只是数字++，需对接微信/支付宝 |
-| 8 | **任务排序** | sortBy 参数收到但未使用 |
-| 9 | **防恶意抢单** | 无验证逻辑 |
-| 10 | **双方互评** | 当前仅发单方可评价 |
+| 序号 | 任务 | 说明 | 状态 |
+|------|------|------|------|
+| 5 | **微信登录** | 当前返回"暂未开放"，需对接微信授权 | ⚠️ 待完成 |
+| 6 | **身份认证审核** | 学号/edu邮箱认证缺后端审核流程 | ⚠️ 待完成 |
+| 7 | **充值对接支付** | 当前充值只是数字++，需对接微信/支付宝 | ⚠️ 待完成 |
+| 8 | **任务排序** | sortBy 参数收到但未使用 | ✅ 已修复 |
+| 9 | **防恶意抢单** | 无验证逻辑 | ✅ 已修复 |
+| 10 | **双方互评** | 当前仅发单方可评价 | ✅ 已修复 |
 
 ---
 
 ### 第三阶段：后台管理补全（P1）
 
-| 序号 | 任务 | 说明 |
-|------|------|------|
-| 11 | **公告管理 API** | system_notice 表存在但无接口 |
-| 12 | **内容审核 API** | 任务内容审核缺失 |
-| 13 | **站内通知 API** | user_notification 无接口 |
-| 14 | **用户反馈 API** | user_feedback 无接口 |
-| 15 | **数据导出** | 统计无 Excel/CSV 导出 |
-| 16 | **数据趋势图** | 仪表盘只有 4 个 count |
+| 序号 | 任务 | 说明 | 状态 |
+|------|------|------|------|
+| 11 | **公告管理 API** | system_notice 表存在但无接口 | ✅ 已完成 |
+| 12 | **内容审核 API** | 任务内容审核缺失 | ⚠️ 待完成 |
+| 13 | **站内通知 API** | user_notification 无接口 | ✅ 已完成 |
+| 14 | **用户反馈 API** | user_feedback 无接口 | ⚠️ 待完成 |
+| 15 | **数据导出** | 统计无 Excel/CSV 导出 | ⚠️ 待完成 |
+| 16 | **数据趋势图** | 仪表盘只有 4 个 count | ⚠️ 待完成 |
 
 ---
 
 ### 第四阶段：体验增强（P1）
 
-| 序号 | 任务 | 说明 |
-|------|------|------|
-| 17 | **任务提醒推送** | 附近/偏好任务推送 |
-| 18 | **任务收藏 API** | task_favorite 表存在但无接口 |
-| 19 | **用户举报 API** | report_appeal 无用户端接口 |
-| 20 | **地图功能** | 地图选点、距离计算 |
+| 序号 | 任务 | 说明 | 状态 |
+|------|------|------|------|
+| 17 | **任务提醒推送** | 附近/偏好任务推送 | ⚠️ 待完成 |
+| 18 | **任务收藏 API** | task_favorite 表存在但无接口 | ✅ 已完成 |
+| 19 | **用户举报 API** | report_appeal 无用户端接口 | ✅ 已完成 |
+| 20 | **地图功能** | 地图选点、距离计算 | ⚠️ 待完成 |
 
 ---
 
 ### 第五阶段：收尾与文档
 
-| 序号 | 任务 |
-|------|------|
-| 21 | 更新 process.md 如实反映进度 |
-| 22 | 补充单元测试 |
-| 23 | 编写 README 部署文档 |
+| 序号 | 任务 | 状态 |
+|------|------|------|
+| 21 | 更新 process.md 如实反映进度 | 🔄 进行中 |
+| 22 | 补充单元测试 | ⚠️ 待完成 |
+| 23 | 编写 README 部署文档 | ⚠️ 待完成 |
 
 ---
 
-### 已知 Bug 清单（必须修复）
+### 已修复 Bug 清单
 
-1. **资金安全隐患（严重）** — `TaskOrderServiceImpl.createTask()` 未冻结钱包，用户可无限发任务不扣款
-2. **聊天身份 Bug（严重）** — `ChatServiceImpl.getCurrentUserId()` 硬编码返回 `1L`，所有消息都算 userId=1
-3. **后台登录失效（严重）** — `AdminStatisticsController.login()` 不返回 JWT token，登录后无法保持会话
-4. 任务列表 sortBy 参数无效（中等）
-5. 充值接口不实际扣款（中等）
+1. ✅ **资金安全隐患** — `createTask()` 添加 `walletService.freeze()` 冻结赏金
+2. ✅ **聊天身份 Bug** — `ChatServiceImpl.getCurrentUserId()` 改用 `UserContextHolder.getUserId()`
+3. ✅ **后台登录失效** — 添加 AdminContextHolder、AdminAuthenticationInterceptor、AdminWebMvcConfig
+4. ✅ **任务列表 sortBy 无效** — 根据 sortBy 参数动态排序
+5. ✅ **autoConfirmOrder 资金流程** — 添加 deduct + income 完整资金流转
+6. ✅ **双方互评** — 新增 getOrderEvaluations 接口返回订单所有评价
+7. ✅ **防恶意抢单** — 添加用户封禁检查、信用分检查、订单数上限检查
 
 ---
 
