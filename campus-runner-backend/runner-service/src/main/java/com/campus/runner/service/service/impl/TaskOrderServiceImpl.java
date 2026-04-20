@@ -98,6 +98,28 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void acceptTask(Long taskId, Long userId) {
+        // 检查接单用户状态
+        User runner = userMapper.selectById(userId);
+        if (runner == null) {
+            throw new BusinessException("用户不存在");
+        }
+        if (runner.getStatus() != 1) {
+            throw new BusinessException("账号已被封禁，无法接单");
+        }
+        // 信用分低于60分不能接单
+        if (runner.getCreditScore() != null && runner.getCreditScore() < 60) {
+            throw new BusinessException("信用分不足，无法接单");
+        }
+
+        // 检查进行中的订单数
+        Long runningCount = lambdaQuery()
+                .eq(TaskOrder::getRunnerId, userId)
+                .in(TaskOrder::getStatus, OrderStatusEnum.ACCEPTED.getCode(), OrderStatusEnum.IN_PROGRESS.getCode())
+                .count();
+        if (runningCount >= 3) {
+            throw new BusinessException("进行中的订单已达上限，请先完成现有订单");
+        }
+
         TaskOrder order = getById(taskId);
 
         if (order == null) {
