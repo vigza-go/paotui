@@ -1,6 +1,6 @@
-/home/vigza/桌面/test/new/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/AdminApplication.java
-/home/vigza/桌面/test/new/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminOrderController.java
-/home/vigza/桌面/test/new/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminReportController.java
-/home/vigza/桌面/test/new/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminStatisticsController.java
-/home/vigza/桌面/test/new/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminUserController.java
-/home/vigza/桌面/test/new/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminWithdrawController.java
+/home/vigza/school/paotui/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/AdminApplication.java
+/home/vigza/school/paotui/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminOrderController.java
+/home/vigza/school/paotui/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminReportController.java
+/home/vigza/school/paotui/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminStatisticsController.java
+/home/vigza/school/paotui/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminUserController.java
+/home/vigza/school/paotui/campus-runner-backend/runner-admin/src/main/java/com/campus/runner/admin/controller/AdminWithdrawController.java

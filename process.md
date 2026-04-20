@@ -479,3 +479,14 @@ mysql -u root -p < database/schema.sql
 6. MainLayout.vue添加底部导航栏
 7. TaskDetail.vue添加订单完成后评价功能
 8. OrderManage.vue添加订单详情查看功能
+
+### 第十三次启动 (2026-04-20)
+
+**启动记录:**
+- MySQL: localhost:3306 (gapasea-mysql)
+- Redis: localhost:6379 (campus-runner-redis)
+- 后端API: http://localhost:8080 (PID: 126051)
+- 前端页面: http://localhost:3002 (PID: 126208)
+- Swagger文档: http://localhost:8080/doc.html
+
+**Git提交:** 待提交

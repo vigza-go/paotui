@@ -1,7 +1,7 @@
 import { useUserStore } from '@/stores/user'
 import { ElMessage } from 'element-plus'
 
-const whiteList = ['/login', '/register', '/home', '/']
+const whiteList = ['/login', '/register', '/home', '/', '/admin/login']
 
 export function setupPermissionGuard(router) {
   router.beforeEach(async (to, from, next) => {
