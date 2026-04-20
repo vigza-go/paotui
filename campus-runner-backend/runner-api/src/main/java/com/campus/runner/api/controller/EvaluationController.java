@@ -14,6 +14,8 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Tag(name = "评价管理", description = "订单评价相关接口")
 @RestController
 @RequestMapping("/api/evaluation")
@@ -31,11 +33,11 @@ public class EvaluationController {
         return Result.success();
     }
 
-    @Operation(summary = "获取订单评价")
+    @Operation(summary = "获取订单所有评价")
     @GetMapping("/order/{orderId}")
-    public Result<EvaluationVO> getByOrder(@PathVariable(name = "orderId") Long orderId) {
-        EvaluationVO vo = evaluationService.getEvaluationByOrder(orderId);
-        return Result.success(vo);
+    public Result<List<EvaluationVO>> getByOrder(@PathVariable(name = "orderId") Long orderId) {
+        List<EvaluationVO> list = evaluationService.getOrderEvaluations(orderId);
+        return Result.success(list);
     }
 
     @Operation(summary = "获取用户收到的评价")

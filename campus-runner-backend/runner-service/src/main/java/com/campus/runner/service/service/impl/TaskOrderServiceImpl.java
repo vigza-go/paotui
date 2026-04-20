@@ -19,6 +19,7 @@ import com.campus.runner.service.mapper.TaskCategoryMapper;
 import com.campus.runner.service.mapper.TaskOrderMapper;
 import com.campus.runner.service.mapper.UserMapper;
 import com.campus.runner.service.service.TaskOrderService;
+import com.campus.runner.service.service.WalletService;
 import com.campus.runner.service.vo.TaskDetailVO;
 import com.campus.runner.service.vo.TaskListVO;
 import com.campus.runner.service.vo.UserSimpleVO;
@@ -40,6 +41,9 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     @Autowired
     private TaskCategoryMapper categoryMapper;
 
+    @Autowired
+    private WalletService walletService;
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createTask(TaskCreateDTO createDTO, Long userId) {
@@ -47,6 +51,9 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         if (user == null) {
             throw new BusinessException("用户不存在");
         }
+
+        // 冻结赏金
+        walletService.freeze(userId, createDTO.getReward());
 
         TaskOrder order = new TaskOrder();
         BeanUtil.copyProperties(createDTO, order);
@@ -76,6 +83,9 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         if (order.getStatus() != OrderStatusEnum.PENDING.getCode()) {
             throw OrderException.cannotCancel();
         }
+
+        // 解冻赏金
+        walletService.unfreeze(userId, order.getReward());
 
         order.setStatus(OrderStatusEnum.CANCELLED.getCode());
         order.setCancelReason(reason);
@@ -192,6 +202,14 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         order.setCompleteTime(LocalDateTime.now());
 
         updateById(order);
+
+        // 解冻发布者赏金并扣除
+        walletService.unfreeze(userId, order.getReward());
+        walletService.deduct(userId, order.getReward(), order.getId(), "任务完成扣款");
+        // 收入给接单人
+        if (order.getRunnerId() != null) {
+            walletService.income(order.getRunnerId(), order.getActualAmount(), order.getId(), "任务完成收入");
+        }
     }
 
     @Override
@@ -206,7 +224,23 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
             wrapper.eq(TaskOrder::getStatus, queryDTO.getStatus());
         }
         wrapper.eq(TaskOrder::getStatus, OrderStatusEnum.PENDING.getCode());
-        wrapper.orderByDesc(TaskOrder::getCreateTime);
+
+        // 根据 sortBy 参数排序
+        String sortBy = queryDTO.getSortBy();
+        boolean isAsc = "asc".equalsIgnoreCase(queryDTO.getSortOrder());
+        if ("reward".equalsIgnoreCase(sortBy)) {
+            if (isAsc) {
+                wrapper.orderByAsc(TaskOrder::getReward);
+            } else {
+                wrapper.orderByDesc(TaskOrder::getReward);
+            }
+        } else if ("distance".equalsIgnoreCase(sortBy)) {
+            // distance 排序需要地理位置支持，暂时按 createTime
+            wrapper.orderByDesc(TaskOrder::getCreateTime);
+        } else {
+            // 默认按时间
+            wrapper.orderByDesc(TaskOrder::getCreateTime);
+        }
 
         Page<TaskOrder> orderPage = baseMapper.selectPage(page, wrapper);
 

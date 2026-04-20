@@ -42,10 +42,15 @@ public class OrderTaskScheduler {
                 order.setStatus(OrderStatusEnum.COMPLETED.getCode());
                 order.setCompleteTime(LocalDateTime.now());
                 orderMapper.updateById(order);
-                
+
+                // 解冻并扣除发布者赏金
                 walletService.unfreeze(order.getPublisherId(), order.getReward());
-                walletService.income(order.getRunnerId(), order.getActualAmount(), order.getId(), "任务完成收入");
-                
+                walletService.deduct(order.getPublisherId(), order.getReward(), order.getId(), "任务完成扣款");
+                // 收入给接单人
+                if (order.getRunnerId() != null) {
+                    walletService.income(order.getRunnerId(), order.getActualAmount(), order.getId(), "任务完成收入");
+                }
+
                 logger.info("订单自动确认完成: {}", order.getOrderNo());
             } catch (Exception e) {
                 logger.error("订单自动确认失败: {}", order.getOrderNo(), e);

@@ -480,13 +480,132 @@ mysql -u root -p < database/schema.sql
 7. TaskDetail.vue添加订单完成后评价功能
 8. OrderManage.vue添加订单详情查看功能
 
-### 第十三次启动 (2026-04-20)
+---
+
+## 项目推进计划（2026-04-20 凌晨）
+
+### 审计结论：综合完成度约 65%，存在 3 个严重 Bug
+
+项目骨架完整，核心流程（发单→接单→完成→评价）可跑，但 **P0 级别支付安全、身份认证、即时通讯、后台管理认证** 均有严重缺陷，不适合直接投入生产使用。
+
+---
+
+### 第一阶段：修复 P0 级严重 Bug（最高优先级）
+
+| 序号 | 任务 | 问题 | 修复方案 |
+|------|------|------|----------|
+| 1 | **任务发布冻结钱包** | createTask() 未冻结赏金，资金流断裂 | 在 TaskOrderServiceImpl.createTask() 添加 walletService.freeze() |
+| 2 | **聊天 senderId 硬编码** | ChatServiceImpl.getCurrentUserId() 返回 1L | 改用 UserContextHolder.getUserId() |
+| 3 | **后台登录无 token** | AdminStatisticsController.login() 不返回 JWT | 添加 token 生成与返回，配置 AdminInterceptor |
+| 4 | **WebSocket 前端连接** | 前端无 WebSocket 代码，聊天靠轮询 | 实现 ws 连接、消息订阅、发送 |
+
+---
+
+### 第二阶段：完善 P0 核心功能
+
+| 序号 | 任务 | 说明 |
+|------|------|------|
+| 5 | **微信登录** | 当前返回"暂未开放"，需对接微信授权 |
+| 6 | **身份认证审核** | 学号/edu邮箱认证缺后端审核流程 |
+| 7 | **充值对接支付** | 当前充值只是数字++，需对接微信/支付宝 |
+| 8 | **任务排序** | sortBy 参数收到但未使用 |
+| 9 | **防恶意抢单** | 无验证逻辑 |
+| 10 | **双方互评** | 当前仅发单方可评价 |
+
+---
+
+### 第三阶段：后台管理补全（P1）
+
+| 序号 | 任务 | 说明 |
+|------|------|------|
+| 11 | **公告管理 API** | system_notice 表存在但无接口 |
+| 12 | **内容审核 API** | 任务内容审核缺失 |
+| 13 | **站内通知 API** | user_notification 无接口 |
+| 14 | **用户反馈 API** | user_feedback 无接口 |
+| 15 | **数据导出** | 统计无 Excel/CSV 导出 |
+| 16 | **数据趋势图** | 仪表盘只有 4 个 count |
+
+---
+
+### 第四阶段：体验增强（P1）
+
+| 序号 | 任务 | 说明 |
+|------|------|------|
+| 17 | **任务提醒推送** | 附近/偏好任务推送 |
+| 18 | **任务收藏 API** | task_favorite 表存在但无接口 |
+| 19 | **用户举报 API** | report_appeal 无用户端接口 |
+| 20 | **地图功能** | 地图选点、距离计算 |
+
+---
+
+### 第五阶段：收尾与文档
+
+| 序号 | 任务 |
+|------|------|
+| 21 | 更新 process.md 如实反映进度 |
+| 22 | 补充单元测试 |
+| 23 | 编写 README 部署文档 |
+
+---
+
+### 已知 Bug 清单（必须修复）
+
+1. **资金安全隐患（严重）** — `TaskOrderServiceImpl.createTask()` 未冻结钱包，用户可无限发任务不扣款
+2. **聊天身份 Bug（严重）** — `ChatServiceImpl.getCurrentUserId()` 硬编码返回 `1L`，所有消息都算 userId=1
+3. **后台登录失效（严重）** — `AdminStatisticsController.login()` 不返回 JWT token，登录后无法保持会话
+4. 任务列表 sortBy 参数无效（中等）
+5. 充值接口不实际扣款（中等）
+
+---
+
+### 第十四次启动 (2026-04-20 凌晨)
 
 **启动记录:**
 - MySQL: localhost:3306 (gapasea-mysql)
 - Redis: localhost:6379 (campus-runner-redis)
-- 后端API: http://localhost:8080 (PID: 126051)
-- 前端页面: http://localhost:3002 (PID: 126208)
+- 后端API: http://localhost:8080
+- 前端页面: http://localhost:3002
 - Swagger文档: http://localhost:8080/doc.html
 
 **Git提交:** 待提交
+
+---
+
+### 当前项目状态
+
+**后端API (Spring Boot):**
+- ✅ 用户认证: 登录、注册、发送验证码
+- ✅ 用户管理: 个人信息、密码修改
+- ✅ 任务管理: 发布、接单、取件、送达、确认、取消
+- ✅ 钱包管理: 余额查询、交易记录、提现申请
+- ✅ 聊天管理: 会话、消息收发
+- ✅ 评价管理: 评价提交、查询
+- ✅ 地址管理: CRUD、默认地址
+- ✅ 后台管理: 用户、订单、提现、数据统计
+
+**前端页面 (Vue 3):**
+- ✅ 登录/注册
+- ✅ 首页任务列表
+- ✅ 任务发布
+- ✅ 任务详情（含评价功能）
+- ✅ 我的发布
+- ✅ 我接的任务
+- ✅ 个人中心
+- ✅ 钱包
+- ✅ 聊天
+- ✅ 后台管理: 仪表盘、用户管理、订单管理（含详情查看）、提现管理
+- ✅ 底部导航栏
+
+**数据库:**
+- ✅ 20张核心表，schema.sql完整
+- ✅ 包含deleted字段（逻辑删除）
+
+**主要修复内容:**
+1. TaskOrderServiceImpl.getTaskDetail添加categoryName和statusDesc
+2. OrderStatusEnum添加getDescByCode方法
+3. TaskDetail.vue和MyAccepted.vue操作按钮修复
+4. Controller层userId硬编码问题修复
+5. EvaluationServiceImpl.getCurrentUserId硬编码问题修复
+6. MainLayout.vue添加底部导航栏
+7. TaskDetail.vue添加订单完成后评价功能
+8. OrderManage.vue添加订单详情查看功能

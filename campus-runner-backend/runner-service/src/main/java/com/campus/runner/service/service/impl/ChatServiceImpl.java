@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.runner.common.utils.SnowflakeIdGenerator;
+import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.ChatMessageDTO;
 import com.campus.runner.service.entity.ChatMessage;
 import com.campus.runner.service.entity.ChatSession;
@@ -171,7 +172,7 @@ public class ChatServiceImpl extends ServiceImpl<ChatMessageMapper, ChatMessage>
     }
 
     private Long getCurrentUserId() {
-        return 1L;
+        return UserContextHolder.getUserId();
     }
 
     private String getMessagePreview(Integer type, String content) {

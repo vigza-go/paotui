@@ -90,6 +90,15 @@ public class EvaluationServiceImpl extends ServiceImpl<EvaluationMapper, Evaluat
     }
 
     @Override
+    public List<EvaluationVO> getOrderEvaluations(Long orderId) {
+        List<Evaluation> evaluations = lambdaQuery()
+                .eq(Evaluation::getOrderId, orderId)
+                .list();
+
+        return evaluations.stream().map(this::convertToVO).collect(Collectors.toList());
+    }
+
+    @Override
     public Page<EvaluationVO> getUserEvaluations(Long userId, Integer pageNum, Integer pageSize) {
         Page<Evaluation> page = new Page<>(pageNum, pageSize);
         
