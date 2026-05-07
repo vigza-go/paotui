@@ -11,17 +11,28 @@ import com.campus.runner.service.dto.ReportCreateDTO;
 import com.campus.runner.service.entity.ReportAppeal;
 import com.campus.runner.service.mapper.ReportAppealMapper;
 import com.campus.runner.service.service.ReportService;
+import com.campus.runner.service.service.SensitiveWordService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ReportServiceImpl extends ServiceImpl<ReportAppealMapper, ReportAppeal> implements ReportService {
 
+    @Autowired
+    private SensitiveWordService sensitiveWordService;
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void createReport(ReportCreateDTO dto, Long userId) {
         if (userId.equals(dto.getReportedId())) {
             throw new BusinessException("不能举报自己");
+        }
+
+        // 敏感词检查
+        String fullText = (dto.getReason() != null ? dto.getReason() : "") + " " + (dto.getDescription() != null ? dto.getDescription() : "");
+        if (sensitiveWordService.containsSensitiveWord(fullText)) {
+            throw new BusinessException("举报内容包含敏感词，请修改后重试");
         }
 
         ReportAppeal report = new ReportAppeal();

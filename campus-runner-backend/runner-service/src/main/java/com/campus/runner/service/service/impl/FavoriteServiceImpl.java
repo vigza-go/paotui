@@ -3,9 +3,12 @@ package com.campus.runner.service.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.campus.runner.common.enums.OrderStatusEnum;
 import com.campus.runner.common.exception.BusinessException;
+import com.campus.runner.service.entity.TaskCategory;
 import com.campus.runner.service.entity.TaskFavorite;
 import com.campus.runner.service.entity.TaskOrder;
+import com.campus.runner.service.mapper.TaskCategoryMapper;
 import com.campus.runner.service.mapper.TaskFavoriteMapper;
 import com.campus.runner.service.mapper.TaskOrderMapper;
 import com.campus.runner.service.service.FavoriteService;
@@ -22,6 +25,9 @@ public class FavoriteServiceImpl extends ServiceImpl<TaskFavoriteMapper, TaskFav
 
     @Autowired
     private TaskOrderMapper orderMapper;
+
+    @Autowired
+    private TaskCategoryMapper categoryMapper;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -94,7 +100,7 @@ public class FavoriteServiceImpl extends ServiceImpl<TaskFavoriteMapper, TaskFav
             vo.setCategoryName(order.getCategoryId() != null ? getCategoryName(order.getCategoryId()) : null);
             vo.setReward(order.getReward());
             vo.setStatus(order.getStatus());
-            vo.setStatusDesc(getStatusDesc(order.getStatus()));
+            vo.setStatusDesc(OrderStatusEnum.getDescByCode(order.getStatus()));
             vo.setCreateTime(order.getCreateTime());
             return vo;
         }).collect(Collectors.toList());
@@ -104,20 +110,8 @@ public class FavoriteServiceImpl extends ServiceImpl<TaskFavoriteMapper, TaskFav
     }
 
     private String getCategoryName(Long categoryId) {
-        // 简化实现，实际应该查询分类表
-        return null;
-    }
-
-    private String getStatusDesc(Integer status) {
-        if (status == null) return "未知";
-        return switch (status) {
-            case 0 -> "待接单";
-            case 1 -> "已接单";
-            case 2 -> "进行中";
-            case 3 -> "待确认";
-            case 4 -> "已完成";
-            case 5 -> "已取消";
-            default -> "未知";
-        };
+        if (categoryId == null) return null;
+        TaskCategory category = categoryMapper.selectById(categoryId);
+        return category != null ? category.getName() : null;
     }
 }

@@ -10,6 +10,7 @@ import com.campus.runner.common.utils.JwtUtils;
 import com.campus.runner.common.utils.PasswordUtils;
 import com.campus.runner.common.utils.SmsUtils;
 import com.campus.runner.common.utils.UserContextHolder;
+import com.campus.runner.common.wechat.WechatService;
 import com.campus.runner.service.dto.LoginDTO;
 import com.campus.runner.service.dto.RegisterDTO;
 import com.campus.runner.service.dto.UserUpdateDTO;
@@ -34,6 +35,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired
     private SmsUtils smsUtils;
+
+    @Autowired
+    private WechatService wechatService;
 
     @Autowired
     private StringRedisTemplate redisTemplate;
@@ -80,7 +84,52 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Override
     public LoginVO loginByWechat(String code) {
-        throw new BusinessException("微信登录功能暂未开放");
+        // 使用微信服务通过授权码登录
+        WechatService.WechatLoginResult wechatResult = wechatService.loginByCode(code);
+
+        // 查找是否已绑定该微信的用户
+        User user = lambdaQuery()
+                .eq(User::getWechatOpenid, wechatResult.getOpenid())
+                .one();
+
+        // 如果没找到，通过unionid查找（同一开发者账号下）
+        if (user == null && wechatResult.getUnionid() != null) {
+            user = lambdaQuery()
+                    .eq(User::getWechatUnionid, wechatResult.getUnionid())
+                    .one();
+        }
+
+        // 如果还没找到，自动创建新用户
+        if (user == null) {
+            user = new User();
+            user.setWechatOpenid(wechatResult.getOpenid());
+            user.setWechatUnionid(wechatResult.getUnionid());
+            user.setNickname(wechatResult.getNickname());
+            user.setAvatar(wechatResult.getAvatar());
+            user.setPhone(""); // 微信登录用户需要后续绑定手机号
+            user.setUserType(1);
+            user.setAuthStatus(0);
+            user.setCreditScore(100);
+            user.setCreditLevel(1);
+            user.setStatus(1);
+            user.setWechatBindTime(LocalDateTime.now());
+            save(user);
+        } else {
+            // 更新用户信息
+            if (wechatResult.getNickname() != null) {
+                user.setNickname(wechatResult.getNickname());
+            }
+            if (wechatResult.getAvatar() != null) {
+                user.setAvatar(wechatResult.getAvatar());
+            }
+            updateById(user);
+        }
+
+        // 生成token
+        String token = jwtUtils.generateToken(user.getId(), user.getPhone(), user.getUserType());
+        cacheUserToken(user.getId(), token);
+
+        return buildLoginVO(user, token);
     }
 
     @Override

@@ -6,6 +6,7 @@ import com.campus.runner.common.result.PageResult;
 import com.campus.runner.common.result.Result;
 import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.EvaluationDTO;
+import com.campus.runner.service.dto.EvaluationReplyDTO;
 import com.campus.runner.service.service.EvaluationService;
 import com.campus.runner.service.vo.EvaluationVO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,6 +31,15 @@ public class EvaluationController {
     public Result<Void> evaluate(@Valid @RequestBody EvaluationDTO evaluationDTO) {
         Long userId = UserContextHolder.getUserId();
         evaluationService.evaluate(evaluationDTO, userId);
+        return Result.success();
+    }
+
+    @RequireLogin
+    @Operation(summary = "回复评价")
+    @PostMapping("/reply")
+    public Result<Void> reply(@Valid @RequestBody EvaluationReplyDTO replyDTO) {
+        Long userId = UserContextHolder.getUserId();
+        evaluationService.reply(replyDTO, userId);
         return Result.success();
     }
 

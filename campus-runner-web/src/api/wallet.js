@@ -22,3 +22,11 @@ export function getTransactionRecords(params) {
     params
   })
 }
+
+export function recharge(data) {
+  return request({
+    url: '/pay/recharge',
+    method: 'post',
+    data
+  })
+}

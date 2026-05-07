@@ -17,10 +17,13 @@ import com.campus.runner.service.mapper.ChatSessionMapper;
 import com.campus.runner.service.mapper.TaskOrderMapper;
 import com.campus.runner.service.mapper.UserMapper;
 import com.campus.runner.service.service.ChatService;
+import com.campus.runner.service.service.SensitiveWordService;
 import com.campus.runner.service.vo.ChatMessageVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.campus.runner.common.exception.BusinessException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -37,6 +40,9 @@ public class ChatServiceImpl extends ServiceImpl<ChatMessageMapper, ChatMessage>
 
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private SensitiveWordService sensitiveWordService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -71,11 +77,18 @@ public class ChatServiceImpl extends ServiceImpl<ChatMessageMapper, ChatMessage>
     public void sendMessage(ChatMessageDTO messageDTO) {
         Long userId = getCurrentUserId();
         ChatSession session = sessionMapper.selectById(messageDTO.getSessionId());
-        
+
         if (session == null) {
             throw new RuntimeException("会话不存在");
         }
-        
+
+        // 敏感词检查（仅对文本消息进行过滤）
+        if (messageDTO.getType() == 1 && messageDTO.getContent() != null) {
+            if (sensitiveWordService.containsSensitiveWord(messageDTO.getContent())) {
+                throw new BusinessException("消息内容包含敏感词，请修改后重试");
+            }
+        }
+
         Long receiverId = userId.equals(session.getUser1Id()) ? session.getUser2Id() : session.getUser1Id();
         
         ChatMessage message = new ChatMessage();

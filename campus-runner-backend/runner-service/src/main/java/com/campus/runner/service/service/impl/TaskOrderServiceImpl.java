@@ -15,11 +15,14 @@ import com.campus.runner.service.dto.TaskQueryDTO;
 import com.campus.runner.service.entity.TaskCategory;
 import com.campus.runner.service.entity.TaskOrder;
 import com.campus.runner.service.entity.User;
+import com.campus.runner.service.entity.ReportAppeal;
+import com.campus.runner.service.mapper.ReportAppealMapper;
 import com.campus.runner.service.mapper.TaskCategoryMapper;
 import com.campus.runner.service.mapper.TaskOrderMapper;
 import com.campus.runner.service.mapper.UserMapper;
 import com.campus.runner.service.service.TaskOrderService;
 import com.campus.runner.service.service.SensitiveWordService;
+import com.campus.runner.service.service.NotificationService;
 import com.campus.runner.service.service.WalletService;
 import com.campus.runner.service.vo.TaskDetailVO;
 import com.campus.runner.service.vo.TaskListVO;
@@ -43,10 +46,16 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     private TaskCategoryMapper categoryMapper;
 
     @Autowired
+    private ReportAppealMapper reportAppealMapper;
+
+    @Autowired
     private WalletService walletService;
 
     @Autowired
     private SensitiveWordService sensitiveWordService;
+
+    @Autowired
+    private NotificationService notificationService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -150,6 +159,15 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         order.setStatus(OrderStatusEnum.ACCEPTED.getCode());
 
         updateById(order);
+
+        // 通知发布者：订单被接单
+        notificationService.sendNotification(
+                order.getPublisherId(),
+                2,
+                "订单已被接单",
+                "您的任务已被跑腿侠接单，请等待执行",
+                String.valueOf(order.getId())
+        );
     }
 
     @Override
@@ -213,6 +231,15 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         }
 
         updateById(order);
+
+        // 通知发布者：任务已完成，请确认收货
+        notificationService.sendNotification(
+                order.getPublisherId(),
+                2,
+                "任务已完成，请确认收货",
+                "跑腿侠已完成任务，请确认收货",
+                String.valueOf(order.getId())
+        );
     }
 
     @Override
@@ -243,6 +270,15 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         // 收入给接单人
         if (order.getRunnerId() != null) {
             walletService.income(order.getRunnerId(), order.getActualAmount(), order.getId(), "任务完成收入");
+
+            // 通知跑腿侠：订单已确认，获得收入
+            notificationService.sendNotification(
+                    order.getRunnerId(),
+                    2,
+                    "订单已完成",
+                    "任务已完成，您获得了" + order.getActualAmount() + "元收入",
+                    String.valueOf(order.getId())
+            );
         }
     }
 
@@ -254,10 +290,12 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         if (queryDTO.getCategoryId() != null) {
             wrapper.eq(TaskOrder::getCategoryId, queryDTO.getCategoryId());
         }
+        // 只有未指定状态时才默认查询待接单任务
         if (queryDTO.getStatus() != null) {
             wrapper.eq(TaskOrder::getStatus, queryDTO.getStatus());
+        } else {
+            wrapper.eq(TaskOrder::getStatus, OrderStatusEnum.PENDING.getCode());
         }
-        wrapper.eq(TaskOrder::getStatus, OrderStatusEnum.PENDING.getCode());
 
         // 根据 sortBy 参数排序
         String sortBy = queryDTO.getSortBy();
@@ -389,5 +427,51 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         vo.setStatusDesc(OrderStatusEnum.getDescByCode(order.getStatus()));
 
         return vo;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void createAppeal(Long taskId, Long userId, String reason, String description) {
+        TaskOrder order = getById(taskId);
+
+        if (order == null) {
+            throw OrderException.notFound();
+        }
+
+        // 验证用户是否是订单的发布者或接单者
+        boolean isPublisher = order.getPublisherId() != null && order.getPublisherId().equals(userId);
+        boolean isRunner = order.getRunnerId() != null && order.getRunnerId().equals(userId);
+
+        if (!isPublisher && !isRunner) {
+            throw OrderException.noPermission();
+        }
+
+        // 验证订单状态是否可以发起申诉（只能在执行中或待确认状态申诉）
+        Integer currentStatus = order.getStatus();
+        if (currentStatus != OrderStatusEnum.IN_PROGRESS.getCode()
+                && currentStatus != OrderStatusEnum.WAITING_CONFIRM.getCode()) {
+            throw new BusinessException("当前状态不允许发起申诉");
+        }
+
+        // 确定被申诉方（如果是发布者申诉，则是接单者；如果是接单者申诉，则是发布者）
+        Long reportedId = isPublisher ? order.getRunnerId() : order.getPublisherId();
+
+        // 创建申诉记录
+        ReportAppeal appeal = new ReportAppeal();
+        appeal.setReportNo(SnowflakeIdGenerator.generateOrderNo(SystemConstant.ORDER_NO_PREFIX));
+        appeal.setType(1); // 订单申诉
+        appeal.setOrderId(order.getId());
+        appeal.setReporterId(userId);
+        appeal.setReportedId(reportedId);
+        appeal.setReason(reason);
+        appeal.setDescription(description);
+        appeal.setStatus(0); // 待处理
+
+        // 使用ReportService保存申诉记录
+        reportAppealMapper.insert(appeal);
+
+        // 更新订单状态为申诉中
+        order.setStatus(OrderStatusEnum.APPEALING.getCode());
+        updateById(order);
     }
 }

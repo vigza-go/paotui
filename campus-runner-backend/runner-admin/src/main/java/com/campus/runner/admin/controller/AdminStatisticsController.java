@@ -2,6 +2,7 @@ package com.campus.runner.admin.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.campus.runner.common.result.Result;
+import com.campus.runner.common.utils.PasswordUtils;
 import com.campus.runner.common.utils.JwtUtils;
 import com.campus.runner.service.entity.SysAdmin;
 import com.campus.runner.service.mapper.SysAdminMapper;
@@ -77,6 +78,11 @@ public class AdminStatisticsController {
         );
 
         if (admin == null) {
+            return Result.failed("用户名或密码错误");
+        }
+
+        // 验证密码
+        if (!PasswordUtils.matches(password, admin.getPassword())) {
             return Result.failed("用户名或密码错误");
         }
 

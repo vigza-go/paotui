@@ -28,6 +28,18 @@
             <el-icon><Wallet /></el-icon>
             <span>提现管理</span>
           </el-menu-item>
+          <el-menu-item index="/admin/auth">
+            <el-icon><Setting /></el-icon>
+            <span>认证管理</span>
+          </el-menu-item>
+          <el-menu-item index="/admin/notice">
+            <el-icon><Bell /></el-icon>
+            <span>公告管理</span>
+          </el-menu-item>
+          <el-menu-item index="/admin/report">
+            <el-icon><Warning /></el-icon>
+            <span>举报申诉</span>
+          </el-menu-item>
         </el-menu>
       </el-aside>
       
@@ -51,7 +63,7 @@
 import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { DataAnalysis, User, Document, Wallet } from '@element-plus/icons-vue'
+import { DataAnalysis, User, Document, Wallet, Setting, Bell, Warning } from '@element-plus/icons-vue'
 
 const route = useRoute()
 const router = useRouter()

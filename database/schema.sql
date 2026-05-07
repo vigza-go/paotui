@@ -30,6 +30,7 @@ CREATE TABLE sys_user (
     status TINYINT NOT NULL DEFAULT 1 COMMENT '账号状态: 0-禁用 1-正常',
     wechat_openid VARCHAR(64) COMMENT '微信OpenID',
     wechat_unionid VARCHAR(64) COMMENT '微信UnionID',
+    wechat_bind_time DATETIME COMMENT '微信绑定时间',
     last_login_time DATETIME COMMENT '最后登录时间',
     last_login_ip VARCHAR(50) COMMENT '最后登录IP',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',

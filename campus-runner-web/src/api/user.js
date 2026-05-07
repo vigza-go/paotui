@@ -46,3 +46,26 @@ export function updatePassword(oldPassword, newPassword) {
     params: { oldPassword, newPassword }
   })
 }
+
+export function getMyAuthInfo() {
+  return request({
+    url: '/user/auth/info',
+    method: 'get'
+  })
+}
+
+export function applyAuth(data) {
+  return request({
+    url: '/user/auth/apply',
+    method: 'post',
+    data
+  })
+}
+
+export function updatePhone(data) {
+  return request({
+    url: '/user/phone',
+    method: 'put',
+    data
+  })
+}

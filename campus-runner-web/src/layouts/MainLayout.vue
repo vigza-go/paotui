@@ -61,6 +61,10 @@
           <el-icon><HomeFilled /></el-icon>
           <span>首页</span>
         </div>
+        <div class="nav-item" @click="router.push('/notifications')">
+          <el-icon><Bell /></el-icon>
+          <span>通知</span>
+        </div>
         <div class="nav-item publish-btn" @click="router.push('/task/create')">
           <el-icon><Plus /></el-icon>
           <span>发布</span>

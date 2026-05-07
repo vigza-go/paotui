@@ -56,6 +56,12 @@ const routes = [
         meta: { title: '个人中心', requiresAuth: true }
       },
       {
+        path: 'user/auth',
+        name: 'AuthApply',
+        component: () => import('@/views/user/AuthApply.vue'),
+        meta: { title: '身份认证', requiresAuth: true }
+      },
+      {
         path: 'wallet',
         name: 'Wallet',
         component: () => import('@/views/wallet/Wallet.vue'),
@@ -72,6 +78,12 @@ const routes = [
         name: 'ChatRoom',
         component: () => import('@/views/chat/ChatRoom.vue'),
         meta: { title: '聊天', requiresAuth: true }
+      },
+      {
+        path: 'notifications',
+        name: 'NotificationList',
+        component: () => import('@/views/notification/NotificationList.vue'),
+        meta: { title: '通知中心', requiresAuth: true }
       }
     ]
   },

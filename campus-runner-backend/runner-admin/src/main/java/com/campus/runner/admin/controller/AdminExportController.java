@@ -3,6 +3,9 @@ package com.campus.runner.admin.controller;
 import cn.hutool.poi.excel.ExcelUtil;
 import cn.hutool.poi.excel.ExcelWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.campus.runner.common.enums.AuthStatusEnum;
+import com.campus.runner.common.enums.OrderStatusEnum;
+import com.campus.runner.common.enums.UserTypeEnum;
 import com.campus.runner.common.result.Result;
 import com.campus.runner.service.entity.TaskOrder;
 import com.campus.runner.service.entity.User;
@@ -43,15 +46,14 @@ public class AdminExportController {
         List<TaskOrder> orders = orderMapper.selectList(wrapper);
 
         List<List<Object>> rows = new ArrayList<>();
-        rows.add(List.of("订单号", "标题", "发布者ID", "接单者ID", "状态", "赏金", "实际收入", "平台手续费", "创建时间", "完成时间"));
+        rows.add(List.of("订单号", "标题", "发布者ID", "状态", "赏金", "实际收入", "平台手续费", "创建时间", "完成时间"));
 
         for (TaskOrder order : orders) {
             rows.add(List.of(
                     order.getOrderNo(),
                     order.getTitle(),
                     order.getPublisherId(),
-                    order.getRunnerId() != null ? order.getRunnerId().toString() : "",
-                    getStatusDesc(order.getStatus()),
+                    OrderStatusEnum.getDescByCode(order.getStatus()),
                     order.getReward().toString(),
                     order.getActualAmount().toString(),
                     order.getPlatformFee().toString(),
@@ -86,10 +88,10 @@ public class AdminExportController {
                     user.getUserNo() != null ? user.getUserNo() : "",
                     user.getNickname() != null ? user.getNickname() : "",
                     user.getPhone() != null ? user.getPhone() : "",
-                    user.getUserType() == 1 ? "学生" : "教职工",
+                    UserTypeEnum.getByCode(user.getUserType()) != null ? UserTypeEnum.getByCode(user.getUserType()).getDesc() : "未知",
                     user.getCreditScore() != null ? user.getCreditScore().toString() : "0",
                     user.getCreditLevel() != null ? user.getCreditLevel().toString() : "1",
-                    user.getAuthStatus() != null && user.getAuthStatus() == 1 ? "已认证" : "未认证",
+                    AuthStatusEnum.getDescByCode(user.getAuthStatus()),
                     user.getCreateTime() != null ? user.getCreateTime().toString() : ""
             ));
         }
@@ -104,18 +106,5 @@ public class AdminExportController {
 
         writer.flush(response.getOutputStream());
         writer.close();
-    }
-
-    private String getStatusDesc(Integer status) {
-        if (status == null) return "未知";
-        return switch (status) {
-            case 0 -> "待接单";
-            case 1 -> "已接单";
-            case 2 -> "进行中";
-            case 3 -> "待确认";
-            case 4 -> "已完成";
-            case 5 -> "已取消";
-            default -> "未知";
-        };
     }
 }

@@ -17,4 +17,18 @@ public enum TransactionTypeEnum {
         this.code = code;
         this.desc = desc;
     }
+
+    public static TransactionTypeEnum getByCode(Integer code) {
+        for (TransactionTypeEnum type : values()) {
+            if (type.getCode().equals(code)) {
+                return type;
+            }
+        }
+        return null;
+    }
+
+    public static String getDescByCode(Integer code) {
+        TransactionTypeEnum type = getByCode(code);
+        return type != null ? type.getDesc() : "";
+    }
 }

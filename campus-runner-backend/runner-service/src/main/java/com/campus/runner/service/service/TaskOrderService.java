@@ -31,4 +31,13 @@ public interface TaskOrderService extends IService<TaskOrder> {
     Page<TaskListVO> getMyPublishedTasks(Long userId, Integer status, Integer pageNum, Integer pageSize);
 
     Page<TaskListVO> getMyAcceptedTasks(Long userId, Integer status, Integer pageNum, Integer pageSize);
+
+    /**
+     * 发起订单申诉
+     * @param taskId 任务ID
+     * @param userId 用户ID（可以是发布者或接单者）
+     * @param reason 申诉原因
+     * @param description 申诉描述
+     */
+    void createAppeal(Long taskId, Long userId, String reason, String description);
 }

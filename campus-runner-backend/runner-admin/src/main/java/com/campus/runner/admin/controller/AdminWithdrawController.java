@@ -6,6 +6,7 @@ import com.campus.runner.common.result.PageResult;
 import com.campus.runner.common.result.Result;
 import com.campus.runner.service.entity.WithdrawApply;
 import com.campus.runner.service.mapper.WithdrawApplyMapper;
+import com.campus.runner.service.service.WalletService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,9 @@ public class AdminWithdrawController {
 
     @Autowired
     private WithdrawApplyMapper withdrawApplyMapper;
+
+    @Autowired
+    private WalletService walletService;
 
     @Operation(summary = "提现列表")
     @GetMapping("/list")
@@ -44,8 +48,14 @@ public class AdminWithdrawController {
     @Operation(summary = "审核通过")
     @PostMapping("/{id}/approve")
     public Result<Void> approve(@PathVariable(name = "id") Long id) {
-        WithdrawApply apply = new WithdrawApply();
-        apply.setId(id);
+        WithdrawApply apply = withdrawApplyMapper.selectById(id);
+        if (apply == null) {
+            return Result.failed("提现申请不存在");
+        }
+
+        // 调用钱包服务处理审核通过逻辑：扣除冻结金额
+        walletService.processWithdrawApprove(apply.getUserId(), apply.getAmount(), apply.getId());
+
         apply.setStatus(1);
         apply.setAuditTime(LocalDateTime.now());
         withdrawApplyMapper.updateById(apply);
@@ -55,8 +65,14 @@ public class AdminWithdrawController {
     @Operation(summary = "审核拒绝")
     @PostMapping("/{id}/reject")
     public Result<Void> reject(@PathVariable(name = "id") Long id, @RequestParam(name = "reason") String reason) {
-        WithdrawApply apply = new WithdrawApply();
-        apply.setId(id);
+        WithdrawApply apply = withdrawApplyMapper.selectById(id);
+        if (apply == null) {
+            return Result.failed("提现申请不存在");
+        }
+
+        // 调用钱包服务处理审核拒绝逻辑：解冻金额
+        walletService.processWithdrawReject(apply.getUserId(), apply.getAmount(), apply.getId());
+
         apply.setStatus(2);
         apply.setRejectReason(reason);
         apply.setAuditTime(LocalDateTime.now());

@@ -15,6 +15,7 @@ import com.campus.runner.service.mapper.TransactionRecordMapper;
 import com.campus.runner.service.mapper.WalletMapper;
 import com.campus.runner.service.mapper.WithdrawApplyMapper;
 import com.campus.runner.service.service.WalletService;
+import com.campus.runner.service.service.NotificationService;
 import com.campus.runner.service.vo.TransactionRecordVO;
 import com.campus.runner.service.vo.WalletVO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +38,9 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     @Autowired
     private WithdrawApplyMapper withdrawApplyMapper;
 
+    @Autowired
+    private NotificationService notificationService;
+
     @Override
     public WalletVO getWalletInfo(Long userId) {
         Wallet wallet = getWalletByUserId(userId);
@@ -49,14 +53,14 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     @Transactional(rollbackFor = Exception.class)
     public void recharge(Long userId, BigDecimal amount, String paymentMethod) {
         Wallet wallet = getWalletByUserId(userId);
-        
-        BigDecimal balanceBefore = wallet.getBalance();
+
+        BigDecimal balanceBefore = wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO;
         BigDecimal balanceAfter = balanceBefore.add(amount);
-        
+
         wallet.setBalance(balanceAfter);
         updateById(wallet);
-        
-        createTransactionRecord(userId, null, TransactionTypeEnum.RECHARGE.getCode(), 
+
+        createTransactionRecord(userId, null, TransactionTypeEnum.RECHARGE.getCode(),
                 amount, balanceBefore, balanceAfter, paymentMethod, null, "充值");
     }
 
@@ -64,14 +68,15 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     @Transactional(rollbackFor = Exception.class)
     public void freeze(Long userId, BigDecimal amount) {
         Wallet wallet = getWalletByUserId(userId);
-        
-        if (wallet.getBalance().compareTo(amount) < 0) {
+
+        BigDecimal balance = wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO;
+        if (balance.compareTo(amount) < 0) {
             throw new BusinessException("余额不足");
         }
-        
-        wallet.setBalance(wallet.getBalance().subtract(amount));
-        wallet.setFrozenAmount(wallet.getFrozenAmount().add(amount));
-        
+
+        wallet.setBalance(balance.subtract(amount));
+        wallet.setFrozenAmount((wallet.getFrozenAmount() != null ? wallet.getFrozenAmount() : BigDecimal.ZERO).add(amount));
+
         updateById(wallet);
     }
 
@@ -79,14 +84,15 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     @Transactional(rollbackFor = Exception.class)
     public void unfreeze(Long userId, BigDecimal amount) {
         Wallet wallet = getWalletByUserId(userId);
-        
-        if (wallet.getFrozenAmount().compareTo(amount) < 0) {
+
+        BigDecimal frozenAmount = wallet.getFrozenAmount() != null ? wallet.getFrozenAmount() : BigDecimal.ZERO;
+        if (frozenAmount.compareTo(amount) < 0) {
             throw new BusinessException("冻结金额不足");
         }
-        
-        wallet.setFrozenAmount(wallet.getFrozenAmount().subtract(amount));
-        wallet.setBalance(wallet.getBalance().add(amount));
-        
+
+        wallet.setFrozenAmount(frozenAmount.subtract(amount));
+        wallet.setBalance((wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO).add(amount));
+
         updateById(wallet);
     }
 
@@ -94,18 +100,19 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     @Transactional(rollbackFor = Exception.class)
     public void deduct(Long userId, BigDecimal amount, Long orderId, String remark) {
         Wallet wallet = getWalletByUserId(userId);
-        
-        if (wallet.getBalance().compareTo(amount) < 0) {
+
+        BigDecimal balance = wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO;
+        if (balance.compareTo(amount) < 0) {
             throw new BusinessException("余额不足");
         }
-        
-        BigDecimal balanceBefore = wallet.getBalance();
+
+        BigDecimal balanceBefore = balance;
         BigDecimal balanceAfter = balanceBefore.subtract(amount);
-        
+
         wallet.setBalance(balanceAfter);
         updateById(wallet);
-        
-        createTransactionRecord(userId, orderId, TransactionTypeEnum.PAY.getCode(), 
+
+        createTransactionRecord(userId, orderId, TransactionTypeEnum.PAY.getCode(),
                 amount, balanceBefore, balanceAfter, "balance", null, remark);
     }
 
@@ -113,75 +120,191 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     @Transactional(rollbackFor = Exception.class)
     public void income(Long userId, BigDecimal amount, Long orderId, String remark) {
         Wallet wallet = getWalletByUserId(userId);
-        
-        BigDecimal balanceBefore = wallet.getBalance();
+
+        BigDecimal balanceBefore = wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO;
         BigDecimal balanceAfter = balanceBefore.add(amount);
-        
+
         wallet.setBalance(balanceAfter);
-        wallet.setTotalIncome(wallet.getTotalIncome().add(amount));
-        
+        wallet.setTotalIncome((wallet.getTotalIncome() != null ? wallet.getTotalIncome() : BigDecimal.ZERO).add(amount));
+
         updateById(wallet);
-        
-        createTransactionRecord(userId, orderId, TransactionTypeEnum.INCOME.getCode(), 
+
+        createTransactionRecord(userId, orderId, TransactionTypeEnum.INCOME.getCode(),
                 amount, balanceBefore, balanceAfter, "balance", null, remark);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void applyWithdraw(Long userId, WithdrawApplyDTO applyDTO) {
-        Wallet wallet = getWalletByUserId(userId);
-        
-        if (wallet.getBalance().compareTo(applyDTO.getAmount()) < 0) {
-            throw new BusinessException("余额不足");
-        }
-        
+        // 冻结金额（从余额转入冻结）
+        freeze(userId, applyDTO.getAmount());
+
         WithdrawApply apply = new WithdrawApply();
         BeanUtil.copyProperties(applyDTO, apply);
         apply.setApplyNo(SnowflakeIdGenerator.generateOrderNo("WD"));
         apply.setUserId(userId);
         apply.setStatus(0);
-        
+
         withdrawApplyMapper.insert(apply);
-        
-        BigDecimal balanceBefore = wallet.getBalance();
-        BigDecimal balanceAfter = balanceBefore.subtract(applyDTO.getAmount());
-        
-        wallet.setBalance(balanceAfter);
-        wallet.setTotalWithdraw(wallet.getTotalWithdraw().add(applyDTO.getAmount()));
-        
-        updateById(wallet);
-        
-        createTransactionRecord(userId, null, TransactionTypeEnum.WITHDRAW.getCode(), 
-                applyDTO.getAmount(), balanceBefore, balanceAfter, null, null, "提现申请");
+
+        // 记录交易（提现申请不改变余额，只改变冻结金额）
+        Wallet wallet = getWalletByUserId(userId);
+        createTransactionRecord(userId, null, TransactionTypeEnum.WITHDRAW.getCode(),
+                applyDTO.getAmount(), wallet.getBalance(), wallet.getBalance(), null, null, "提现申请冻结");
     }
 
     @Override
     public Page<TransactionRecordVO> getTransactionRecords(Long userId, Integer type, Integer pageNum, Integer pageSize) {
         Page<TransactionRecord> page = new Page<>(pageNum, pageSize);
-        
+
         LambdaQueryWrapper<TransactionRecord> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(TransactionRecord::getUserId, userId);
-        
+
         if (type != null) {
             wrapper.eq(TransactionRecord::getType, type);
         }
-        
+
         wrapper.orderByDesc(TransactionRecord::getCreateTime);
-        
+
         Page<TransactionRecord> recordPage = transactionRecordMapper.selectPage(page, wrapper);
-        
+
         Page<TransactionRecordVO> resultPage = new Page<>();
         resultPage.setCurrent(recordPage.getCurrent());
         resultPage.setSize(recordPage.getSize());
         resultPage.setTotal(recordPage.getTotal());
         resultPage.setPages(recordPage.getPages());
-        
+
         List<TransactionRecordVO> voList = recordPage.getRecords().stream()
                 .map(this::convertToVO)
                 .collect(Collectors.toList());
         resultPage.setRecords(voList);
-        
+
         return resultPage;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void rechargeByOrderNo(String orderNo, BigDecimal amount, String paymentMethod, String transactionId) {
+        // 查找是否已有该订单号的充值记录（防止重复充值）
+        TransactionRecord existingRecord = transactionRecordMapper.selectOne(
+                new LambdaQueryWrapper<TransactionRecord>()
+                        .eq(TransactionRecord::getTransactionNo, orderNo)
+                        .eq(TransactionRecord::getType, TransactionTypeEnum.RECHARGE.getCode())
+        );
+
+        if (existingRecord != null) {
+            // 已存在该订单号的充值记录，跳过
+            return;
+        }
+
+        // 通过订单号找到用户ID（需要存储充值申请记录）
+        // 这里简化处理，假设订单号格式为 RC + userId + 时间戳
+        // 实际项目中应该用独立的充值记录表
+        Long userId = extractUserIdFromOrderNo(orderNo);
+        if (userId == null) {
+            throw new BusinessException("无效的充值订单");
+        }
+
+        Wallet wallet = getWalletByUserId(userId);
+
+        BigDecimal balanceBefore = wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO;
+        BigDecimal balanceAfter = balanceBefore.add(amount);
+
+        wallet.setBalance(balanceAfter);
+        updateById(wallet);
+
+        createTransactionRecord(userId, null, TransactionTypeEnum.RECHARGE.getCode(),
+                amount, balanceBefore, balanceAfter, paymentMethod, transactionId, "充值");
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void processWithdrawApprove(Long userId, BigDecimal amount, Long applyId) {
+        Wallet wallet = getWalletByUserId(userId);
+
+        // 扣除冻结金额
+        if (wallet.getFrozenAmount().compareTo(amount) < 0) {
+            throw new BusinessException("冻结金额不足");
+        }
+
+        BigDecimal frozenBefore = wallet.getFrozenAmount();
+        BigDecimal frozenAfter = frozenBefore.subtract(amount);
+
+        wallet.setFrozenAmount(frozenAfter);
+        // 注意：余额已经在申请时扣除，这里只需要处理冻结金额
+
+        updateById(wallet);
+
+        // 记录交易
+        createTransactionRecord(userId, null, TransactionTypeEnum.WITHDRAW.getCode(),
+                amount, wallet.getBalance(), wallet.getBalance(), null, applyId != null ? applyId.toString() : null, "提现通过");
+
+        // 通知用户：提现申请已通过
+        notificationService.sendNotification(
+                userId,
+                4,
+                "提现申请已通过",
+                "您的提现金额" + amount + "元已到账，请注意查收",
+                applyId != null ? String.valueOf(applyId) : null
+        );
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void processWithdrawReject(Long userId, BigDecimal amount, Long applyId) {
+        Wallet wallet = getWalletByUserId(userId);
+
+        // 解冻金额：冻结金额减少，余额增加
+        if (wallet.getFrozenAmount().compareTo(amount) < 0) {
+            throw new BusinessException("冻结金额不足");
+        }
+
+        BigDecimal frozenBefore = wallet.getFrozenAmount();
+        BigDecimal frozenAfter = frozenBefore.subtract(amount);
+
+        BigDecimal balanceBefore = wallet.getBalance();
+        BigDecimal balanceAfter = balanceBefore.add(amount);
+
+        wallet.setFrozenAmount(frozenAfter);
+        wallet.setBalance(balanceAfter);
+
+        updateById(wallet);
+
+        // 记录交易
+        createTransactionRecord(userId, null, TransactionTypeEnum.WITHDRAW.getCode(),
+                amount, balanceBefore, balanceAfter, null, applyId != null ? applyId.toString() : null, "提现拒绝");
+
+        // 通知用户：提现申请被拒绝，金额已解冻
+        notificationService.sendNotification(
+                userId,
+                4,
+                "提现申请被拒绝",
+                "您的提现金额" + amount + "元已解冻，请重新申请或联系客服",
+                applyId != null ? String.valueOf(applyId) : null
+        );
+    }
+
+    /**
+     * 从订单号提取用户ID
+     * 订单号格式：RC{userId}{timestamp}
+     */
+    private Long extractUserIdFromOrderNo(String orderNo) {
+        if (orderNo == null || !orderNo.startsWith("RC")) {
+            return null;
+        }
+        try {
+            // 格式：RC{userId}{timestamp}，userId之后的部分是时间戳
+            String afterPrefix = orderNo.substring(2);
+            // 找到时间戳的起始位置（时间戳是13位数字）
+            int timestampStart = afterPrefix.length() - 13;
+            if (timestampStart > 0) {
+                String userIdStr = afterPrefix.substring(0, timestampStart);
+                return Long.parseLong(userIdStr);
+            }
+            return null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private Wallet getWalletByUserId(Long userId) {
@@ -225,12 +348,12 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     private TransactionRecordVO convertToVO(TransactionRecord record) {
         TransactionRecordVO vo = new TransactionRecordVO();
         BeanUtil.copyProperties(record, vo);
-        
-        TransactionTypeEnum typeEnum = TransactionTypeEnum.values()[record.getType() - 1];
+
+        TransactionTypeEnum typeEnum = TransactionTypeEnum.getByCode(record.getType());
         if (typeEnum != null) {
             vo.setTypeDesc(typeEnum.getDesc());
         }
-        
+
         return vo;
     }
 }

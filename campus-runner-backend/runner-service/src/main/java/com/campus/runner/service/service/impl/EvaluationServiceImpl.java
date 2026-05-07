@@ -6,9 +6,11 @@ import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.campus.runner.common.enums.OrderStatusEnum;
 import com.campus.runner.common.exception.BusinessException;
 import com.campus.runner.common.utils.UserContextHolder;
 import com.campus.runner.service.dto.EvaluationDTO;
+import com.campus.runner.service.dto.EvaluationReplyDTO;
 import com.campus.runner.service.entity.Evaluation;
 import com.campus.runner.service.entity.TaskOrder;
 import com.campus.runner.service.entity.User;
@@ -16,11 +18,14 @@ import com.campus.runner.service.mapper.EvaluationMapper;
 import com.campus.runner.service.mapper.TaskOrderMapper;
 import com.campus.runner.service.mapper.UserMapper;
 import com.campus.runner.service.service.EvaluationService;
+import com.campus.runner.service.service.SensitiveWordService;
+import com.campus.runner.service.service.NotificationService;
 import com.campus.runner.service.vo.EvaluationVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -33,6 +38,12 @@ public class EvaluationServiceImpl extends ServiceImpl<EvaluationMapper, Evaluat
     @Autowired
     private UserMapper userMapper;
 
+    @Autowired
+    private SensitiveWordService sensitiveWordService;
+
+    @Autowired
+    private NotificationService notificationService;
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void evaluate(EvaluationDTO evaluationDTO, Long userId) {
@@ -42,7 +53,7 @@ public class EvaluationServiceImpl extends ServiceImpl<EvaluationMapper, Evaluat
             throw new BusinessException("订单不存在");
         }
         
-        if (order.getStatus() != 4) {
+        if (order.getStatus() != OrderStatusEnum.COMPLETED.getCode()) {
             throw new BusinessException("订单未完成，无法评价");
         }
         
@@ -53,7 +64,12 @@ public class EvaluationServiceImpl extends ServiceImpl<EvaluationMapper, Evaluat
         if (count > 0) {
             throw new BusinessException("已评价过该订单");
         }
-        
+
+        // 敏感词检查
+        if (evaluationDTO.getContent() != null && sensitiveWordService.containsSensitiveWord(evaluationDTO.getContent())) {
+            throw new BusinessException("评价内容包含敏感词，请修改后重试");
+        }
+
         Evaluation evaluation = new Evaluation();
         BeanUtil.copyProperties(evaluationDTO, evaluation);
         evaluation.setEvaluatorId(userId);
@@ -72,8 +88,43 @@ public class EvaluationServiceImpl extends ServiceImpl<EvaluationMapper, Evaluat
         }
         
         save(evaluation);
-        
+
         updateUserCredit(evaluationDTO.getEvaluatedId(), evaluationDTO.getScore());
+
+        // 通知被评价方：收到新评价
+        notificationService.sendNotification(
+                evaluationDTO.getEvaluatedId(),
+                3,
+                "您收到了新评价",
+                "用户对您的服务给出了" + evaluationDTO.getScore() + "星评价",
+                String.valueOf(evaluationDTO.getOrderId())
+        );
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void reply(EvaluationReplyDTO replyDTO, Long userId) {
+        Evaluation evaluation = getById(replyDTO.getEvaluationId());
+        if (evaluation == null) {
+            throw new BusinessException("评价不存在");
+        }
+
+        // 只有被评价人才能回复
+        if (!evaluation.getEvaluatedId().equals(userId)) {
+            throw new BusinessException("只有被评价人才能回复");
+        }
+
+        // 敏感词检查
+        if (sensitiveWordService.containsSensitiveWord(replyDTO.getReplyContent())) {
+            throw new BusinessException("回复内容包含敏感词，请修改后重试");
+        }
+
+        // 更新回复内容
+        Evaluation updateEvaluation = new Evaluation();
+        updateEvaluation.setId(replyDTO.getEvaluationId());
+        updateEvaluation.setReplyContent(replyDTO.getReplyContent());
+        updateEvaluation.setReplyTime(LocalDateTime.now());
+        updateById(updateEvaluation);
     }
 
     @Override

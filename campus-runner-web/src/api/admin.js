@@ -130,6 +130,14 @@ export function rejectWithdraw(id, reason) {
   })
 }
 
+export function transferWithdraw(id, transferNo) {
+  return adminRequest({
+    url: `/withdraw/${id}/transfer`,
+    method: 'post',
+    data: { transferNo }
+  })
+}
+
 export function getReportList(params) {
   return adminRequest({
     url: `/report/list`,
@@ -143,5 +151,99 @@ export function handleReport(id, result) {
     url: `/report/${id}/handle`,
     method: 'post',
     data: { result }
+  })
+}
+
+export function getAuthList(params) {
+  return adminRequest({
+    url: `/auth/list`,
+    method: 'get',
+    params
+  })
+}
+
+export function getPendingAuthCount() {
+  return adminRequest({
+    url: `/auth/pending-count`,
+    method: 'get'
+  })
+}
+
+export function auditAuth(id, pass, rejectReason) {
+  return adminRequest({
+    url: `/auth/audit/${id}`,
+    method: 'post',
+    data: { pass, rejectReason }
+  })
+}
+
+// 公告管理
+export function getNoticeList(params) {
+  return adminRequest({
+    url: `/notice/list`,
+    method: 'get',
+    params
+  })
+}
+
+export function getNoticeDetail(id) {
+  return adminRequest({
+    url: `/notice/${id}`,
+    method: 'get'
+  })
+}
+
+export function createNotice(data) {
+  return adminRequest({
+    url: `/notice/create`,
+    method: 'post',
+    data
+  })
+}
+
+export function updateNotice(data) {
+  return adminRequest({
+    url: `/notice/update`,
+    method: 'post',
+    data
+  })
+}
+
+export function deleteNotice(id) {
+  return adminRequest({
+    url: `/notice/delete/${id}`,
+    method: 'post'
+  })
+}
+
+export function toggleNoticeStatus(id) {
+  return adminRequest({
+    url: `/notice/${id}/toggle-status`,
+    method: 'post'
+  })
+}
+
+export function toggleNoticeTop(id) {
+  return adminRequest({
+    url: `/notice/${id}/toggle-top`,
+    method: 'post'
+  })
+}
+
+// 数据导出
+export function exportOrders(params) {
+  return adminRequest({
+    url: `/export/orders`,
+    method: 'get',
+    params,
+    responseType: 'blob'
+  })
+}
+
+export function exportUsers() {
+  return adminRequest({
+    url: `/export/users`,
+    method: 'get',
+    responseType: 'blob'
   })
 }

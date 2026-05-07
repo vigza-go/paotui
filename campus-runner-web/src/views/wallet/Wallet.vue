@@ -21,6 +21,9 @@
           <el-button type="primary" size="large" style="width: 100%; margin-top: 20px" @click="showWithdraw = true">
             提现
           </el-button>
+          <el-button type="success" size="large" style="width: 100%; margin-top: 10px" @click="showRecharge = true">
+            充值
+          </el-button>
         </el-card>
       </el-col>
       
@@ -87,16 +90,35 @@
         <el-button type="primary" @click="handleWithdraw">确认提现</el-button>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="showRecharge" title="充值" width="500px">
+      <el-form :model="rechargeForm" label-width="100px">
+        <el-form-item label="充值金额">
+          <el-input-number v-model="rechargeForm.amount" :min="1" :max="10000" :precision="2" />
+        </el-form-item>
+        <el-form-item label="支付方式">
+          <el-radio-group v-model="rechargeForm.payType">
+            <el-radio :value="1">微信支付</el-radio>
+            <el-radio :value="2">支付宝</el-radio>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="showRecharge = false">取消</el-button>
+        <el-button type="primary" @click="handleRecharge">确认充值</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
-import { getWalletInfo, getTransactionRecords, applyWithdraw } from '@/api/wallet'
+import { getWalletInfo, getTransactionRecords, applyWithdraw, recharge } from '@/api/wallet'
 import { ElMessage } from 'element-plus'
 
 const loading = ref(false)
 const showWithdraw = ref(false)
+const showRecharge = ref(false)
 const wallet = ref({})
 const transactions = ref([])
 const total = ref(0)
@@ -108,6 +130,11 @@ const withdrawForm = reactive({
   realName: '',
   accountType: 1,
   accountNo: ''
+})
+
+const rechargeForm = reactive({
+  amount: 10,
+  payType: 1
 })
 
 const loadWallet = async () => {
@@ -137,6 +164,14 @@ const handleWithdraw = async () => {
   await applyWithdraw(withdrawForm)
   ElMessage.success('提现申请已提交')
   showWithdraw.value = false
+  loadWallet()
+  loadTransactions()
+}
+
+const handleRecharge = async () => {
+  await recharge(rechargeForm)
+  ElMessage.success('充值成功')
+  showRecharge.value = false
   loadWallet()
   loadTransactions()
 }

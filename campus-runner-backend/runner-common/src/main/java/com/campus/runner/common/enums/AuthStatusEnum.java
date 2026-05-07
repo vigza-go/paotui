@@ -16,4 +16,18 @@ public enum AuthStatusEnum {
         this.code = code;
         this.desc = desc;
     }
+
+    public static AuthStatusEnum getByCode(Integer code) {
+        for (AuthStatusEnum status : values()) {
+            if (status.getCode().equals(code)) {
+                return status;
+            }
+        }
+        return null;
+    }
+
+    public static String getDescByCode(Integer code) {
+        AuthStatusEnum status = getByCode(code);
+        return status != null ? status.getDesc() : "";
+    }
 }

@@ -42,6 +42,8 @@ public class User extends BaseEntity {
 
     private String wechatUnionid;
 
+    private LocalDateTime wechatBindTime;
+
     private LocalDateTime lastLoginTime;
 
     private String lastLoginIp;
