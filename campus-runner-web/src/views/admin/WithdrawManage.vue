@@ -65,7 +65,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { getWithdrawList, approveWithdraw, rejectWithdraw } from '@/api/admin'
+import { getWithdrawList, approveWithdraw, rejectWithdraw, transferWithdraw } from '@/api/admin'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const loading = ref(false)
@@ -116,6 +116,7 @@ const handleReject = async (row) => {
 
 const handleTransfer = async (row) => {
   const { value } = await ElMessageBox.prompt('请输入打款流水号', '确认打款')
+  await transferWithdraw(row.id, value)
   ElMessage.success('已确认打款')
   loadWithdraws()
 }

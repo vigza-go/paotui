@@ -18,6 +18,7 @@
           <el-option label="已取消" :value="5" />
         </el-select>
         <el-button type="primary" @click="loadOrders">搜索</el-button>
+        <el-button type="success" @click="handleExport">导出</el-button>
       </div>
       
       <el-table :data="orders" v-loading="loading">
@@ -77,7 +78,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { getOrderList } from '@/api/admin'
+import { getOrderList, exportOrders } from '@/api/admin'
 import { ElMessage } from 'element-plus'
 
 const loading = ref(false)
@@ -115,6 +116,23 @@ const getStatusType = (status) => {
 const viewDetail = (row) => {
   currentOrder.value = row
   detailVisible.value = true
+}
+
+const handleExport = async () => {
+  try {
+    ElMessage.info('正在导出...')
+    const res = await exportOrders({ status: orderStatus.value })
+    const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `订单数据_${new Date().toLocaleDateString()}.xlsx`
+    link.click()
+    window.URL.revokeObjectURL(url)
+    ElMessage.success('导出成功')
+  } catch (e) {
+    // error handled by api interceptor
+  }
 }
 
 onMounted(() => {

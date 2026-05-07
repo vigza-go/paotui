@@ -6,10 +6,15 @@
           <span class="chat-title">{{ orderInfo.title }}</span>
         </template>
       </el-page-header>
+      <div class="connection-status" :class="{ connected: wsConnected }">
+        {{ wsConnected ? '在线' : '离线' }}
+      </div>
     </div>
-    
+
     <div class="chat-messages" ref="messagesContainer">
-      <div v-for="msg in messages" :key="msg.id" 
+      <div v-if="loading" class="loading-tip">加载中...</div>
+      <div v-else-if="messages.length === 0" class="empty-tip">暂无消息</div>
+      <div v-for="msg in messages" :key="msg.id"
            :class="['message-item', msg.senderId === currentUserId ? 'self' : 'other']">
         <div class="avatar">
           <el-avatar :size="36" :src="msg.senderAvatar">{{ msg.senderNickname?.charAt(0) }}</el-avatar>
@@ -28,7 +33,7 @@
         </div>
       </div>
     </div>
-    
+
     <div class="chat-input">
       <el-upload
         :show-file-list="false"
@@ -45,16 +50,19 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getTaskDetail } from '@/api/task'
 import { getOrCreateSession, getMessageHistory, sendMessage as sendChatMessage } from '@/api/chat'
 import { ElMessage } from 'element-plus'
 import { Picture } from '@element-plus/icons-vue'
 import dayjs from 'dayjs'
+import chatWebSocket from '@/utils/websocket'
+import { useUserStore } from '@/stores/user'
 
 const route = useRoute()
 const router = useRouter()
+const userStore = useUserStore()
 
 const orderId = ref(route.params.orderId)
 const sessionId = ref(null)
@@ -62,7 +70,17 @@ const orderInfo = ref({})
 const messages = ref([])
 const inputMessage = ref('')
 const messagesContainer = ref(null)
-const currentUserId = ref(1)
+const loading = ref(false)
+const wsConnected = ref(false)
+const currentUserId = ref(null)
+
+// 初始化用户ID
+const initUserId = () => {
+  const userInfo = userStore.userInfo
+  if (userInfo && userInfo.userId) {
+    currentUserId.value = userInfo.userId
+  }
+}
 
 const loadOrderInfo = async () => {
   const res = await getTaskDetail(orderId.value)
@@ -72,35 +90,50 @@ const loadOrderInfo = async () => {
 const loadSession = async () => {
   const res = await getOrCreateSession(orderId.value)
   sessionId.value = res.data.id
+  // 订阅WebSocket会话
+  chatWebSocket.subscribeSession(sessionId.value)
   loadMessages()
 }
 
 const loadMessages = async () => {
   if (!sessionId.value) return
-  const res = await getMessageHistory(sessionId.value, 1, 100)
-  messages.value = res.data.list || []
-  scrollToBottom()
+  loading.value = true
+  try {
+    const res = await getMessageHistory(sessionId.value, 1, 100)
+    messages.value = res.data.list || []
+    scrollToBottom()
+  } catch (error) {
+    console.error('加载消息失败:', error)
+  } finally {
+    loading.value = false
+  }
 }
 
 const sendMessage = async () => {
   if (!inputMessage.value.trim()) return
-  
+
   const messageDTO = {
     sessionId: sessionId.value,
     orderId: orderId.value,
     type: 1,
     content: inputMessage.value
   }
-  
-  await sendChatMessage(messageDTO)
-  inputMessage.value = ''
-  loadMessages()
+
+  try {
+    // 通过HTTP发送消息
+    await sendChatMessage(messageDTO)
+    inputMessage.value = ''
+    // 立即刷新消息列表
+    loadMessages()
+  } catch (error) {
+    ElMessage.error('发送消息失败')
+  }
 }
 
 const beforeImageUpload = (file) => {
   const isImage = file.type.startsWith('image/')
   const isLt5M = file.size / 1024 / 1024 < 5
-  
+
   if (!isImage) {
     ElMessage.error('只能上传图片文件!')
     return false
@@ -119,9 +152,13 @@ const handleImageUpload = async (options) => {
     type: 2,
     mediaUrl: URL.createObjectURL(options.file)
   }
-  
-  await sendChatMessage(messageDTO)
-  loadMessages()
+
+  try {
+    await sendChatMessage(messageDTO)
+    loadMessages()
+  } catch (error) {
+    ElMessage.error('发送图片失败')
+  }
 }
 
 const scrollToBottom = () => {
@@ -137,12 +174,61 @@ const formatTime = (time) => {
 }
 
 const goBack = () => {
+  if (sessionId.value) {
+    chatWebSocket.unsubscribeSession(sessionId.value)
+  }
   router.back()
 }
 
+// WebSocket事件处理
+const handleWSConnected = () => {
+  wsConnected.value = true
+  // 重新订阅会话
+  if (sessionId.value) {
+    chatWebSocket.subscribeSession(sessionId.value)
+  }
+}
+
+const handleWSDisconnected = () => {
+  wsConnected.value = false
+}
+
+const handleWSMessage = (data) => {
+  if (data && data.sessionId === sessionId.value) {
+    // 添加新消息到列表
+    const exists = messages.value.some(m => m.id === data.id)
+    if (!exists) {
+      messages.value.push(data)
+      scrollToBottom()
+    }
+  }
+}
+
 onMounted(() => {
+  initUserId()
+
+  // 连接WebSocket
+  chatWebSocket.connect()
+
+  // 注册事件监听
+  chatWebSocket.on('connected', handleWSConnected)
+  chatWebSocket.on('disconnected', handleWSDisconnected)
+  chatWebSocket.on('MESSAGE', handleWSMessage)
+
   loadOrderInfo()
   loadSession()
+})
+
+onUnmounted(() => {
+  // 取消订阅
+  if (sessionId.value) {
+    chatWebSocket.unsubscribeSession(sessionId.value)
+  }
+
+  // 移除事件监听
+  chatWebSocket.off('connected', handleWSConnected)
+  chatWebSocket.off('disconnected', handleWSDisconnected)
+  chatWebSocket.off('MESSAGE', handleWSMessage)
 })
 </script>
 
@@ -225,6 +311,23 @@ onMounted(() => {
     padding: 15px 20px;
     background: #fff;
     border-top: 1px solid #eee;
+  }
+
+  .connection-status {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #909399;
+    color: #fff;
+    &.connected {
+      background: #67c23a;
+    }
+  }
+
+  .loading-tip, .empty-tip {
+    text-align: center;
+    padding: 40px 0;
+    color: #999;
   }
 }
 </style>

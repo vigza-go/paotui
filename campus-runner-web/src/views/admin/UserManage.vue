@@ -14,6 +14,7 @@
           <el-option label="禁用" :value="0" />
         </el-select>
         <el-button type="primary" @click="loadUsers">搜索</el-button>
+        <el-button type="success" @click="handleExport">导出</el-button>
       </div>
       
       <el-table :data="users" v-loading="loading">
@@ -53,7 +54,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { getUserList, banUser, unbanUser } from '@/api/admin'
+import { getUserList, banUser, unbanUser, exportUsers } from '@/api/admin'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const loading = ref(false)
@@ -92,6 +93,23 @@ const handleUnban = async (row) => {
   await unbanUser(row.id)
   ElMessage.success('已解封')
   loadUsers()
+}
+
+const handleExport = async () => {
+  try {
+    ElMessage.info('正在导出...')
+    const res = await exportUsers()
+    const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `用户数据_${new Date().toLocaleDateString()}.xlsx`
+    link.click()
+    window.URL.revokeObjectURL(url)
+    ElMessage.success('导出成功')
+  } catch (e) {
+    // error handled by api interceptor
+  }
 }
 
 onMounted(() => {

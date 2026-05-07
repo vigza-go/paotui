@@ -25,13 +25,14 @@
           <el-tag :type="getCategoryType(task.categoryName)">{{ task.categoryName }}</el-tag>
           <span class="reward">¥{{ task.reward }}</span>
         </div>
-        
+
         <h3 class="task-title">{{ task.title }}</h3>
-        
+
         <div class="task-route">
           <div class="route-item">
             <el-icon><Location /></el-icon>
             <span>{{ task.pickupAddress }}</span>
+            <span v-if="task.distance" class="distance">({{ formatDistance(task.distance) }})</span>
           </div>
           <el-icon class="arrow"><ArrowDown /></el-icon>
           <div class="route-item">
@@ -39,7 +40,7 @@
             <span>{{ task.deliveryAddress }}</span>
           </div>
         </div>
-        
+
         <div class="task-footer">
           <div class="publisher">
             <el-avatar :size="24" :src="task.publisherAvatar">
@@ -86,6 +87,7 @@ const pageSize = ref(10)
 const keyword = ref('')
 const categoryId = ref(null)
 const sortBy = ref('time')
+const userLocation = ref(null)
 
 const categories = ref([
   { id: 1, name: '代取快递' },
@@ -104,12 +106,35 @@ const loadTasks = async () => {
       pageSize: pageSize.value,
       keyword: keyword.value,
       categoryId: categoryId.value,
-      sortBy: sortBy.value
+      sortBy: sortBy.value,
+      latitude: userLocation.value?.latitude,
+      longitude: userLocation.value?.longitude
     })
     tasks.value = res.data.list || []
     total.value = res.data.total || 0
   } finally {
     loading.value = false
+  }
+}
+
+const getUserLocation = () => {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        userLocation.value = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude
+        }
+        loadTasks()
+      },
+      () => {
+        // 获取位置失败，默认按时间排序
+        loadTasks()
+      },
+      { enableHighAccuracy: true, timeout: 5000 }
+    )
+  } else {
+    loadTasks()
   }
 }
 
@@ -133,8 +158,17 @@ const formatTime = (time) => {
   return dayjs(time).fromNow()
 }
 
+const formatDistance = (distance) => {
+  if (!distance) return ''
+  if (distance < 1000) {
+    return Math.round(distance) + '米'
+  } else {
+    return (distance / 1000).toFixed(1) + '公里'
+  }
+}
+
 onMounted(() => {
-  loadTasks()
+  getUserLocation()
 })
 </script>
 
@@ -186,19 +220,24 @@ onMounted(() => {
       background: #f5f7fa;
       border-radius: 4px;
       margin-bottom: 12px;
-      
+
       .route-item {
         display: flex;
         align-items: center;
         gap: 8px;
         font-size: 13px;
         color: #666;
-        
+
         .el-icon {
           color: #409eff;
         }
+
+        .distance {
+          color: #909399;
+          font-size: 12px;
+        }
       }
-      
+
       .arrow {
         display: block;
         text-align: center;

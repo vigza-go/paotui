@@ -9,6 +9,7 @@ import com.campus.runner.common.constant.SystemConstant;
 import com.campus.runner.common.enums.OrderStatusEnum;
 import com.campus.runner.common.exception.BusinessException;
 import com.campus.runner.common.exception.OrderException;
+import com.campus.runner.common.utils.LocationUtils;
 import com.campus.runner.common.utils.SnowflakeIdGenerator;
 import com.campus.runner.service.dto.TaskCreateDTO;
 import com.campus.runner.service.dto.TaskQueryDTO;
@@ -307,7 +308,8 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
                 wrapper.orderByDesc(TaskOrder::getReward);
             }
         } else if ("distance".equalsIgnoreCase(sortBy)) {
-            // distance 排序需要地理位置支持，暂时按 createTime
+            // distance 排序需要地理位置支持，数据库不支持 Haversine 公式，
+            // 先按时间查询，然后在内存中排序
             wrapper.orderByDesc(TaskOrder::getCreateTime);
         } else {
             // 默认按时间
@@ -319,7 +321,29 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         Page<TaskListVO> voPage = new Page<>();
         BeanUtil.copyProperties(orderPage, voPage);
 
-        List<TaskListVO> voList = orderPage.getRecords().stream().map(this::convertToVO).collect(Collectors.toList());
+        // 获取用户当前位置
+        BigDecimal userLat = queryDTO.getLatitude();
+        BigDecimal userLon = queryDTO.getLongitude();
+
+        List<TaskListVO> voList = orderPage.getRecords().stream()
+                .map(order -> convertToVO(order, userLat, userLon))
+                .collect(Collectors.toList());
+
+        // 如果按距离排序，在内存中排序
+        if ("distance".equalsIgnoreCase(sortBy)) {
+            final BigDecimal lat = userLat;
+            final BigDecimal lon = userLon;
+            voList = voList.stream()
+                    .sorted((a, b) -> {
+                        BigDecimal distA = a.getDistance();
+                        BigDecimal distB = b.getDistance();
+                        if (distA == null) distA = BigDecimal.valueOf(Long.MAX_VALUE);
+                        if (distB == null) distB = BigDecimal.valueOf(Long.MAX_VALUE);
+                        return isAsc ? distA.compareTo(distB) : distB.compareTo(distA);
+                    })
+                    .collect(Collectors.toList());
+        }
+
         voPage.setRecords(voList);
 
         return voPage;
@@ -414,6 +438,10 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
     }
 
     private TaskListVO convertToVO(TaskOrder order) {
+        return convertToVO(order, null, null);
+    }
+
+    private TaskListVO convertToVO(TaskOrder order, BigDecimal userLat, BigDecimal userLon) {
         TaskListVO vo = new TaskListVO();
         BeanUtil.copyProperties(order, vo);
 
@@ -425,6 +453,16 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
         }
 
         vo.setStatusDesc(OrderStatusEnum.getDescByCode(order.getStatus()));
+
+        // 计算距离：如果提供了用户当前位置，计算到取件地点的距离
+        if (userLat != null && userLon != null
+                && order.getPickupLatitude() != null && order.getPickupLongitude() != null) {
+            BigDecimal distance = LocationUtils.calculateDistance(
+                    userLat, userLon,
+                    order.getPickupLatitude(), order.getPickupLongitude()
+            );
+            vo.setDistance(distance);
+        }
 
         return vo;
     }

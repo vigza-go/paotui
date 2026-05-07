@@ -77,6 +77,14 @@ export function getOverview() {
   })
 }
 
+export function getTrend(days = 7) {
+  return adminRequest({
+    url: `/statistics/trend`,
+    method: 'get',
+    params: { days }
+  })
+}
+
 export function getUserList(params) {
   return adminRequest({
     url: `/user/list`,
