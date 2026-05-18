@@ -78,6 +78,8 @@ const handleLogin = async () => {
 
     const redirect = route.query.redirect || '/home'
     router.push(redirect)
+  } catch (e) {
+    // 后端返回的错误已由 request.js 的 ElMessage.error 展示，此处不重复提示
   } finally {
     loading.value = false
   }
