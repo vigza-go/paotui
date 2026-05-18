@@ -107,11 +107,32 @@ export function unbanUser(id) {
   })
 }
 
+export function getUserDetail(id) {
+  return adminRequest({
+    url: `/user/${id}`,
+    method: 'get'
+  })
+}
+
 export function getOrderList(params) {
   return adminRequest({
     url: `/order/list`,
     method: 'get',
     params
+  })
+}
+
+export function getOrderDetail(id) {
+  return adminRequest({
+    url: `/order/${id}`,
+    method: 'get'
+  })
+}
+
+export function getCategories() {
+  return adminRequest({
+    url: `/order/categories`,
+    method: 'get'
   })
 }
 
@@ -162,6 +183,14 @@ export function handleReport(id, result) {
   })
 }
 
+export function rejectReport(id, result) {
+  return adminRequest({
+    url: `/report/${id}/reject`,
+    method: 'post',
+    data: { result }
+  })
+}
+
 export function getAuthList(params) {
   return adminRequest({
     url: `/auth/list`,
@@ -173,6 +202,13 @@ export function getAuthList(params) {
 export function getPendingAuthCount() {
   return adminRequest({
     url: `/auth/pending-count`,
+    method: 'get'
+  })
+}
+
+export function getAuthDetail(id) {
+  return adminRequest({
+    url: `/auth/${id}`,
     method: 'get'
   })
 }
