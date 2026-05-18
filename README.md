@@ -310,47 +310,107 @@ file:
 
 | 接口 | 方法 | 说明 |
 |------|------|------|
-| `/api/auth/sendCode` | POST | 发送验证码 |
+| `/api/auth/sms/code` | POST | 发送验证码 |
 | `/api/auth/register` | POST | 用户注册 |
 | `/api/auth/login` | POST | 用户登录 |
+| `/api/auth/wechat/login` | POST | 微信登录 |
 | `/api/auth/logout` | POST | 用户登出 |
 
 #### 用户模块 `/api/user`
 
 | 接口 | 方法 | 说明 |
 |------|------|------|
-| `/api/user/info` | GET | 获取用户信息 |
-| `/api/user/update` | PUT | 更新用户信息 |
-| `/api/user/changePassword` | PUT | 修改密码 |
+| `/api/user/current` | GET | 获取当前用户信息 |
+| `/api/user` | PUT | 更新用户信息 |
+| `/api/user/password` | PUT | 修改密码 |
+| `/api/user/phone` | PUT | 修改手机号 |
+| `/api/user/{userId}` | GET | 获取用户信息 |
+| `/api/user/auth/info` | GET | 认证信息 |
+| `/api/user/auth/apply` | POST | 申请认证 |
 
 #### 任务模块 `/api/task`
 
 | 接口 | 方法 | 说明 |
 |------|------|------|
-| `/api/task/publish` | POST | 发布任务 |
+| `/api/task` | POST | 发布任务 |
 | `/api/task/list` | GET | 任务列表 |
-| `/api/task/detail/{id}` | GET | 任务详情 |
-| `/api/task/accept/{id}` | POST | 接单 |
-| `/api/task/cancel/{id}` | POST | 取消任务 |
-| `/api/task/confirm/{id}` | POST | 确认完成 |
-| `/api/task/progress/{id}` | PUT | 更新进度 |
+| `/api/task/{id}` | GET | 任务详情 |
+| `/api/task/{id}/accept` | POST | 接单 |
+| `/api/task/{id}/pickup` | POST | 确认取件 |
+| `/api/task/{id}/complete` | POST | 确认送达 |
+| `/api/task/{id}/confirm` | POST | 确认收货 |
+| `/api/task/{id}/cancel` | POST | 取消任务 |
+| `/api/task/my/published` | GET | 我发布的任务 |
+| `/api/task/my/accepted` | GET | 我接的任务 |
 
 #### 钱包模块 `/api/wallet`
 
 | 接口 | 方法 | 说明 |
 |------|------|------|
-| `/api/wallet/info` | GET | 钱包信息 |
+| `/api/wallet` | GET | 钱包信息 |
 | `/api/wallet/transactions` | GET | 交易记录 |
 | `/api/wallet/withdraw` | POST | 申请提现 |
+
+#### 支付模块 `/api/pay`
+
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/api/pay/recharge` | POST | 充值 |
+| `/api/pay/status/{orderNo}` | GET | 支付状态查询 |
+| `/api/pay/callback/{channel}` | POST | 支付回调 |
 
 #### 聊天模块 `/api/chat`
 
 | 接口 | 方法 | 说明 |
 |------|------|------|
-| `/api/chat/sessions` | GET | 会话列表 |
-| `/api/chat/messages/{sessionId}` | GET | 消息列表 |
+| `/api/chat/session/{orderId}` | GET | 获取/创建会话 |
 | `/api/chat/send` | POST | 发送消息 |
-| `/ws/chat` | WebSocket | 即时通讯 |
+| `/api/chat/history/{sessionId}` | GET | 消息历史 |
+| `/api/chat/read/{sessionId}` | POST | 标记已读 |
+| `/api/chat/unread` | GET | 未读消息数 |
+
+#### 评价模块 `/api/evaluation`
+
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/api/evaluation` | POST | 提交评价 |
+| `/api/evaluation/reply` | POST | 回复评价 |
+| `/api/evaluation/order/{orderId}` | GET | 订单评价 |
+| `/api/evaluation/user/{userId}` | GET | 用户评价 |
+
+#### 地址模块 `/api/address`
+
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/api/address` | GET/POST | 获取/创建地址 |
+| `/api/address/{id}` | GET/PUT/DELETE | 地址详情/更新/删除 |
+| `/api/address/{id}/default` | POST | 设置默认地址 |
+
+#### 收藏模块 `/api/favorite`
+
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/api/favorite/list` | GET | 我的收藏 |
+| `/api/favorite/{taskId}` | POST | 添加收藏 |
+| `/api/favorite/{taskId}` | DELETE | 取消收藏 |
+| `/api/favorite/{taskId}/check` | GET | 检查是否收藏 |
+
+#### 通知模块 `/api/notification`
+
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/api/notification/list` | GET | 通知列表 |
+| `/api/notification/{id}/read` | POST | 标记已读 |
+| `/api/notification/read-all` | POST | 全部已读 |
+
+#### 其他接口
+
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/api/notice/list` | GET | 公告列表 |
+| `/api/notice/{id}` | GET | 公告详情 |
+| `/api/report` | POST | 提交举报 |
+| `/api/feedback` | POST | 提交反馈 |
 
 ### 管理后台API (端口8081)
 
@@ -392,15 +452,18 @@ file:
 
 ## 测试账号说明
 
+### 普通用户账号
+
+| 手机号 | 密码 | 说明 |
+|--------|------|------|
+| 13800138000 | 123456 | 测试用户（已认证） |
+| 13391893942 | 123456 | 测试跑腿侠 |
+
 ### 管理员账号
 
-| 角色 | 用户名 | 密码 |
-|------|--------|------|
-| 超级管理员 | admin | admin123 |
-
-### 数据库初始化账号
-
-系统管理员密码已使用BCrypt加密存储，初次登录后请修改密码。
+| 用户名 | 密码 | 说明 |
+|--------|------|------|
+| admin | admin123 | 超级管理员 |
 
 ## 部署注意事项
 
