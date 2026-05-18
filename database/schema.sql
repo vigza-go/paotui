@@ -416,6 +416,8 @@ CREATE TABLE user_notification (
     related_id BIGINT COMMENT '关联ID(订单ID等)',
     is_read TINYINT NOT NULL DEFAULT 0 COMMENT '是否已读: 0-未读 1-已读',
     read_time DATETIME COMMENT '阅读时间',
+    extra_data VARCHAR(500) COMMENT '扩展数据',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     deleted TINYINT NOT NULL DEFAULT 0 COMMENT '删除标记: 0-未删除 1-已删除',
     KEY idx_user_id (user_id),
