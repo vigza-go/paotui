@@ -12,6 +12,21 @@
           <el-input v-model="form.phone" placeholder="请输入手机号" />
         </el-form-item>
 
+        <el-form-item label="验证码" prop="code">
+          <div class="code-input">
+            <el-input v-model="form.code" placeholder="请输入验证码" />
+            <el-button
+              type="primary"
+              :disabled="codeCountdown > 0"
+              :loading="sendingCode"
+              @click="handleSendCode"
+              style="min-width: 100px;"
+            >
+              {{ codeCountdown > 0 ? `${codeCountdown}s` : '发送验证码' }}
+            </el-button>
+          </div>
+        </el-form-item>
+
         <el-form-item label="密码" prop="password">
           <el-input v-model="form.password" type="password" placeholder="请输入密码" show-password />
         </el-form-item>
@@ -49,19 +64,22 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
-import { register } from '@/api/user'
+import { register, sendSmsCode } from '@/api/user'
 import { ElMessage } from 'element-plus'
 
 const router = useRouter()
 const formRef = ref(null)
 const loading = ref(false)
+const sendingCode = ref(false)
+const codeCountdown = ref(0)
 
 const form = reactive({
   phone: '',
   password: '',
   userNo: '',
   realName: '',
-  userType: 1
+  userType: 1,
+  code: ''
 })
 
 const rules = {
@@ -81,7 +99,35 @@ const rules = {
   ],
   userType: [
     { required: true, message: '请选择身份', trigger: 'change' }
+  ],
+  code: [
+    { required: true, message: '请输入验证码', trigger: 'blur' }
   ]
+}
+
+let countdownTimer = null
+
+const handleSendCode = async () => {
+  if (!form.phone || !/^1[3-9]\d{9}$/.test(form.phone)) {
+    ElMessage.warning('请输入正确的手机号')
+    return
+  }
+  sendingCode.value = true
+  try {
+    await sendSmsCode(form.phone)
+    ElMessage.success('验证码已发送')
+    codeCountdown.value = 60
+    countdownTimer = setInterval(() => {
+      codeCountdown.value--
+      if (codeCountdown.value <= 0) {
+        clearInterval(countdownTimer)
+      }
+    }, 1000)
+  } catch (e) {
+    // 错误已由 request 拦截器展示
+  } finally {
+    sendingCode.value = false
+  }
 }
 
 const handleRegister = async () => {
@@ -92,6 +138,8 @@ const handleRegister = async () => {
     await register(form)
     ElMessage.success('注册成功，请登录')
     router.push('/login')
+  } catch (e) {
+    // 错误已由 request 拦截器展示
   } finally {
     loading.value = false
   }
