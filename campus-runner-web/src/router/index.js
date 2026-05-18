@@ -62,6 +62,12 @@ const routes = [
         meta: { title: '身份认证', requiresAuth: true }
       },
       {
+        path: 'feedback',
+        name: 'Feedback',
+        component: () => import('@/views/user/Feedback.vue'),
+        meta: { title: '意见反馈', requiresAuth: true }
+      },
+      {
         path: 'wallet',
         name: 'Wallet',
         component: () => import('@/views/wallet/Wallet.vue'),

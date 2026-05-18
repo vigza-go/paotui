@@ -79,6 +79,12 @@
                 </el-form-item>
               </el-form>
             </el-tab-pane>
+
+            <el-tab-pane label="其他功能">
+              <div class="function-links">
+                <el-button type="primary" plain @click="goFeedback">意见反馈</el-button>
+              </div>
+            </el-tab-pane>
           </el-tabs>
         </el-card>
       </el-col>
@@ -199,6 +205,10 @@ const goAuth = () => {
   router.push('/user/auth')
 }
 
+const goFeedback = () => {
+  router.push('/feedback')
+}
+
 onMounted(() => {
   loadUserInfo()
 })
@@ -224,17 +234,32 @@ onMounted(() => {
     display: flex;
     justify-content: space-around;
     text-align: center;
-    
+
     .stat-item {
       .value {
         font-size: 24px;
         font-weight: bold;
         color: #409eff;
       }
-      
+
       .label {
         color: #999;
         margin-top: 4px;
+      }
+    }
+  }
+
+  .function-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    a {
+      color: #409eff;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
       }
     }
   }
