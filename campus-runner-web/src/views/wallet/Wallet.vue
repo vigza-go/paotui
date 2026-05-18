@@ -169,7 +169,7 @@ const handleWithdraw = async () => {
 }
 
 const handleRecharge = async () => {
-  await recharge(rechargeForm)
+  await recharge(rechargeForm.amount, rechargeForm.payType)
   ElMessage.success('充值成功')
   showRecharge.value = false
   loadWallet()
