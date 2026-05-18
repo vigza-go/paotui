@@ -23,10 +23,17 @@ export function getTransactionRecords(params) {
   })
 }
 
-export function recharge(data) {
+export function recharge(amount, payChannel) {
   return request({
     url: '/pay/recharge',
     method: 'post',
-    data
+    params: { amount, payChannel }
+  })
+}
+
+export function getPayStatus(orderNo) {
+  return request({
+    url: `/pay/status/${orderNo}`,
+    method: 'get'
   })
 }

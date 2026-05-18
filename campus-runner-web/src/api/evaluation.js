@@ -8,6 +8,14 @@ export function submitEvaluation(data) {
   })
 }
 
+export function replyEvaluation(data) {
+  return request({
+    url: '/evaluation/reply',
+    method: 'post',
+    data
+  })
+}
+
 export function getOrderEvaluation(orderId) {
   return request({
     url: `/evaluation/order/${orderId}`,

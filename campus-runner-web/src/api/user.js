@@ -62,10 +62,32 @@ export function applyAuth(data) {
   })
 }
 
-export function updatePhone(data) {
+export function updatePhone(phone, code) {
   return request({
     url: '/user/phone',
     method: 'put',
-    data
+    params: { phone, code }
+  })
+}
+
+export function wechatLogin(code) {
+  return request({
+    url: '/auth/wechat/login',
+    method: 'post',
+    params: { code }
+  })
+}
+
+export function logout() {
+  return request({
+    url: '/auth/logout',
+    method: 'post'
+  })
+}
+
+export function getUserById(userId) {
+  return request({
+    url: `/user/${userId}`,
+    method: 'get'
   })
 }
