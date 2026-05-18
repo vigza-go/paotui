@@ -11,7 +11,10 @@ import com.campus.runner.service.mapper.TransactionRecordMapper;
 import com.campus.runner.service.service.WalletService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -25,6 +28,8 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/pay")
 public class PaymentController {
+
+    private static final Logger log = LoggerFactory.getLogger(PaymentController.class);
 
     @Autowired
     private PaymentService paymentService;
@@ -51,8 +56,8 @@ public class PaymentController {
             return Result.failed("充值金额最低1元");
         }
 
-        // 生成充值订单号，格式：RC{userId}{timestamp}
-        String orderNo = "RC" + userId + System.currentTimeMillis();
+        // 生成充值订单号，格式：RC{timestamp}U{userId}
+        String orderNo = "RC" + System.currentTimeMillis() + "U" + userId;
 
         // 创建支付订单
         PaymentService.PayOrderRequest request = new PaymentService.PayOrderRequest();
@@ -64,12 +69,23 @@ public class PaymentController {
         request.setUserId(userId);
 
         PaymentService.PayOrderResult payResult = paymentService.createPayOrder(request);
+        log.info("recharge test mode check: errorMessage={}, isSuccess={}", payResult.getErrorMessage(), payResult.isSuccess());
+
+        // 测试模式（支付网关未启用）：直接加余额（模拟支付成功）
+        if (payResult.getErrorMessage() != null) {
+            try {
+                walletService.rechargeByOrderNo(orderNo, amount, payChannel, "test-" + System.currentTimeMillis());
+            } catch (Exception e) {
+                log.error("recharge test mode failed, marking transaction rollback", e);
+                TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+            }
+        }
 
         PayOrderVO vo = new PayOrderVO();
         vo.setOrderNo(orderNo);
         vo.setPayUrl(payResult.getPayUrl());
         vo.setQrCode(payResult.getQrCode());
-        vo.setTestMode(!payResult.isSuccess());
+        vo.setTestMode(payResult.getErrorMessage() != null);
 
         return Result.success(vo);
     }

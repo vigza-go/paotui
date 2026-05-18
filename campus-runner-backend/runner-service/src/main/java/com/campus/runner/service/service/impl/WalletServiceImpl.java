@@ -18,9 +18,12 @@ import com.campus.runner.service.service.WalletService;
 import com.campus.runner.service.service.NotificationService;
 import com.campus.runner.service.vo.TransactionRecordVO;
 import com.campus.runner.service.vo.WalletVO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -29,11 +32,16 @@ import java.util.stream.Collectors;
 @Service
 public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> implements WalletService {
 
+    private static final Logger log = LoggerFactory.getLogger(WalletServiceImpl.class);
+
     @Autowired
     private WalletMapper walletMapper;
 
     @Autowired
     private TransactionRecordMapper transactionRecordMapper;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @Autowired
     private WithdrawApplyMapper withdrawApplyMapper;
@@ -185,6 +193,7 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void rechargeByOrderNo(String orderNo, BigDecimal amount, String paymentMethod, String transactionId) {
+        log.info("rechargeByOrderNo called: orderNo={}, amount={}, paymentMethod={}", orderNo, amount, paymentMethod);
         // 查找是否已有该订单号的充值记录（防止重复充值）
         TransactionRecord existingRecord = transactionRecordMapper.selectOne(
                 new LambdaQueryWrapper<TransactionRecord>()
@@ -193,7 +202,7 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         );
 
         if (existingRecord != null) {
-            // 已存在该订单号的充值记录，跳过
+            log.info("rechargeByOrderNo: idempotency hit, skipping");
             return;
         }
 
@@ -201,17 +210,26 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         // 这里简化处理，假设订单号格式为 RC + userId + 时间戳
         // 实际项目中应该用独立的充值记录表
         Long userId = extractUserIdFromOrderNo(orderNo);
+        log.info("rechargeByOrderNo: extracted userId={}", userId);
         if (userId == null) {
+            log.error("rechargeByOrderNo: failed to extract userId from orderNo={}", orderNo);
             throw new BusinessException("无效的充值订单");
         }
 
         Wallet wallet = getWalletByUserId(userId);
+        log.info("rechargeByOrderNo: wallet id={}, balance={}", wallet.getId(), wallet.getBalance());
 
         BigDecimal balanceBefore = wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO;
         BigDecimal balanceAfter = balanceBefore.add(amount);
+        log.info("rechargeByOrderNo: balanceBefore={}, balanceAfter={}", balanceBefore, balanceAfter);
 
         wallet.setBalance(balanceAfter);
-        updateById(wallet);
+        log.info("rechargeByOrderNo: wallet.id={}, balance={}", wallet.getId(), wallet.getBalance());
+        int rows = jdbcTemplate.update(
+                "UPDATE wallet SET balance = ?, frozen_amount = ?, version = version + 1 WHERE id = ? AND deleted = 0",
+                wallet.getBalance(), wallet.getFrozenAmount(), wallet.getId()
+        );
+        log.info("rechargeByOrderNo: jdbc update rows={}", rows);
 
         createTransactionRecord(userId, null, TransactionTypeEnum.RECHARGE.getCode(),
                 amount, balanceBefore, balanceAfter, paymentMethod, transactionId, "充值");
@@ -286,19 +304,17 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
 
     /**
      * 从订单号提取用户ID
-     * 订单号格式：RC{userId}{timestamp}
+     * 订单号格式：RC{timestamp}U{userId}
      */
     private Long extractUserIdFromOrderNo(String orderNo) {
         if (orderNo == null || !orderNo.startsWith("RC")) {
             return null;
         }
         try {
-            // 格式：RC{userId}{timestamp}，userId之后的部分是时间戳
-            String afterPrefix = orderNo.substring(2);
-            // 找到时间戳的起始位置（时间戳是13位数字）
-            int timestampStart = afterPrefix.length() - 13;
-            if (timestampStart > 0) {
-                String userIdStr = afterPrefix.substring(0, timestampStart);
+            // 格式：RC{timestamp}U{userId}，用'U'分隔符提取userId
+            int uIndex = orderNo.lastIndexOf('U');
+            if (uIndex > 2) {
+                String userIdStr = orderNo.substring(uIndex + 1);
                 return Long.parseLong(userIdStr);
             }
             return null;
