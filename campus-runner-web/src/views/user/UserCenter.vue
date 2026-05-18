@@ -211,7 +211,7 @@ const goFeedback = () => {
 }
 
 const goAddress = () => {
-  router.push('/user/address')
+  router.push('/address')
 }
 
 onMounted(() => {
