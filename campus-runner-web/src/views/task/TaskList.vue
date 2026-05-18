@@ -11,9 +11,10 @@
         <el-option v-for="cat in categories" :key="cat.id" :label="cat.name" :value="cat.id" />
       </el-select>
       
-      <el-select v-model="sortBy" placeholder="排序方式" style="width: 150px" @change="loadTasks">
+      <el-select v-model="sortBy" placeholder="排序方式" style="width: 150px" @change="sortByChange">
         <el-option label="最新发布" value="time" />
         <el-option label="赏金最高" value="reward" />
+        <el-option label="距离最近" value="distance" />
       </el-select>
     </div>
     
@@ -70,6 +71,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { getTaskList } from '@/api/task'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
@@ -97,6 +99,15 @@ const categories = ref([
   { id: 5, name: '代打印' },
   { id: 6, name: '其他跑腿' }
 ])
+
+const sortByChange = (val) => {
+  if (val === 'distance' && !userLocation.value) {
+    ElMessage.info('正在获取您的位置...')
+    getUserLocation()
+  } else {
+    loadTasks()
+  }
+}
 
 const loadTasks = async () => {
   loading.value = true
@@ -128,12 +139,15 @@ const getUserLocation = () => {
         loadTasks()
       },
       () => {
-        // 获取位置失败，默认按时间排序
+        ElMessage.warning('无法获取您的位置，已切换为按时间排序')
+        sortBy.value = 'time'
         loadTasks()
       },
       { enableHighAccuracy: true, timeout: 5000 }
     )
   } else {
+    ElMessage.warning('您的浏览器不支持定位功能，已切换为按时间排序')
+    sortBy.value = 'time'
     loadTasks()
   }
 }
