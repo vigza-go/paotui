@@ -1,6 +1,7 @@
 package com.campus.runner.api.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.campus.runner.common.annotation.RequireLogin;
 import com.campus.runner.common.enums.TransactionTypeEnum;
 import com.campus.runner.common.pay.PaymentService;
 import com.campus.runner.common.result.Result;
@@ -34,6 +35,7 @@ public class PaymentController {
     @Autowired
     private TransactionRecordMapper transactionRecordMapper;
 
+    @RequireLogin
     @Operation(summary = "创建充值订单")
     @PostMapping("/recharge")
     public Result<PaymentController.PayOrderVO> createRechargeOrder(
@@ -114,6 +116,7 @@ public class PaymentController {
         return "FAIL";
     }
 
+    @RequireLogin
     @Operation(summary = "查询支付状态")
     @GetMapping("/status/{orderNo}")
     public Result<Boolean> queryPayStatus(@PathVariable("orderNo") String orderNo) {

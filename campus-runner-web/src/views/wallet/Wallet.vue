@@ -169,11 +169,17 @@ const handleWithdraw = async () => {
 }
 
 const handleRecharge = async () => {
-  await recharge(rechargeForm.amount, rechargeForm.payType)
-  ElMessage.success('充值成功')
-  showRecharge.value = false
-  loadWallet()
-  loadTransactions()
+  const payChannelMap = { 1: 'WECHAT', 2: 'ALIPAY' }
+  const payChannel = payChannelMap[rechargeForm.payType] || 'WECHAT'
+  try {
+    await recharge(rechargeForm.amount, payChannel)
+    ElMessage.success('充值成功')
+    showRecharge.value = false
+    loadWallet()
+    loadTransactions()
+  } catch (e) {
+    // 错误已由 request 拦截器展示
+  }
 }
 
 onMounted(() => {
