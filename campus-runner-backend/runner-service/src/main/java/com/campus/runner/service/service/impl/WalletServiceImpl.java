@@ -66,7 +66,10 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         BigDecimal balanceAfter = balanceBefore.add(amount);
 
         wallet.setBalance(balanceAfter);
-        updateById(wallet);
+        jdbcTemplate.update(
+                "UPDATE wallet SET balance = ?, frozen_amount = ?, version = version + 1 WHERE id = ? AND deleted = 0",
+                wallet.getBalance(), wallet.getFrozenAmount(), wallet.getId()
+        );
 
         createTransactionRecord(userId, null, TransactionTypeEnum.RECHARGE.getCode(),
                 amount, balanceBefore, balanceAfter, paymentMethod, null, "充值");
@@ -85,7 +88,10 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         wallet.setBalance(balance.subtract(amount));
         wallet.setFrozenAmount((wallet.getFrozenAmount() != null ? wallet.getFrozenAmount() : BigDecimal.ZERO).add(amount));
 
-        updateById(wallet);
+        jdbcTemplate.update(
+                "UPDATE wallet SET balance = ?, frozen_amount = ?, version = version + 1 WHERE id = ? AND deleted = 0",
+                wallet.getBalance(), wallet.getFrozenAmount(), wallet.getId()
+        );
     }
 
     @Override
@@ -101,7 +107,10 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         wallet.setFrozenAmount(frozenAmount.subtract(amount));
         wallet.setBalance((wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO).add(amount));
 
-        updateById(wallet);
+        jdbcTemplate.update(
+                "UPDATE wallet SET balance = ?, frozen_amount = ?, version = version + 1 WHERE id = ? AND deleted = 0",
+                wallet.getBalance(), wallet.getFrozenAmount(), wallet.getId()
+        );
     }
 
     @Override
@@ -117,8 +126,10 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         BigDecimal balanceBefore = balance;
         BigDecimal balanceAfter = balanceBefore.subtract(amount);
 
-        wallet.setBalance(balanceAfter);
-        updateById(wallet);
+        jdbcTemplate.update(
+                "UPDATE wallet SET balance = ?, version = version + 1 WHERE id = ? AND deleted = 0",
+                balanceAfter, wallet.getId()
+        );
 
         createTransactionRecord(userId, orderId, TransactionTypeEnum.PAY.getCode(),
                 amount, balanceBefore, balanceAfter, "balance", null, remark);
@@ -132,10 +143,12 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         BigDecimal balanceBefore = wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO;
         BigDecimal balanceAfter = balanceBefore.add(amount);
 
-        wallet.setBalance(balanceAfter);
-        wallet.setTotalIncome((wallet.getTotalIncome() != null ? wallet.getTotalIncome() : BigDecimal.ZERO).add(amount));
-
-        updateById(wallet);
+        jdbcTemplate.update(
+                "UPDATE wallet SET balance = ?, total_income = ?, version = version + 1 WHERE id = ? AND deleted = 0",
+                balanceAfter,
+                (wallet.getTotalIncome() != null ? wallet.getTotalIncome() : BigDecimal.ZERO).add(amount),
+                wallet.getId()
+        );
 
         createTransactionRecord(userId, orderId, TransactionTypeEnum.INCOME.getCode(),
                 amount, balanceBefore, balanceAfter, "balance", null, remark);
@@ -249,9 +262,11 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         BigDecimal frozenAfter = frozenBefore.subtract(amount);
 
         wallet.setFrozenAmount(frozenAfter);
-        // 注意：余额已经在申请时扣除，这里只需要处理冻结金额
 
-        updateById(wallet);
+        jdbcTemplate.update(
+                "UPDATE wallet SET frozen_amount = ?, version = version + 1 WHERE id = ? AND deleted = 0",
+                frozenAfter, wallet.getId()
+        );
 
         // 记录交易
         createTransactionRecord(userId, null, TransactionTypeEnum.WITHDRAW.getCode(),
@@ -286,7 +301,10 @@ public class WalletServiceImpl extends ServiceImpl<WalletMapper, Wallet> impleme
         wallet.setFrozenAmount(frozenAfter);
         wallet.setBalance(balanceAfter);
 
-        updateById(wallet);
+        jdbcTemplate.update(
+                "UPDATE wallet SET balance = ?, frozen_amount = ?, version = version + 1 WHERE id = ? AND deleted = 0",
+                balanceAfter, frozenAfter, wallet.getId()
+        );
 
         // 记录交易
         createTransactionRecord(userId, null, TransactionTypeEnum.WITHDRAW.getCode(),
