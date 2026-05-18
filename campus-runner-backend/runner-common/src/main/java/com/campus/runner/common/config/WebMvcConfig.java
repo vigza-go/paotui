@@ -34,7 +34,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
                         "/api/auth/register",
                         "/api/auth/sms/**",
                         "/api/task/list",
-                        "/api/task/{id}"
+                        "/api/task/{id}",
+                        "/ws/**",
+                        "/chat/**"
                 );
     }
 }
