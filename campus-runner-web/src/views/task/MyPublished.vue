@@ -8,7 +8,9 @@
       <el-tabs v-model="activeStatus" @tab-change="loadTasks">
         <el-tab-pane label="全部" name="" />
         <el-tab-pane label="待接单" name="0" />
-        <el-tab-pane label="进行中" name="1,2,3" />
+        <el-tab-pane label="待取件" name="1" />
+        <el-tab-pane label="取件中" name="2" />
+        <el-tab-pane label="配送中" name="3" />
         <el-tab-pane label="已完成" name="4" />
         <el-tab-pane label="已取消" name="5" />
       </el-tabs>
@@ -84,7 +86,12 @@ const viewDetail = (id) => {
 
 const handleCancel = async (row) => {
   await ElMessageBox.confirm('确定要取消这个任务吗？', '提示')
-  await cancelTask(row.id)
+  const { value } = await ElMessageBox.prompt('请输入取消原因（选填）', '取消任务', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消'
+  }).catch(() => {})
+  if (value === undefined) return
+  await cancelTask(row.id, value || '')
   ElMessage.success('任务已取消')
   loadTasks()
 }

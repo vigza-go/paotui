@@ -22,6 +22,10 @@ adminRequest.interceptors.request.use(
 
 adminRequest.interceptors.response.use(
   response => {
+    // blob 类型直接返回 ArrayBuffer，不经过 JSON 解析
+    if (response.config.responseType === 'blob') {
+      return response.data
+    }
     const res = response.data
     if (res.code === 200) {
       return res
@@ -35,7 +39,7 @@ adminRequest.interceptors.response.use(
     if (error.response) {
       switch (error.response.status) {
         case 400:
-          message = '请求参数错误'
+          message = error.response.data?.message || '请求参数错误'
           break
         case 401:
           message = '未授权，请重新登录'
@@ -217,7 +221,7 @@ export function auditAuth(id, pass, rejectReason) {
   return adminRequest({
     url: `/auth/audit/${id}`,
     method: 'post',
-    data: { pass, rejectReason }
+    params: { pass, rejectReason }
   })
 }
 

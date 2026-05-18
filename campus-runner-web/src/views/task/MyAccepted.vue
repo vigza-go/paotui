@@ -8,7 +8,8 @@
       <el-tabs v-model="activeStatus" @tab-change="loadTasks">
         <el-tab-pane label="全部" name="" />
         <el-tab-pane label="待取件" name="1" />
-        <el-tab-pane label="进行中" name="2,3" />
+        <el-tab-pane label="取件中" name="2" />
+        <el-tab-pane label="配送中" name="3" />
         <el-tab-pane label="已完成" name="4" />
       </el-tabs>
       

@@ -1223,3 +1223,38 @@ curl http://localhost:8080/api/favorite/1/check
 ```
 
 **总体完成度: 99.5% → 100%**
+
+---
+
+## 第二十三轮批量修复 (2026-05-18) - 前后端 API 批量对齐修复
+
+### 扫描范围
+对前端所有 API 文件与后端 Controller 进行全面比对，发现以下问题并修复。
+
+### CRITICAL 问题修复
+
+| # | 文件 | 问题 | 修复方案 |
+|---|------|------|---------|
+| 1 | `admin.js` `auditAuth` | 发 `data: {pass,rejectReason}` JSON body，后端用 `@RequestParam` 读 query params | 改为 `params: {pass, rejectReason}` |
+| 2 | `UserManage.vue` / `OrderManage.vue` | 导出 blob 被响应拦截器破坏，`new Blob([res])` 得到 JSON 对象而非二进制 | 拦截器对 `responseType==='blob'` 直接返回 `response.data` |
+| 3 | `admin.js` 400 错误 | 硬编码 `'请求参数错误'` 覆盖后端具体信息 | 改为 `error.response.data?.message \|\| '请求参数错误'` |
+
+### HIGH 问题修复
+
+| # | 文件 | 问题 | 修复方案 |
+|---|------|------|---------|
+| 4 | `MyPublished.vue` / `MyAccepted.vue` | tabs 用 `name="1,2,3"` 传逗号分隔字符串到后端 `Integer` 参数，查询必然失败 | 拆分为独立状态 tab（待取件/取件中/配送中/已完成） |
+
+### MEDIUM 问题修复
+
+| # | 文件 | 问题 | 修复方案 |
+|---|------|------|---------|
+| 5 | `MyPublished.vue` `handleCancel` | `cancelTask(row.id)` 未传 `reason` 参数 | 改为 `cancelTask(row.id, value)` 支持用户输入取消原因 |
+
+### 修改文件清单
+
+- `campus-runner-web/src/api/admin.js` — auditAuth params / blob拦截器 / 400错误
+- `campus-runner-web/src/views/admin/UserManage.vue` — 导出blob处理
+- `campus-runner-web/src/views/admin/OrderManage.vue` — 导出blob处理
+- `campus-runner-web/src/views/task/MyPublished.vue` — status tabs拆分 / cancelTask传reason
+- `campus-runner-web/src/views/task/MyAccepted.vue` — status tabs拆分
