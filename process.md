@@ -1258,3 +1258,32 @@ curl http://localhost:8080/api/favorite/1/check
 - `campus-runner-web/src/views/admin/OrderManage.vue` — 导出blob处理
 - `campus-runner-web/src/views/task/MyPublished.vue` — status tabs拆分 / cancelTask传reason
 - `campus-runner-web/src/views/task/MyAccepted.vue` — status tabs拆分
+
+---
+
+## 第二十四轮修复 (2026-05-18) - MyBatis-Plus @Version乐观锁导致updateById失败
+
+### 问题描述
+
+创建任务时 `walletService.freeze()` 失败，错误 `BindingException: Parameter 'MP_OPTLOCK_VERSION_ORIGINAL' not found`。
+
+### 根因
+
+Wallet 实体使用 `@Version` 乐观锁，`updateById` 通过 IService 代理调用时，
+MyBatis-Plus 的 VERSION 自动填充逻辑需要 `MP_OPTLOCK_VERSION_ORIGINAL` 参数，
+但该参数未正确传递导致 BindingException。
+
+### 修复方案
+
+将 WalletServiceImpl 中所有 `updateById(wallet)` 调用
+替换为 jdbcTemplate 直接执行 UPDATE SQL，绕过 MyBatis-Plus 事务代理层。
+
+### 修改文件
+
+| 文件 | 修改内容 |
+|------|----------|
+| `WalletServiceImpl.java` | recharge/freeze/unfreeze/deduct/income/processWithdrawApprove/processWithdrawReject 全部改用 jdbcTemplate UPDATE |
+
+### 验证
+
+创建任务成功，余额正确冻结 5.00 元（balance=25.00, frozen=5.00）

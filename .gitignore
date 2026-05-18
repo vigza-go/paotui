@@ -1,30 +1,44 @@
 # Compiled class files
 *.class
 
-# Build files
+# Build directories
 target/
-*.jar
-*.war
+build/
 
 # IDE files
 .idea/
 *.iml
+*.iws
+*.ipr
 .vscode/
+.DS_Store
 
 # Logs
-logs/
 *.log
+logs/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Application configs (may contain sensitive data)
+application-local.yml
+application-dev.yml
+application-prod.yml
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# Package files
+*.jar
+*.war
+*.ear
 
 # Runtime files
 pids/
-
-# Node modules
-node_modules/
-
-# Environment
-.env
-.env.local
-
-# Build output
-dist/
-*.local
