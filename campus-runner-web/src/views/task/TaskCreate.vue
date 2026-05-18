@@ -28,6 +28,7 @@
           <div class="address-input">
             <el-input v-model="form.pickupAddress" placeholder="请输入取件地址" />
             <el-button type="primary" plain @click="openMapPicker('pickup')">地图选点</el-button>
+            <el-button type="info" plain @click="openAddressPicker('pickup')">常用地址</el-button>
           </div>
           <div v-if="form.pickupLatitude" class="coord-info">
             已选择位置：{{ form.pickupLatitude.toFixed(6) }}, {{ form.pickupLongitude.toFixed(6) }}
@@ -48,6 +49,7 @@
           <div class="address-input">
             <el-input v-model="form.deliveryAddress" placeholder="请输入送达地址" />
             <el-button type="primary" plain @click="openMapPicker('delivery')">地图选点</el-button>
+            <el-button type="info" plain @click="openAddressPicker('delivery')">常用地址</el-button>
           </div>
           <div v-if="form.deliveryLatitude" class="coord-info">
             已选择位置：{{ form.deliveryLatitude.toFixed(6) }}, {{ form.deliveryLongitude.toFixed(6) }}
@@ -126,6 +128,35 @@
         <el-button type="primary" @click="confirmLocation">确认</el-button>
       </template>
     </el-dialog>
+
+    <!-- 常用地址选择对话框 -->
+    <el-dialog v-model="addressDialogVisible" title="选择常用地址" width="500px">
+      <div v-if="savedAddresses.length === 0" class="empty-tip">
+        暂无常用地址，请先在个人中心添加
+      </div>
+      <div v-else class="address-list">
+        <div
+          v-for="addr in savedAddresses"
+          :key="addr.id"
+          class="address-item"
+          :class="{ active: selectedAddressId === addr.id }"
+          @click="selectAddress(addr)"
+        >
+          <div class="addr-tag">
+            <el-tag size="small" type="info">{{ addr.tag }}</el-tag>
+            <el-tag v-if="addr.isDefault" size="small" type="danger">默认</el-tag>
+          </div>
+          <div class="addr-detail">
+            <div class="addr-name">{{ addr.name }} {{ addr.phone }}</div>
+            <div class="addr-text">{{ addr.province }}{{ addr.city }}{{ addr.district }}{{ addr.address }}</div>
+          </div>
+        </div>
+      </div>
+      <template #footer>
+        <el-button @click="addressDialogVisible = false">取消</el-button>
+        <el-button type="primary" :disabled="!selectedAddressId" @click="confirmAddress">确认选择</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -133,6 +164,7 @@
 import { ref, reactive, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { createTask } from '@/api/task'
+import { getAddresses } from '@/api/address'
 import { ElMessage } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
 
@@ -148,6 +180,11 @@ const currentPickerType = ref(null) // 'pickup' or 'delivery'
 const searchKeyword = ref('')
 const searchResults = ref([])
 const selectedLocation = ref(null)
+
+// 常用地址相关
+const addressDialogVisible = ref(false)
+const savedAddresses = ref([])
+const selectedAddressId = ref(null)
 
 // 高德地图 Web API Key（演示用）
 const AMAP_KEY = 'fb2a4e14d6c4e7f3a2b1c0d9e8f7a6b5'
@@ -201,6 +238,42 @@ const openMapPicker = (type) => {
   nextTick(() => {
     initMap()
   })
+}
+
+const openAddressPicker = async (type) => {
+  currentPickerType.value = type
+  selectedAddressId.value = null
+  try {
+    const res = await getAddresses()
+    savedAddresses.value = res.data || []
+  } catch {
+    savedAddresses.value = []
+  }
+  addressDialogVisible.value = true
+}
+
+const selectAddress = (addr) => {
+  selectedAddressId.value = addr.id
+}
+
+const confirmAddress = () => {
+  const addr = savedAddresses.value.find(a => a.id === selectedAddressId.value)
+  if (!addr) return
+
+  if (currentPickerType.value === 'pickup') {
+    form.pickupAddress = addr.province + addr.city + addr.district + addr.address
+    form.pickupLatitude = addr.latitude
+    form.pickupLongitude = addr.longitude
+    form.pickupPhone = addr.phone
+  } else {
+    form.deliveryAddress = addr.province + addr.city + addr.district + addr.address
+    form.deliveryLatitude = addr.latitude
+    form.deliveryLongitude = addr.longitude
+    form.deliveryName = addr.name
+    form.deliveryPhone = addr.phone
+  }
+
+  addressDialogVisible.value = false
 }
 
 const initMap = () => {
@@ -461,6 +534,58 @@ onMounted(() => {
     border-radius: 4px;
     font-size: 13px;
     color: #409eff;
+  }
+}
+
+.empty-tip {
+  text-align: center;
+  color: #909399;
+  padding: 40px 0;
+}
+
+.address-list {
+  max-height: 400px;
+  overflow-y: auto;
+
+  .address-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid #ebeef5;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: #409eff;
+      background: #f0f7ff;
+    }
+
+    &.active {
+      border-color: #409eff;
+      background: #ecf5ff;
+    }
+
+    .addr-tag {
+      display: flex;
+      gap: 6px;
+    }
+
+    .addr-detail {
+      .addr-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: #303133;
+      }
+
+      .addr-text {
+        font-size: 13px;
+        color: #909399;
+        margin-top: 4px;
+      }
+    }
   }
 }
 </style>

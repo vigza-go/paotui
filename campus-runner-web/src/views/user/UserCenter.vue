@@ -83,6 +83,7 @@
             <el-tab-pane label="其他功能">
               <div class="function-links">
                 <el-button type="primary" plain @click="goFeedback">意见反馈</el-button>
+                <el-button type="primary" plain @click="goAddress">常用地址</el-button>
               </div>
             </el-tab-pane>
           </el-tabs>
@@ -207,6 +208,10 @@ const goAuth = () => {
 
 const goFeedback = () => {
   router.push('/feedback')
+}
+
+const goAddress = () => {
+  router.push('/user/address')
 }
 
 onMounted(() => {
