@@ -42,7 +42,7 @@ request.interceptors.response.use(
     if (error.response) {
       switch (error.response.status) {
         case 400:
-          message = '请求参数错误'
+          message = error.response.data?.message || '请求参数错误'
           break
         case 401:
           message = '未授权，请重新登录'
