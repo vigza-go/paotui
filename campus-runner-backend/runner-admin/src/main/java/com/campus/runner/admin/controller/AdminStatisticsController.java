@@ -79,7 +79,7 @@ public class AdminStatisticsController {
 
     @Operation(summary = "趋势数据")
     @GetMapping("/trend")
-    public Result<Map<String, Object>> trend(@RequestParam(defaultValue = "7") Integer days) {
+    public Result<Map<String, Object>> trend(@RequestParam(name = "days", defaultValue = "7") Integer days) {
         Map<String, Object> data = new HashMap<>();
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM-dd");
