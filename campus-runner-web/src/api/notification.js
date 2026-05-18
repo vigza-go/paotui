@@ -2,7 +2,7 @@ import request from '@/utils/request'
 
 export function getNotifications(params) {
   return request({
-    url: '/notifications',
+    url: '/notification/list',
     method: 'get',
     params
   })
@@ -10,14 +10,14 @@ export function getNotifications(params) {
 
 export function markAsRead(id) {
   return request({
-    url: `/notifications/${id}/read`,
-    method: 'put'
+    url: `/notification/${id}/read`,
+    method: 'post'
   })
 }
 
 export function markAllAsRead() {
   return request({
-    url: '/notifications/read-all',
-    method: 'put'
+    url: '/notification/read-all',
+    method: 'post'
   })
 }

@@ -70,6 +70,7 @@ const handleLogin = async () => {
   loading.value = true
   try {
     await userStore.login({
+      loginType: 'password',
       phone: form.phone,
       password: form.password
     })

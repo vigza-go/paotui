@@ -1075,3 +1075,73 @@ BUILD SUCCESS
 ---
 
 **项目完成度: 99% → 99.5%**
+
+---
+
+## 第二十轮修复 (2026-05-18) - 登录 API loginType 缺失
+
+### 问题描述
+
+前端登录请求缺少 `loginType` 参数，导致后端返回 `"登录类型不能为空"` (code: 400)。
+
+### 问题根因
+
+`Login.vue` 调用 `userStore.login()` 时只传了 `{ phone, password }`，未传 `loginType`。
+
+后端 `LoginDTO.java` 要求 `loginType` 为 `@NotBlank` 字段，且值必须为 `password` 或 `code`。
+
+### 修复方案
+
+`Login.vue` 的 `handleLogin` 方法中添加 `loginType: 'password'` 字段。
+
+### 修改文件
+
+| 文件 | 修改内容 |
+|------|----------|
+| `src/views/auth/Login.vue` | `handleLogin` 调用添加 `loginType: 'password'` |
+
+---
+
+## 第二十一轮修复 (2026-05-18) - 测试账号不存在
+
+### 问题描述
+
+登录返回 `"用户不存在"` — 数据库中无 `13800138000` 测试账号。
+
+### 修复方案
+
+直接插入 BCrypt 哈希后的测试用户到 `sys_user` 表。
+
+**SQL:**
+```sql
+INSERT INTO sys_user (user_no, real_name, nickname, phone, password, user_type, auth_status, credit_score, credit_level, status, create_time, update_time, deleted)
+VALUES ('2021001001', '测试用户', '测试用户', '13800138000', '$2a$10$705rZKbO1dRo9z4cTgz/JOvhYBIGRbfowYa2c2dsONSZGEdgopBH6', 1, 2, 100, 1, 1, NOW(), NOW(), 0)
+ON DUPLICATE KEY UPDATE deleted=0, password='$2a$10$705rZKbO1dRo9z4cTgz/JOvhYBIGRbfowYa2c2dsONSZGEdgopBH6';
+```
+
+### 验证
+
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H 'Content-Type: application/json' \
+  --data-raw '{"loginType":"password","phone":"13800138000","password":"123456"}'
+# 返回: code=200, token=<jwt>, userId=1
+```
+
+---
+
+## 第二十二轮修复 (2026-05-18) - 通知接口 URL 与 HTTP 方法不匹配
+
+### 问题描述
+
+前端通知 API 调用 `/api/notifications`，但后端控制器路径为 `/api/notification`，且使用了错误的 HTTP 方法（PUT 而非 POST）。
+
+### 修复方案
+
+`src/api/notification.js` 中三个接口 URL 路径和 HTTP 方法全部修正：
+
+| 接口 | 原前端调用 | 修正后 | 后端实际 |
+|------|-----------|--------|---------|
+| 获取通知列表 | `GET /api/notifications` | `GET /api/notification/list` | `GET /api/notification/list` |
+| 标记已读 | `PUT /api/notifications/{id}/read` | `POST /api/notification/{id}/read` | `POST /api/notification/{id}/read` |
+| 全部已读 | `PUT /api/notifications/read-all` | `POST /api/notification/read-all` | `POST /api/notification/read-all` |
