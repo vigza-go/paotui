@@ -1,4 +1,32 @@
 services:
+  # MySQL 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: campus-runner-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: campus_runner
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+      - --max_connections=200
+    networks:
+      - campus-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis 缓存
   redis:
     image: redis:7-alpine
     container_name: campus-runner-redis
@@ -7,6 +35,92 @@ services:
       - "6379:6379"
     volumes:
       - redis-data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - campus-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # 用户端后端 API
+  runner-api:
+    build:
+      context: ./campus-runner-backend
+      dockerfile: ../Dockerfile-api
+    container_name: campus-runner-api
+    restart: always
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-campus-runner-jwt-secret-key-must-be-at-least-256-bits-long}
+      SMS_PROVIDER: ${SMS_PROVIDER:-console}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - campus-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/api/auth/captcha", "||", "exit", "1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  # 管理后台后端 API
+  runner-admin:
+    build:
+      context: ./campus-runner-backend
+      dockerfile: ../Dockerfile-admin
+    container_name: campus-runner-admin
+    restart: always
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-campus-runner-jwt-secret-key-must-be-at-least-256-bits-long}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - campus-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8081/admin/statistics/overview", "||", "exit", "1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  # 前端 (Nginx)
+  runner-web:
+    build:
+      context: ./campus-runner-web
+      dockerfile: ../Dockerfile-web
+    container_name: campus-runner-web
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - runner-api
+      - runner-admin
+    networks:
+      - campus-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/", "||", "exit", "1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  campus-network:
+    driver: bridge
 
 volumes:
+  mysql-data:
   redis-data:

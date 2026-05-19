@@ -1,0 +1,42 @@
+# 构建阶段
+FROM maven:3.9-eclipse-temurin-17 AS builder
+
+WORKDIR /build
+
+# 先复制 pom.xml 下载依赖（利用 Docker 缓存）
+COPY pom.xml .
+COPY runner-common/pom.xml runner-common/
+COPY runner-service/pom.xml runner-service/
+COPY runner-api/pom.xml runner-api/
+COPY runner-admin/pom.xml runner-admin/
+RUN mvn dependency:go-offline -B -pl runner-api -am
+
+# 复制源码并构建
+COPY . .
+RUN mvn package -DskipTests -B -pl runner-api -am -rf runner-api
+
+# 运行阶段
+FROM eclipse-temurin:17-jre-alpine
+
+LABEL maintainer="campus-runner"
+
+# 时区
+RUN apk add --no-cache tzdata && \
+    cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
+    echo "Asia/Shanghai" > /etc/timezone
+
+# 创建目录
+RUN mkdir -p /data/upload /logs
+
+WORKDIR /app
+
+# 从构建阶段复制 jar 包
+COPY --from=builder /build/runner-api/target/*.jar app.jar
+
+# 环境变量
+ENV JAVA_OPTS="-Xms256m -Xmx512m -XX:+UseG1GC -Dfile.encoding=UTF-8"
+ENV SPRING_PROFILES_ACTIVE=docker
+
+EXPOSE 8080
+
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]

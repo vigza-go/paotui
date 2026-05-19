@@ -1,0 +1,10 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**
+!.mvn/wrapper/
+.mvn/
+*.class
+*.log
+*.jar
+.idea/
+*.iml
