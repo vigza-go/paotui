@@ -220,7 +220,7 @@ onMounted(() => {
   // 注册事件监听
   chatWebSocket.on('connected', handleWSConnected)
   chatWebSocket.on('disconnected', handleWSDisconnected)
-  chatWebSocket.on('MESSAGE', handleWSMessage)
+  chatWebSocket.on('chatMessage', handleWSMessage)
 
   loadOrderInfo()
   loadSession()
@@ -235,7 +235,7 @@ onUnmounted(() => {
   // 移除事件监听
   chatWebSocket.off('connected', handleWSConnected)
   chatWebSocket.off('disconnected', handleWSDisconnected)
-  chatWebSocket.off('MESSAGE', handleWSMessage)
+  chatWebSocket.off('chatMessage', handleWSMessage)
 })
 </script>
 
