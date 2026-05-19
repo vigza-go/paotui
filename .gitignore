@@ -40,5 +40,14 @@ Desktop.ini
 *.war
 *.ear
 
+# Frontend project
+**/node_modules/
+campus-runner-web/dist/
+campus-runner-web/*.local
+campus-runner-web/.env
+campus-runner-web/.env.*
+campus-runner-web/auto-imports.d.ts
+campus-runner-web/components.d.ts
+
 # Runtime files
 pids/
