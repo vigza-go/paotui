@@ -38,8 +38,8 @@
             <el-table-column prop="typeDesc" label="类型" width="100" />
             <el-table-column prop="amount" label="金额" width="120">
               <template #default="{ row }">
-                <span :style="{ color: row.type === 3 ? '#67c23a' : '#f56c6c' }">
-                  {{ row.type === 3 ? '+' : '-' }}¥{{ row.amount }}
+                <span :style="{ color: [1, 3, 5].includes(row.type) ? '#67c23a' : '#f56c6c' }">
+                  {{ [1, 3, 5].includes(row.type) ? '+' : '-' }}¥{{ row.amount }}
                 </span>
               </template>
             </el-table-column>
