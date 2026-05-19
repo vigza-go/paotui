@@ -1307,9 +1307,10 @@ MyBatis-Plus 的 VERSION 自动填充逻辑需要 `MP_OPTLOCK_VERSION_ORIGINAL` 
 
 ### 修复方案
 
-1. **后端** — `WebSocketConfig.java`:
-   - 让类实现 `WebSocketConfigurer` 接口
-   - 添加 `registerWebSocketHandlers()` 方法，将 `ChatWebSocketHandler` 映射到 `/ws-raw` 端点（原生 WebSocket）
+1. **后端** — `ChatWebSocketHandler.java`:
+   - 将 `TextWebSocketHandler`（Spring WebSocket）改为 JSR-356 `@ServerEndpoint("/ws-raw")` 标准端点
+   - 使用 `jakarta.websocket` API（Tomcat 内置支持）
+   - 添加 `ServerEndpointExporter` Bean 确保端点被 Spring 容器注册
 
 2. **前端** — `websocket.js`:
    - 将连接 URL 从 `/ws` 改为 `/ws-raw`
@@ -1318,10 +1319,17 @@ MyBatis-Plus 的 VERSION 自动填充逻辑需要 `MP_OPTLOCK_VERSION_ORIGINAL` 
    - 修改 `getMessageHistory` 函数签名，从 `(sessionId, params)` 改为 `(sessionId, pageNum = 1, pageSize = 20)`
    - 将 pageNum/pageSize 作为 query params 传递
 
+### 编译修复
+
+修复后端编译错误：
+1. `ServerEndpointExporter` 导入路径错误：应为 `org.springframework.web.socket.server.standard.ServerEndpointExporter`
+2. JSR-356 `@OnOpen/@OnMessage` 方法需声明 `throws IOException`
+
 ### 修改文件
 
 | 文件 | 修改内容 |
 |------|---------|
-| `WebSocketConfig.java` | 实现 `WebSocketConfigurer`，添加 `/ws-raw` 原生 WebSocket 端点 |
+| `WebSocketConfig.java` | 添加 `ServerEndpointExporter` Bean |
+| `ChatWebSocketHandler.java` | 改为 `@ServerEndpoint("/ws-raw")`，使用 JSR-356 API |
 | `websocket.js` | 连接 URL 从 `/ws` 改为 `/ws-raw` |
 | `chat.js` | `getMessageHistory` 函数签名修正 |
