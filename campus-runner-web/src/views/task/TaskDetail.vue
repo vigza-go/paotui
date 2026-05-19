@@ -53,6 +53,7 @@
           <el-button v-if="!hasEvaluated" type="success" size="large" @click="showEvaluateDialog">立即评价</el-button>
           <el-tag v-else type="success" size="large">已评价</el-tag>
         </template>
+        <el-button v-if="showReportBtn" type="danger" text size="large" @click="showReportDialog">举报</el-button>
       </div>
     </el-card>
 
@@ -76,22 +77,86 @@
         <el-button type="primary" @click="handleSubmitEvaluation">提交评价</el-button>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="reportVisible" title="举报投诉" width="500px">
+      <el-form :model="reportForm" label-width="100px">
+        <el-form-item label="举报类型" required>
+          <el-select v-model="reportForm.type" placeholder="请选择举报类型" style="width: 100%;">
+            <el-option :value="1" label="虚假订单" />
+            <el-option :value="2" label="恶意取消" />
+            <el-option :value="3" label="服务态度差" />
+            <el-option :value="4" label="物品损坏" />
+            <el-option :value="5" label="其他" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="详细描述">
+          <el-input v-model="reportForm.description" type="textarea" :rows="4" placeholder="请详细描述举报原因..." maxlength="200" show-word-limit />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="reportVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleSubmitReport">提交举报</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getTaskDetail, acceptTask, pickupTask, completeTask, confirmTask } from '@/api/task'
 import { submitEvaluation, getOrderEvaluation } from '@/api/evaluation'
+import { submitReport } from '@/api/report'
+import { useUserStore } from '@/stores/user'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const route = useRoute()
 const router = useRouter()
+const userStore = useUserStore()
 const loading = ref(false)
 const task = ref(null)
 const hasEvaluated = ref(false)
 const evaluateVisible = ref(false)
+const reportVisible = ref(false)
+
+const reportForm = reactive({
+  type: null,
+  description: ''
+})
+
+const showReportBtn = computed(() => {
+  if (!task.value || !task.value.runner || !task.value.publisher) return false
+  const uid = userStore.userInfo.userId
+  const status = task.value.status
+  // 发布者可以举报接单者(状态1-4)，接单者可以举报发布者(状态1-4)
+  if (status >= 1 && status <= 4) {
+    return uid !== undefined
+  }
+  return false
+})
+
+const showReportDialog = () => {
+  reportVisible.value = true
+}
+
+const handleSubmitReport = async () => {
+  if (!reportForm.type) {
+    ElMessage.warning('请选择举报类型')
+    return
+  }
+  const uid = userStore.userInfo.userId
+  const reportedId = uid === task.value.publisher.id ? task.value.runner.id : task.value.publisher.id
+  await submitReport({
+    orderId: task.value.id,
+    reportedId,
+    type: reportForm.type,
+    description: reportForm.description
+  })
+  ElMessage.success('举报已提交')
+  reportVisible.value = false
+  reportForm.type = null
+  reportForm.description = ''
+}
 
 const evaluateForm = reactive({
   rating: 5,
