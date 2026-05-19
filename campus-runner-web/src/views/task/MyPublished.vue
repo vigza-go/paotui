@@ -2,9 +2,14 @@
   <div class="my-published">
     <el-card>
       <template #header>
-        <h3>我发布的任务</h3>
+        <div class="header-row">
+          <el-radio-group v-model="orderType" @change="handleOrderTypeChange">
+            <el-radio-button value="published">我发布的</el-radio-button>
+            <el-radio-button value="accepted">我接的</el-radio-button>
+          </el-radio-group>
+        </div>
       </template>
-      
+
       <el-tabs v-model="activeStatus" @tab-change="loadTasks">
         <el-tab-pane label="全部" name="" />
         <el-tab-pane label="待接单" name="0" />
@@ -29,7 +34,7 @@
             <el-tag :type="getStatusType(row.status)">{{ row.statusDesc }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="createTime" label="发布时间" width="180" />
+        <el-table-column prop="createTime" :label="orderType === 'accepted' ? '接单时间' : '发布时间'" width="180" />
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
             <el-button type="primary" text @click="viewDetail(row.id)">查看</el-button>
@@ -54,7 +59,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getMyPublishedTasks, cancelTask } from '@/api/task'
+import { getMyPublishedTasks, getMyAcceptedTasks, cancelTask } from '@/api/task'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const router = useRouter()
@@ -64,20 +69,30 @@ const total = ref(0)
 const pageNum = ref(1)
 const pageSize = ref(10)
 const activeStatus = ref('')
+const orderType = ref('published')
 
 const loadTasks = async () => {
   loading.value = true
   try {
-    const res = await getMyPublishedTasks({
+    const params = {
       status: activeStatus.value || undefined,
       pageNum: pageNum.value,
       pageSize: pageSize.value
-    })
+    }
+    const res = orderType.value === 'accepted'
+      ? await getMyAcceptedTasks(params)
+      : await getMyPublishedTasks(params)
     tasks.value = res.data.list || []
     total.value = res.data.total || 0
   } finally {
     loading.value = false
   }
+}
+
+const handleOrderTypeChange = () => {
+  pageNum.value = 1
+  activeStatus.value = ''
+  loadTasks()
 }
 
 const viewDetail = (id) => {
@@ -108,6 +123,11 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .my-published {
+  .header-row {
+    display: flex;
+    align-items: center;
+  }
+
   h3 {
     margin: 0;
   }
