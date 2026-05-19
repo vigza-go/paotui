@@ -54,6 +54,7 @@ import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getTaskDetail } from '@/api/task'
 import { getOrCreateSession, getMessageHistory, sendMessage as sendChatMessage } from '@/api/chat'
+import { uploadImage } from '@/api/file'
 import { ElMessage } from 'element-plus'
 import { Picture } from '@element-plus/icons-vue'
 import dayjs from 'dayjs'
@@ -146,17 +147,23 @@ const beforeImageUpload = (file) => {
 }
 
 const handleImageUpload = async (options) => {
-  const messageDTO = {
-    sessionId: sessionId.value,
-    orderId: orderId.value,
-    type: 2,
-    mediaUrl: URL.createObjectURL(options.file)
-  }
-
   try {
+    // 先上传图片到服务器
+    const res = await uploadImage(options.file)
+    const mediaUrl = res.data || res
+
+    // 再发送消息
+    const messageDTO = {
+      sessionId: sessionId.value,
+      orderId: orderId.value,
+      type: 2,
+      mediaUrl: mediaUrl
+    }
+
     await sendChatMessage(messageDTO)
     loadMessages()
   } catch (error) {
+    console.error('发送图片失败:', error)
     ElMessage.error('发送图片失败')
   }
 }
