@@ -37,7 +37,7 @@ class ChatWebSocketService {
 
     // 获取WebSocket地址
     const wsBase = this.getWebSocketUrl()
-    const wsUrl = `${wsBase}/ws?token=${token}`
+    const wsUrl = `${wsBase}/ws-raw?token=${token}`
 
     console.log('[WebSocket] Connecting to:', wsUrl)
 

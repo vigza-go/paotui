@@ -1288,3 +1288,40 @@ MyBatis-Plus 的 VERSION 自动填充逻辑需要 `MP_OPTLOCK_VERSION_ORIGINAL` 
 ### 验证
 
 创建任务成功，余额正确冻结 5.00 元（balance=25.00, frozen=5.00）
+
+---
+
+## 第二十五轮修复 (2026-05-19) - WebSocket 协议不匹配与聊天加载错误
+
+### 问题描述
+
+前端 WebSocket 连接持续失败，错误 `WebSocket connection to 'ws://localhost:8080/ws?token=...' failed`，状态码 1006 (abnormal closure)。
+
+### 根因分析
+
+1. **协议不匹配**: 后端 `WebSocketConfig` 在 `/ws` 路径注册的是 **STOMP/SockJS** 端点，但前端 `websocket.js` 使用的是**原生 WebSocket** (`new WebSocket(url)`)。两者协议不兼容。
+
+2. **ChatWebSocketHandler 未注册**: `ChatWebSocketHandler` 虽然注入了 `WebSocketConfig`，但从未被映射到任何 WebSocket 端点。
+
+3. **ChatRoom.vue 聊天记录加载错误**: `getMessageHistory(sessionId.value, 1, 100)` 调用时，`params` 被赋值为整数 `1` 而非对象，且 `chat.js` 的 API 函数签名不接收 pageNum/pageSize 参数。
+
+### 修复方案
+
+1. **后端** — `WebSocketConfig.java`:
+   - 让类实现 `WebSocketConfigurer` 接口
+   - 添加 `registerWebSocketHandlers()` 方法，将 `ChatWebSocketHandler` 映射到 `/ws-raw` 端点（原生 WebSocket）
+
+2. **前端** — `websocket.js`:
+   - 将连接 URL 从 `/ws` 改为 `/ws-raw`
+
+3. **前端** — `chat.js`:
+   - 修改 `getMessageHistory` 函数签名，从 `(sessionId, params)` 改为 `(sessionId, pageNum = 1, pageSize = 20)`
+   - 将 pageNum/pageSize 作为 query params 传递
+
+### 修改文件
+
+| 文件 | 修改内容 |
+|------|---------|
+| `WebSocketConfig.java` | 实现 `WebSocketConfigurer`，添加 `/ws-raw` 原生 WebSocket 端点 |
+| `websocket.js` | 连接 URL 从 `/ws` 改为 `/ws-raw` |
+| `chat.js` | `getMessageHistory` 函数签名修正 |

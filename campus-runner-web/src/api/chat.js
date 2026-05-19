@@ -15,11 +15,11 @@ export function sendMessage(data) {
   })
 }
 
-export function getMessageHistory(sessionId, params) {
+export function getMessageHistory(sessionId, pageNum = 1, pageSize = 20) {
   return request({
     url: `/chat/history/${sessionId}`,
     method: 'get',
-    params
+    params: { pageNum, pageSize }
   })
 }
 
