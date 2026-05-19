@@ -108,6 +108,11 @@
               <div class="result-name">{{ result.name }}</div>
               <div class="result-address">{{ result.address }}</div>
             </div>
+            <div class="search-pagination">
+              <el-button :disabled="searchPageIndex <= 1" size="small" @click="searchPrevPage">上一页</el-button>
+              <span class="page-info">{{ searchPageIndex }}/{{ Math.ceil(searchTotal / searchPageSize) || 1 }}</span>
+              <el-button :disabled="searchPageIndex >= Math.ceil(searchTotal / searchPageSize)" size="small" @click="searchNextPage">下一页</el-button>
+            </div>
           </div>
         </div>
         <div class="map-tip">
@@ -180,6 +185,9 @@ const currentPickerType = ref(null) // 'pickup' or 'delivery'
 const searchKeyword = ref('')
 const searchResults = ref([])
 const selectedLocation = ref(null)
+const searchPageIndex = ref(1)
+const searchPageSize = 10
+const searchTotal = ref(0)
 
 // 常用地址相关
 const addressDialogVisible = ref(false)
@@ -349,12 +357,14 @@ const updateMarker = (lng, lat) => {
   }
 }
 
-const searchAddress = () => {
+const searchAddress = (pageIndex = 1) => {
   if (!searchKeyword.value || !window.AMap) return
 
+  searchPageIndex.value = pageIndex
+
   const placeSearch = new window.AMap.PlaceSearch({
-    pageSize: 10,
-    pageIndex: 1,
+    pageSize: searchPageSize,
+    pageIndex: pageIndex,
     city: '全国'
   })
 
@@ -366,10 +376,25 @@ const searchAddress = () => {
         lat: poi.location.lat,
         lng: poi.location.lng
       }))
+      searchTotal.value = parseInt(result.poiList.count) || 0
     } else {
       searchResults.value = []
+      searchTotal.value = 0
     }
   })
+}
+
+const searchPrevPage = () => {
+  if (searchPageIndex.value > 1) {
+    searchAddress(searchPageIndex.value - 1)
+  }
+}
+
+const searchNextPage = () => {
+  const totalPages = Math.ceil(searchTotal.value / searchPageSize)
+  if (searchPageIndex.value < totalPages) {
+    searchAddress(searchPageIndex.value + 1)
+  }
 }
 
 const selectSearchResult = (result) => {
@@ -511,6 +536,20 @@ onMounted(() => {
       .result-address {
         font-size: 12px;
         color: #909399;
+      }
+    }
+
+    .search-pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      gap: 12px;
+      border-top: 1px solid #e4e7ed;
+
+      .page-info {
+        font-size: 12px;
+        color: #606266;
       }
     }
   }
