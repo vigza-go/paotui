@@ -187,7 +187,8 @@ const savedAddresses = ref([])
 const selectedAddressId = ref(null)
 
 // 高德地图 Web API Key（演示用）
-const AMAP_KEY = 'fb2a4e14d6c4e7f3a2b1c0d9e8f7a6b5'
+const AMAP_KEY = '27748218afdbd19f76a56ccf01524a21'
+const AMAP_SECURITY_CODE = '8dd9c6a805e3304c484c89fc69fc180c'
 
 const form = reactive({
   categoryId: null,
@@ -284,16 +285,21 @@ const initMap = () => {
   }
 
   // 动态加载高德地图 SDK
-  const script = document.createElement('script')
-  script.src = `https://webapi.amap.com/maps?v=2.0&key=${AMAP_KEY}&plugin=AMap.Geocoder,AMap.PlaceSearch`
-  script.async = true
-  script.onload = () => {
+  // 先设置安全密钥
+  window._AMapSecurityConfig = {
+    securityJsCode: AMAP_SECURITY_CODE
+  }
+
+  const mapScript = document.createElement('script')
+  mapScript.src = `https://webapi.amap.com/maps?v=2.0&key=${AMAP_KEY}&plugin=AMap.Geocoder,AMap.PlaceSearch`
+  mapScript.async = true
+  mapScript.onload = () => {
     createMapInstance()
   }
-  script.onerror = () => {
+  mapScript.onerror = () => {
     ElMessage.error('地图加载失败，请检查网络')
   }
-  document.head.appendChild(script)
+  document.head.appendChild(mapScript)
 }
 
 const createMapInstance = () => {
