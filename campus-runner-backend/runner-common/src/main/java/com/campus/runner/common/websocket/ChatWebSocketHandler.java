@@ -3,40 +3,67 @@ package com.campus.runner.common.websocket;
 import cn.hutool.core.util.StrUtil;
 import com.campus.runner.common.utils.JwtUtils;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.websocket.*;
+import jakarta.websocket.server.PathParam;
+import jakarta.websocket.server.ServerEndpoint;
+import jakarta.websocket.server.ServerEndpointConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.springframework.web.socket.CloseStatus;
-import org.springframework.web.socket.TextMessage;
-import org.springframework.web.socket.WebSocketSession;
-import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArraySet;
 
 @Component
-public class ChatWebSocketHandler extends TextWebSocketHandler {
+@ServerEndpoint(value = "/ws-raw", configurator = ChatWebSocketHandler.SpringConfigurator.class)
+public class ChatWebSocketHandler {
+
+    private static JwtUtils jwtUtils;
+    private static ObjectMapper objectMapper;
 
     @Autowired
-    private JwtUtils jwtUtils;
+    public void setJwtUtils(JwtUtils jwtUtils) {
+        ChatWebSocketHandler.jwtUtils = jwtUtils;
+    }
 
     @Autowired
-    private ObjectMapper objectMapper;
+    public void setObjectMapper(ObjectMapper objectMapper) {
+        ChatWebSocketHandler.objectMapper = objectMapper;
+    }
 
     // 用户ID -> WebSocketSession 映射
-    private final Map<Long, WebSocketSession> userSessions = new ConcurrentHashMap<>();
+    private static final Map<Long, Session> userSessions = new ConcurrentHashMap<>();
     // SessionID -> 用户ID 映射
-    private final Map<String, Long> sessionUserMap = new ConcurrentHashMap<>();
+    private static final Map<String, Long> sessionUserMap = new ConcurrentHashMap<>();
     // 用户订阅的会话列表
-    private final Map<Long, Set<Long>> userSubscriptions = new ConcurrentHashMap<>();
+    private static final Map<Long, Set<Long>> userSubscriptions = new ConcurrentHashMap<>();
 
-    @Override
-    public void afterConnectionEstablished(WebSocketSession session) throws Exception {
-        Long userId = getUserIdFromSession(session);
+    public static class SpringConfigurator extends ServerEndpointConfig.Configurator {
+        @Override
+        public <T> T getEndpointInstance(Class<T> clazz) {
+            return clazz.cast(new ChatWebSocketHandler());
+        }
+    }
+
+    @OnOpen
+    public void onOpen(Session session, @PathParam("token") String token) throws IOException {
+        if (token == null || token.isEmpty()) {
+            // token可能不在path中，而是在query string中
+            String query = session.getRequestURI().getQuery();
+            if (query != null && query.contains("token=")) {
+                token = query.substring(query.indexOf("token=") + 6);
+            }
+        }
+
+        Long userId = getUserIdFromToken(token);
         if (userId == null) {
-            session.close(CloseStatus.POLICY_VIOLATION);
+            try {
+                session.close(new CloseReason(CloseReason.CloseCodes.VIOLATED_POLICY, "无效token"));
+            } catch (IOException e) {
+                // ignore
+            }
             return;
         }
 
@@ -44,18 +71,16 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         sessionUserMap.put(session.getId(), userId);
         userSubscriptions.put(userId, new CopyOnWriteArraySet<>());
 
-        // 发送连接成功消息
         sendMessage(session, "CONNECTED", "连接成功", null);
     }
 
-    @Override
-    protected void handleTextMessage(WebSocketSession session, TextMessage message) throws Exception {
+    @OnMessage
+    public void onMessage(String payload, Session session) throws IOException {
         Long userId = sessionUserMap.get(session.getId());
         if (userId == null) {
             return;
         }
 
-        String payload = message.getPayload();
         if (StrUtil.isBlank(payload)) {
             return;
         }
@@ -86,8 +111,8 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         }
     }
 
-    @Override
-    public void afterConnectionClosed(WebSocketSession session, CloseStatus status) throws Exception {
+    @OnClose
+    public void onClose(Session session) {
         Long userId = sessionUserMap.remove(session.getId());
         if (userId != null) {
             userSessions.remove(userId);
@@ -95,15 +120,12 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         }
     }
 
-    @Override
-    public void handleTransportError(WebSocketSession session, Throwable exception) throws Exception {
-        afterConnectionClosed(session, CloseStatus.SERVER_ERROR);
+    @OnError
+    public void onError(Session session, Throwable error) {
+        onClose(session);
     }
 
-    /**
-     * 订阅聊天会话
-     */
-    private void handleSubscribeSession(Long userId, Long chatSessionId) {
+    private void handleSubscribeSession(Long userId, Long chatSessionId) throws IOException {
         if (chatSessionId == null) {
             return;
         }
@@ -111,16 +133,12 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         if (subscriptions != null) {
             subscriptions.add(chatSessionId);
         }
-        try {
-            sendMessage(userSessions.get(userId), "SUBSCRIBED", "已订阅会话:" + chatSessionId, chatSessionId);
-        } catch (IOException e) {
-            // 忽略发送失败
+        Session session = userSessions.get(userId);
+        if (session != null && session.isOpen()) {
+            sendMessage(session, "SUBSCRIBED", "已订阅会话:" + chatSessionId, chatSessionId);
         }
     }
 
-    /**
-     * 取消订阅聊天会话
-     */
     private void handleUnsubscribeSession(Long userId, Long chatSessionId) {
         if (chatSessionId == null) {
             return;
@@ -131,26 +149,20 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         }
     }
 
-    /**
-     * 处理聊天消息
-     */
     private void handleChatMessage(Long senderId, WebSocketMessage wsMessage) {
         Long chatSessionId = wsMessage.getSessionId();
         if (chatSessionId == null) {
             return;
         }
 
-        // 查找订阅了同一会话的其他用户
         for (Map.Entry<Long, Set<Long>> entry : userSubscriptions.entrySet()) {
             Long userId = entry.getKey();
             Set<Long> sessions = entry.getValue();
 
-            // 排除发送者，但需要广播给订阅该会话的所有用户
             if (sessions.contains(chatSessionId)) {
-                WebSocketSession targetSession = userSessions.get(userId);
+                Session targetSession = userSessions.get(userId);
                 if (targetSession != null && targetSession.isOpen()) {
                     try {
-                        // 构造消息体，添加发送者信息
                         ChatMessageContent content = new ChatMessageContent();
                         content.setSessionId(chatSessionId);
                         content.setSenderId(senderId);
@@ -166,13 +178,10 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         }
     }
 
-    /**
-     * 发送消息给指定会话的所有订阅者（包括发送者）
-     */
-    public void broadcastToSession(Long chatSessionId, Object data) {
+    public static void broadcastToSession(Long chatSessionId, Object data) throws IOException {
         for (Map.Entry<Long, Set<Long>> entry : userSubscriptions.entrySet()) {
             if (entry.getValue().contains(chatSessionId)) {
-                WebSocketSession session = userSessions.get(entry.getKey());
+                Session session = userSessions.get(entry.getKey());
                 if (session != null && session.isOpen()) {
                     try {
                         sendMessage(session, "MESSAGE", "新消息", data);
@@ -184,11 +193,8 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         }
     }
 
-    /**
-     * 发送消息给指定用户
-     */
-    public void sendToUser(Long userId, String type, String info, Object data) {
-        WebSocketSession session = userSessions.get(userId);
+    public static void sendToUser(Long userId, String type, String info, Object data) {
+        Session session = userSessions.get(userId);
         if (session != null && session.isOpen()) {
             try {
                 sendMessage(session, type, info, data);
@@ -198,16 +204,15 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         }
     }
 
-    private void sendMessage(WebSocketSession session, String type, String info, Object data) throws IOException {
+    private static void sendMessage(Session session, String type, String info, Object data) throws IOException {
         WebSocketMessage response = new WebSocketMessage();
         response.setType(type);
         response.setInfo(info);
         response.setData(data);
-        session.sendMessage(new TextMessage(objectMapper.writeValueAsString(response)));
+        session.getBasicRemote().sendText(objectMapper.writeValueAsString(response));
     }
 
-    private Long getUserIdFromSession(WebSocketSession session) {
-        String token = extractToken(session.getUri().toString());
+    private Long getUserIdFromToken(String token) {
         if (StrUtil.isBlank(token)) {
             return null;
         }
@@ -221,20 +226,6 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         return null;
     }
 
-    private String extractToken(String uri) {
-        if (uri == null) {
-            return null;
-        }
-        int idx = uri.indexOf("token=");
-        if (idx > 0) {
-            return uri.substring(idx + 6);
-        }
-        return null;
-    }
-
-    /**
-     * WebSocket消息结构
-     */
     public static class WebSocketMessage {
         private String type;
         private String info;
@@ -257,9 +248,6 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         public void setData(Object data) { this.data = data; }
     }
 
-    /**
-     * 聊天消息内容
-     */
     public static class ChatMessageContent {
         private Long sessionId;
         private Long senderId;
