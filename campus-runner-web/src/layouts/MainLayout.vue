@@ -57,23 +57,23 @@
       </el-footer>
 
       <div class="bottom-nav">
-        <div class="nav-item" @click="router.push('/home')">
+        <div class="nav-item" :class="{ active: route.path === '/home' }" @click="router.push('/home')">
           <el-icon><HomeFilled /></el-icon>
           <span>首页</span>
         </div>
-        <div class="nav-item" @click="router.push('/notifications')">
+        <div class="nav-item" :class="{ active: route.path === '/notifications' }" @click="router.push('/notifications')">
           <el-icon><Bell /></el-icon>
           <span>通知</span>
         </div>
-        <div class="nav-item publish-btn" @click="router.push('/task/create')">
+        <div class="nav-item publish-btn" :class="{ active: route.path === '/task/create' }" @click="router.push('/task/create')">
           <el-icon><Plus /></el-icon>
           <span>发布</span>
         </div>
-        <div class="nav-item" @click="router.push('/my/published')">
+        <div class="nav-item" :class="{ active: route.path.startsWith('/my') }" @click="router.push('/my/published')">
           <el-icon><List /></el-icon>
           <span>订单</span>
         </div>
-        <div class="nav-item" @click="router.push('/user')">
+        <div class="nav-item" :class="{ active: route.path === '/user' }" @click="router.push('/user')">
           <el-icon><UserFilled /></el-icon>
           <span>我的</span>
         </div>
@@ -83,11 +83,12 @@
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { ElMessage } from 'element-plus'
 
 const router = useRouter()
+const route = useRoute()
 const userStore = useUserStore()
 
 const handleCommand = (command) => {
