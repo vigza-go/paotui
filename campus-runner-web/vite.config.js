@@ -50,6 +50,14 @@ export default defineConfig({
       '/admin/report': {
         target: 'http://localhost:8081',
         changeOrigin: true
+      },
+      '/admin/auth': {
+        target: 'http://localhost:8081',
+        changeOrigin: true
+      },
+      '/admin/notice': {
+        target: 'http://localhost:8081',
+        changeOrigin: true
       }
     }
   }

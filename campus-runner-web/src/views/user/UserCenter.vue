@@ -84,6 +84,7 @@
               <div class="function-links">
                 <el-button type="primary" plain @click="goFeedback">意见反馈</el-button>
                 <el-button type="primary" plain @click="goAddress">常用地址</el-button>
+                <el-button type="primary" plain @click="goNotice">平台公告</el-button>
               </div>
             </el-tab-pane>
           </el-tabs>
@@ -212,6 +213,10 @@ const goFeedback = () => {
 
 const goAddress = () => {
   router.push('/address')
+}
+
+const goNotice = () => {
+  router.push('/notice')
 }
 
 onMounted(() => {

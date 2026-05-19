@@ -11,7 +11,7 @@ adminRequest.interceptors.request.use(
   config => {
     const token = localStorage.getItem('adminToken')
     if (token) {
-      config.headers['Authorization'] = `Bearer ${token}`
+      config.headers['Admin-Token'] = token
     }
     return config
   },

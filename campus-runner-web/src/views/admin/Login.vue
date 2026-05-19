@@ -50,7 +50,7 @@ const handleLogin = async () => {
   loading.value = true
   try {
     const res = await adminLogin(form.username, form.password)
-    localStorage.setItem('adminToken', 'admin-token')
+    localStorage.setItem('adminToken', res.data.token)
     localStorage.setItem('adminName', res.data.realName)
     ElMessage.success('登录成功')
     router.push('/admin/dashboard')

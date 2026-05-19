@@ -90,6 +90,12 @@ const routes = [
         name: 'NotificationList',
         component: () => import('@/views/notification/NotificationList.vue'),
         meta: { title: '通知中心', requiresAuth: true }
+      },
+      {
+        path: 'notice',
+        name: 'NoticeList',
+        component: () => import('@/views/notice/NoticeList.vue'),
+        meta: { title: '平台公告', requiresAuth: false }
       }
     ]
   },
@@ -128,6 +134,24 @@ const routes = [
         name: 'WithdrawManage',
         component: () => import('@/views/admin/WithdrawManage.vue'),
         meta: { title: '提现管理' }
+      },
+      {
+        path: 'auth',
+        name: 'AuthManage',
+        component: () => import('@/views/admin/AuthManage.vue'),
+        meta: { title: '认证管理' }
+      },
+      {
+        path: 'notice',
+        name: 'NoticeManage',
+        component: () => import('@/views/admin/NoticeManage.vue'),
+        meta: { title: '公告管理' }
+      },
+      {
+        path: 'report',
+        name: 'ReportManage',
+        component: () => import('@/views/admin/ReportManage.vue'),
+        meta: { title: '举报申诉' }
       }
     ]
   },
