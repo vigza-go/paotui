@@ -138,8 +138,16 @@ const getUserLocation = () => {
         }
         loadTasks()
       },
-      () => {
-        ElMessage.warning('无法获取您的位置，已切换为按时间排序')
+      (err) => {
+        let msg = '无法获取您的位置，已切换为按时间排序'
+        if (err.code === 2) {
+          msg = '定位服务不可用，请在任务详情页通过地图选点来设置您的位置'
+        } else if (err.code === 1) {
+          msg = '您拒绝了定位请求，已切换为按时间排序。如需按距离排序，请在浏览器设置中开启定位权限'
+        } else {
+          msg = '获取位置失败（请确保使用 HTTPS 访问），已切换为按时间排序'
+        }
+        ElMessage.warning(msg)
         sortBy.value = 'time'
         loadTasks()
       },

@@ -253,6 +253,7 @@ public class ChatWebSocketHandler {
         private Long senderId;
         private String content;
         private Integer type;
+        private String mediaUrl;
         private Long timestamp;
 
         public Long getSessionId() { return sessionId; }
@@ -263,6 +264,8 @@ public class ChatWebSocketHandler {
         public void setContent(String content) { this.content = content; }
         public Integer getType() { return type; }
         public void setType(Integer type) { this.type = type; }
+        public String getMediaUrl() { return mediaUrl; }
+        public void setMediaUrl(String mediaUrl) { this.mediaUrl = mediaUrl; }
         public Long getTimestamp() { return timestamp; }
         public void setTimestamp(Long timestamp) { this.timestamp = timestamp; }
     }

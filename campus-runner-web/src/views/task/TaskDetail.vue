@@ -164,8 +164,9 @@ const handleSubmitEvaluation = async () => {
   }
   await submitEvaluation({
     orderId: task.value.id,
-    rating: evaluateForm.rating,
-    serviceScore: evaluateForm.serviceScore,
+    evaluatedId: task.value.runner.id,
+    score: evaluateForm.rating,
+    attitudeScore: evaluateForm.serviceScore,
     speedScore: evaluateForm.speedScore,
     content: evaluateForm.content
   })

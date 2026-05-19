@@ -1,115 +1,33 @@
-
-> campus-runner-web@1.0.0 dev
-> vite
-
-Port 3000 is in use, trying another one...
-Port 3001 is in use, trying another one...
-
-  VITE v5.4.21  ready in 229 ms
-
-  ➜  Local:   http://localhost:3002/
-  ➜  Network: use --host to expose
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-14:57:44 [vite] ✨ new dependencies optimized: element-plus/es/components/descriptions/style/css, element-plus/es/components/descriptions-item/style/css
-14:57:44 [vite] ✨ optimized dependencies changed. reloading
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-15:02:28 [vite] ✨ new dependencies optimized: element-plus/es/components/rate/style/css
-15:02:28 [vite] ✨ optimized dependencies changed. reloading
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
-DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/legacy-js-api
-
+127.0.0.1 - - [14/May/2026 17:28:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/index-DmQeVV_S.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/index-D9vqVxIe.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/base-BhyKBIh7.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/MainLayout-C2MDZsfp.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-scrollbar-GF-yQkxY.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-main-d-MJTaQk.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-popper-Wf_ds9r7.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-button-DITZ5HsB.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-avatar-DOlF0Z_P.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/TaskList-CXCs9LF0.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-loading-C-X_DDFa.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-input-xaztPnzw.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-pagination-BqgSpyu0.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-tag-1VV9QMa7.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/MainLayout-fas0Fk5t.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-card-BAyktVMS.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/TaskList-B1lqV7Jd.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/el-empty-S7fQQ3B8.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /assets/task-DpPVrWOt.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:14] code 404, message File not found
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /api/task/list?pageNum=1&pageSize=10&keyword=&sortBy=time HTTP/1.1" 404 -
+127.0.0.1 - - [14/May/2026 17:37:14] code 404, message File not found
+127.0.0.1 - - [14/May/2026 17:37:14] "GET /vite.svg HTTP/1.1" 404 -
+127.0.0.1 - - [14/May/2026 17:37:18] "GET /assets/el-radio-group-iy_biC8N.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:18] "GET /assets/el-form-item-BUYvSc9V.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:18] "GET /assets/Login-DAQAuKck.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:18] "GET /assets/Login-BK40GWly.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:34] "GET /assets/Register-Bj0cjxEx.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:34] "GET /assets/Register-vl75QHvk.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/May/2026 17:37:37] code 501, message Unsupported method ('POST')
+127.0.0.1 - - [14/May/2026 17:37:37] "POST /api/auth/sms/code?phone=13391893942 HTTP/1.1" 501 -

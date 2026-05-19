@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.campus.runner.common.utils.SnowflakeIdGenerator;
 import com.campus.runner.common.utils.UserContextHolder;
+import com.campus.runner.common.websocket.ChatWebSocketHandler;
 import com.campus.runner.service.dto.ChatMessageDTO;
 import com.campus.runner.service.entity.ChatMessage;
 import com.campus.runner.service.entity.ChatSession;
@@ -25,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.campus.runner.common.exception.BusinessException;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -103,7 +105,21 @@ public class ChatServiceImpl extends ServiceImpl<ChatMessageMapper, ChatMessage>
         message.setIsRead(0);
         
         save(message);
-        
+
+        // 通过WebSocket广播消息给订阅者
+        try {
+            ChatWebSocketHandler.ChatMessageContent content = new ChatWebSocketHandler.ChatMessageContent();
+            content.setSessionId(message.getSessionId());
+            content.setSenderId(message.getSenderId());
+            content.setContent(message.getContent());
+            content.setType(message.getType());
+            content.setMediaUrl(message.getMediaUrl());
+            content.setTimestamp(System.currentTimeMillis());
+            ChatWebSocketHandler.broadcastToSession(message.getSessionId(), content);
+        } catch (IOException e) {
+            // 广播失败不影响主流程，消息已保存到数据库
+        }
+
         session.setLastMessage(getMessagePreview(messageDTO.getType(), messageDTO.getContent()));
         session.setLastMessageTime(LocalDateTime.now());
         

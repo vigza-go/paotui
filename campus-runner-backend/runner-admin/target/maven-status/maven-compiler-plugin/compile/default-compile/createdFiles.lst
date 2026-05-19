@@ -1,6 +1,9 @@
 com/campus/runner/admin/AdminApplication.class
 com/campus/runner/admin/controller/AdminWithdrawController.class
+com/campus/runner/admin/controller/AdminAuthController.class
 com/campus/runner/admin/controller/AdminOrderController.class
 com/campus/runner/admin/controller/AdminStatisticsController.class
 com/campus/runner/admin/controller/AdminUserController.class
 com/campus/runner/admin/controller/AdminReportController.class
+com/campus/runner/admin/controller/AdminExportController.class
+com/campus/runner/admin/controller/AdminNoticeController.class
