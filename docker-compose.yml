@@ -1,5 +1,5 @@
 services:
-  # MySQL 数据库
+  # MySQL 数据库（DATABASE_TYPE=mysql 时启用）
   mysql:
     image: mysql:8.0
     container_name: campus-runner-mysql
@@ -25,6 +25,36 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    profiles:
+      - mysql
+
+  # MariaDB 数据库（DATABASE_TYPE=mariadb 时启用）
+  mariadb:
+    image: mariadb:10.11
+    container_name: campus-runner-mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: campus_runner
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max_connections=200
+    networks:
+      - campus-network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - mariadb
 
   # Redis 缓存
   redis:
@@ -52,15 +82,27 @@ services:
     container_name: campus-runner-api
     restart: always
     environment:
-      SPRING_PROFILES_ACTIVE: docker
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES:-mysql}
+      DB_HOST: ${DATABASE_TYPE:-mysql}
+      DB_PORT: 3306
+      DB_NAME: campus_runner
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_DB: 0
       JWT_SECRET: ${JWT_SECRET:-campus-runner-jwt-secret-key-must-be-at-least-256-bits-long}
       SMS_PROVIDER: ${SMS_PROVIDER:-console}
+      KNIFE4J_ENABLE: "false"
+      LOG_LEVEL: info
+      SPRING_LOG_LEVEL: warn
     depends_on:
+      redis:
+        condition: service_healthy
       mysql:
         condition: service_healthy
-      redis:
+      mariadb:
         condition: service_healthy
     networks:
       - campus-network
@@ -79,14 +121,26 @@ services:
     container_name: campus-runner-admin
     restart: always
     environment:
-      SPRING_PROFILES_ACTIVE: docker
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES:-mysql}
+      DB_HOST: ${DATABASE_TYPE:-mysql}
+      DB_PORT: 3306
+      DB_NAME: campus_runner
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_DB: 0
       JWT_SECRET: ${JWT_SECRET:-campus-runner-jwt-secret-key-must-be-at-least-256-bits-long}
+      KNIFE4J_ENABLE: "false"
+      LOG_LEVEL: info
+      SPRING_LOG_LEVEL: warn
     depends_on:
+      redis:
+        condition: service_healthy
       mysql:
         condition: service_healthy
-      redis:
+      mariadb:
         condition: service_healthy
     networks:
       - campus-network
@@ -123,4 +177,5 @@ networks:
 
 volumes:
   mysql-data:
+  mariadb-data:
   redis-data:

@@ -33,9 +33,8 @@ WORKDIR /app
 # 从构建阶段复制 jar 包
 COPY --from=builder /build/runner-api/target/*.jar app.jar
 
-# 环境变量
+# 环境变量（docker-compose 会通过 SPRING_PROFILES_ACTIVE 覆盖）
 ENV JAVA_OPTS="-Xms256m -Xmx512m -XX:+UseG1GC -Dfile.encoding=UTF-8"
-ENV SPRING_PROFILES_ACTIVE=docker
 
 EXPOSE 8080
 
