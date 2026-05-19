@@ -54,6 +54,13 @@ export function completeTask(id, deliveryImage) {
   })
 }
 
+export function cancelAccept(id) {
+  return request({
+    url: `/task/${id}/cancel-accept`,
+    method: 'post'
+  })
+}
+
 export function confirmTask(id) {
   return request({
     url: `/task/${id}/confirm`,

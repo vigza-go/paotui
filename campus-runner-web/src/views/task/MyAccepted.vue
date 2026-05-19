@@ -33,6 +33,7 @@
             <el-button type="primary" text @click="viewDetail(row.id)">查看</el-button>
             <template v-if="row.status === 1">
               <el-button type="success" text @click="handlePickup(row)">确认取件</el-button>
+              <el-button type="danger" text @click="handleCancelAccept(row)">取消接单</el-button>
             </template>
             <template v-else-if="row.status === 2">
               <el-button type="success" text @click="handleComplete(row)">确认送达</el-button>
@@ -57,7 +58,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getMyAcceptedTasks, pickupTask, completeTask } from '@/api/task'
+import { getMyAcceptedTasks, pickupTask, completeTask, cancelAccept } from '@/api/task'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const router = useRouter()
@@ -98,6 +99,13 @@ const handleComplete = async (row) => {
   await ElMessageBox.confirm('确认已送达？', '提示')
   await completeTask(row.id)
   ElMessage.success('已确认送达')
+  loadTasks()
+}
+
+const handleCancelAccept = async (row) => {
+  await ElMessageBox.confirm('确定要取消接单吗？取消后订单将重新开放给其他跑腿侠', '提示')
+  await cancelAccept(row.id)
+  ElMessage.success('已取消接单')
   loadTasks()
 }
 

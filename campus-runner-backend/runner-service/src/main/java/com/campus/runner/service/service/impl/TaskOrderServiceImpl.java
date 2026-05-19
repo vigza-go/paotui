@@ -119,6 +119,37 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
 
     @Override
     @Transactional(rollbackFor = Exception.class)
+    public void cancelAccept(Long taskId, Long userId) {
+        TaskOrder order = getById(taskId);
+
+        if (order == null) {
+            throw OrderException.notFound();
+        }
+
+        if (!order.getRunnerId().equals(userId)) {
+            throw OrderException.noPermission();
+        }
+
+        if (order.getStatus() != OrderStatusEnum.ACCEPTED.getCode()) {
+            throw new BusinessException("当前状态无法取消接单");
+        }
+
+        order.setRunnerId(null);
+        order.setStatus(OrderStatusEnum.PENDING.getCode());
+        updateById(order);
+
+        // 通知发布者：跑腿侠取消了接单
+        notificationService.sendNotification(
+                order.getPublisherId(),
+                2,
+                "跑腿侠取消了接单",
+                "您的任务已被取消接单，请等待其他跑腿侠接单",
+                String.valueOf(order.getId())
+        );
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
     public void acceptTask(Long taskId, Long userId) {
         // 检查接单用户状态
         User runner = userMapper.selectById(userId);

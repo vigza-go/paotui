@@ -43,6 +43,15 @@ public class TaskController {
     }
 
     @RequireLogin
+    @Operation(summary = "取消接单")
+    @PostMapping("/{taskId}/cancel-accept")
+    public Result<Void> cancelAccept(@PathVariable(name = "taskId") Long taskId) {
+        Long userId = UserContextHolder.getUserId();
+        taskOrderService.cancelAccept(taskId, userId);
+        return Result.success();
+    }
+
+    @RequireLogin
     @Operation(summary = "接单")
     @PostMapping("/{taskId}/accept")
     public Result<Void> acceptTask(@PathVariable(name = "taskId") Long taskId) {

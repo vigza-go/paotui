@@ -14,6 +14,8 @@ public interface TaskOrderService extends IService<TaskOrder> {
 
     void cancelTask(Long taskId, Long userId, String reason);
 
+    void cancelAccept(Long taskId, Long userId);
+
     void acceptTask(Long taskId, Long userId);
 
     void updateTaskStatus(Long taskId, Integer status);
