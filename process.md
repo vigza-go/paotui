@@ -335,6 +335,84 @@ mysql -u root -p < database/schema.sql
 
 ---
 
+## 第二十八轮部署 (2026-05-20) - Termux + frp 内网穿透
+
+### 部署背景
+- vigza.top 服务器内存极小（1.6GB），npm build 会 OOM
+- 改用用户 Android 手机 (Termux) 作为部署环境
+- 通过 frp 内网穿透暴露服务
+
+### 网络拓扑
+```
+用户手机 (Termux)                      frps 服务器              互联网
+┌─────────────────────┐              ┌─────────────────┐      ┌──────────────┐
+│  runner-api  :8082  │──────────>│   frps :7000    │      │             │
+│  runner-admin:8081  │            │                 │      │  pweb1.vigza.top
+│  nginx       :8080  │──────────>│   :8000 (http)  │<─────│  (域名)
+│  MariaDB     :3306  │            │   :6000 (tcp)   │      │             │
+│  Redis       :6379  │            └─────────────────┘      └──────────────┘
+│  Python      :3000  │
+└─────────────────────┘
+```
+
+### frps 服务器配置 (47.102.45.126)
+
+frps.toml:
+```toml
+bindPort = 7000
+auth.token = "Aa1887415157"
+vhostHTTPPort = 8000
+```
+
+**注意**: frp 0.61.x 不支持 `bindTCPPort` 配置项！TCP 端口由 frpc 通过控制连接注册。
+
+### frpc.toml (Termux)
+```toml
+serverAddr = "47.102.45.126"
+serverPort = 7000
+auth.token = "Aa1887415157"
+
+[[proxies]]
+name = "web-a"
+type = "http"
+localPort = 8080
+customDomains = ["pweb1.vigza.top"]
+
+[[proxies]]
+name = "test-tcp"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8022
+remotePort = 6000
+```
+
+### 遇到的问题
+
+1. **frp 0.61.x bindTCPPort 不支持**
+   - 错误: "json: unknown field bindTCPPort"
+   - 解决: 删除该字段，frpc 的 `remotePort` 自动创建监听
+
+2. **SSH 隧道断开**
+   - 原因: Termux SSH 服务未运行或手机进入省电模式
+   - 直接连接 192.168.22.84:8022 超时
+   - 通过 vigza.top:6000 SSH 返回 "Connection closed"
+
+### 当前状态
+- ✅ frps 运行正常 (端口 7000, 8000, 6000)
+- ✅ frpc 已连接，web-a 和 test-tcp 代理已注册
+- ✅ 前端页面可访问 (pweb1.vigza.top)
+- ⚠️ API 返回 500 (可能 MariaDB/Redis 停止或 Termux 进入睡眠)
+
+### 访问地址
+| 服务 | 地址 |
+|------|------|
+| 前端页面 | http://pweb1.vigza.top |
+| 用户端API | http://pweb1.vigza.top/api |
+| 管理后台API | http://pweb1.vigza.top/admin |
+| SSH 隧道 | ssh -p 6000 u0_a69@vigza.top |
+
+---
+
 ## 待完成工作
 
 | 序号 | 任务 | 优先级 |
