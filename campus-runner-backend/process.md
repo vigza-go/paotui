@@ -46,6 +46,16 @@
 - **修复**: 使用悲观锁 `SELECT ... FOR UPDATE` 锁定订单行，保证同一时刻只有一个事务能修改订单状态
 - **原理**: InnoDB 行锁在事务提交/回滚前阻塞其他事务对同一行的 `FOR UPDATE` 查询
 
+#### 7. 举报功能 reason 字段报错 - 已修复
+- **文件**: `ReportServiceImpl.java`
+- **问题**: 数据库 `reason` 字段为 NOT NULL 且无默认值，前端只传 description 导致插入失败
+- **修复**: `reason` 为空时使用 `description` 填充，两者都为空则抛校验异常
+
+#### 8. 订单详情页按钮角色校验缺失 - 已修复
+- **文件**: `TaskDetail.vue`
+- **问题**: 按钮仅按订单状态显示，未校验用户角色，导致发布者能看到"确认取件"等按钮
+- **修复**: 添加 `isPublisher`/`isRunner` computed 判断，按钮严格按角色显示
+
 ### 待完成功能
 
 - [x] 站内通知触发机制
