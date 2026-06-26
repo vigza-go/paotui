@@ -2,7 +2,6 @@ package com.campus.runner.common.utils;
 
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
-import com.campus.runner.common.sms.AliyunSmsService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -21,7 +20,7 @@ public class SmsUtils {
     private StringRedisTemplate redisTemplate;
 
     @Autowired
-    private AliyunSmsService smsService;
+    private SmsService smsService;
 
     public void sendCode(String phone) {
         String code = RandomUtil.randomNumbers(6);
