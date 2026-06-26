@@ -40,18 +40,18 @@ public class AliyunSmsService implements SmsService {
     }
 
     @Override
-    public void sendVerifyCode(String phone, String code) {
+    public void sendVerifyCode(String phone, String code, int expireMinutes) {
         try {
             SendSmsRequest request = new SendSmsRequest()
                     .setPhoneNumbers(phone)
                     .setSignName(signName)
                     .setTemplateCode(templateCode)
-                    .setTemplateParam("{\"code\":\"" + code + "\"}");
-            
+                    .setTemplateParam("{\"code\":\"" + code + "\",\"min\":\"" + expireMinutes + "\"}");
+
             SendSmsResponse response = getClient().sendSms(request);
-            
+
             if ("OK".equals(response.getBody().getCode())) {
-                log.info("短信发送成功, 手机号: {}", phone);
+                log.info("短信发送成功, 手机号: {}, 验证码: {}", phone, code);
             } else {
                 log.error("短信发送失败, 手机号: {}, 错误: {}", phone, response.getBody().getMessage());
                 throw new RuntimeException("短信发送失败: " + response.getBody().getMessage());
