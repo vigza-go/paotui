@@ -35,15 +35,24 @@ public class ReportServiceImpl extends ServiceImpl<ReportAppealMapper, ReportApp
             throw new BusinessException("举报内容包含敏感词，请修改后重试");
         }
 
+        // 空 description 转为 null
+        if (StrUtil.isBlank(dto.getDescription())) {
+            dto.setDescription(null);
+        }
+
         ReportAppeal report = new ReportAppeal();
         BeanUtil.copyProperties(dto, report);
         report.setReportNo(SnowflakeIdGenerator.generateOrderNo(SystemConstant.ORDER_NO_PREFIX));
         report.setReporterId(userId);
         report.setStatus(0); // 待处理
 
-        // 空字符串转为 null，避免插入时报错
+        // reason 为空时使用 description 填充（表单中 description 视为举报原因）
         if (StrUtil.isBlank(report.getReason())) {
-            report.setReason(null);
+            report.setReason(report.getDescription());
+        }
+        // 两者都不能为空
+        if (StrUtil.isBlank(report.getReason())) {
+            throw new BusinessException("请填写举报原因或详细描述");
         }
 
         if (dto.getImages() != null && !dto.getImages().isEmpty()) {
