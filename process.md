@@ -441,6 +441,24 @@ remotePort = 6000
 
 ---
 
+## 第三十轮修复 (2026-06-26) - 阿里云短信依赖修复
+
+### 问题描述
+启动时报错：`ClassNotFoundException: com.aliyun.dysmsapi20170525.Client`
+
+### 根因
+`runner-common/pom.xml` 中 `dysmsapi20170525` 依赖标记为 `<optional>true</optional>`，Maven 可选依赖不传递，导致 `runner-api` 运行时类路径缺少该jar。
+
+### 修复
+移除 `dysmsapi20170525` 的 `optional` 标记，使其正常传递。
+
+### 提交
+```
+2f7597d fix: runner-common/pom.xml移除dysmsapi的optional标记
+```
+
+---
+
 ## 待完成工作
 
 | 序号 | 任务 | 优先级 |
