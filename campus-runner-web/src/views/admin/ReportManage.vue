@@ -13,7 +13,8 @@
           <el-option label="申诉" :value="2" />
         </el-select>
         <el-select v-model="status" placeholder="状态" clearable style="width: 120px" @change="loadReports">
-          <el-option label="待处理" :value="1" />
+          <el-option label="待处理" :value="0" />
+          <el-option label="处理中" :value="1" />
           <el-option label="已处理" :value="2" />
           <el-option label="已驳回" :value="3" />
         </el-select>
@@ -139,13 +140,13 @@ const loadReports = async () => {
 }
 
 const getStatusType = (status) => {
-  const types = { 1: 'warning', 2: 'success', 3: 'danger' }
-  return types[status] || ''
+  const types = { 0: 'warning', 1: 'warning', 2: 'success', 3: 'danger' }
+  return types[status] ?? ''
 }
 
 const getStatusText = (status) => {
-  const texts = { 1: '待处理', 2: '已处理', 3: '已驳回' }
-  return texts[status] || ''
+  const texts = { 0: '待处理', 1: '处理中', 2: '已处理', 3: '已驳回' }
+  return texts[status] ?? ''
 }
 
 const viewDetail = (row) => {
