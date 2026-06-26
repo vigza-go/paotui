@@ -40,24 +40,22 @@
         <!-- 已接单：仅对接单者显示确认取件 -->
         <template v-else-if="task.status === 1 && isRunner">
           <el-button type="primary" size="large" @click="handlePickup">确认取件</el-button>
-          <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
         <!-- 执行中：仅对接单者显示确认送达 -->
         <template v-else-if="task.status === 2 && isRunner">
           <el-button type="primary" size="large" @click="handleComplete">确认送达</el-button>
-          <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
         <!-- 待确认：仅对发布者显示确认收货 -->
         <template v-else-if="task.status === 3 && isPublisher">
           <el-button type="primary" size="large" @click="handleConfirm">确认收货</el-button>
-          <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
-        <!-- 已完成：仅对发布者显示评价（只有发布者能评价接单者） -->
+        <!-- 已完成：仅对发布者显示评价 -->
         <template v-else-if="task.status === 4 && isPublisher">
-          <el-button size="large" @click="goChat">联系对方</el-button>
           <el-button v-if="!hasEvaluated" type="success" size="large" @click="showEvaluateDialog">立即评价</el-button>
           <el-tag v-else type="success" size="large">已评价</el-tag>
         </template>
+        <!-- 联系对方：只要订单被接单（runner存在），双方都能看到 -->
+        <el-button v-if="task.runner" size="large" @click="goChat">联系对方</el-button>
         <!-- 举报按钮 -->
         <el-button v-if="showReportBtn" type="danger" text size="large" @click="showReportDialog">举报</el-button>
       </div>
