@@ -106,7 +106,7 @@ const loadAuths = async () => {
       pageSize: pageSize.value,
       status: status.value
     })
-    auths.value = res.data.list || []
+    auths.value = res.data.records || []
     total.value = res.data.total || 0
   } finally {
     loading.value = false
