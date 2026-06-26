@@ -49,7 +49,7 @@
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
             <el-button type="primary" text @click="viewDetail(row)">详情</el-button>
-            <template v-if="row.status === 1">
+            <template v-if="row.status === 0">
               <el-button type="success" text @click="handleReport(row)">通过</el-button>
               <el-button type="danger" text @click="rejectReport(row)">驳回</el-button>
             </template>
