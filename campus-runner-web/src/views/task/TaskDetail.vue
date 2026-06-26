@@ -33,26 +33,32 @@
       </div>
 
       <div class="actions">
-        <template v-if="task.status === 0">
+        <!-- 待接单：显示接单按钮（对发布者不显示） -->
+        <template v-if="task.status === 0 && !isPublisher">
           <el-button type="primary" size="large" @click="handleAccept">接单</el-button>
         </template>
-        <template v-else-if="task.status === 1">
+        <!-- 已接单：仅对接单者显示确认取件 -->
+        <template v-else-if="task.status === 1 && isRunner">
           <el-button type="primary" size="large" @click="handlePickup">确认取件</el-button>
           <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
-        <template v-else-if="task.status === 2">
+        <!-- 执行中：仅对接单者显示确认送达 -->
+        <template v-else-if="task.status === 2 && isRunner">
           <el-button type="primary" size="large" @click="handleComplete">确认送达</el-button>
           <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
-        <template v-else-if="task.status === 3">
+        <!-- 待确认：仅对发布者显示确认收货 -->
+        <template v-else-if="task.status === 3 && isPublisher">
           <el-button type="primary" size="large" @click="handleConfirm">确认收货</el-button>
           <el-button size="large" @click="goChat">联系对方</el-button>
         </template>
-        <template v-else-if="task.status === 4">
+        <!-- 已完成：仅对发布者显示评价（只有发布者能评价接单者） -->
+        <template v-else-if="task.status === 4 && isPublisher">
           <el-button size="large" @click="goChat">联系对方</el-button>
           <el-button v-if="!hasEvaluated" type="success" size="large" @click="showEvaluateDialog">立即评价</el-button>
           <el-tag v-else type="success" size="large">已评价</el-tag>
         </template>
+        <!-- 举报按钮 -->
         <el-button v-if="showReportBtn" type="danger" text size="large" @click="showReportDialog">举报</el-button>
       </div>
     </el-card>
@@ -119,6 +125,16 @@ const hasEvaluated = ref(false)
 const evaluateVisible = ref(false)
 const reportVisible = ref(false)
 
+// 当前用户是否是发布者
+const isPublisher = computed(() => {
+  return task.value?.publisher?.id === userStore.userInfo.userId
+})
+
+// 当前用户是否是接单者（跑腿侠）
+const isRunner = computed(() => {
+  return task.value?.runner?.id === userStore.userInfo.userId
+})
+
 const reportForm = reactive({
   type: null,
   description: ''
@@ -128,9 +144,10 @@ const showReportBtn = computed(() => {
   if (!task.value || !task.value.runner || !task.value.publisher) return false
   const uid = userStore.userInfo.userId
   const status = task.value.status
-  // 发布者可以举报接单者(状态1-4)，接单者可以举报发布者(状态1-4)
-  if (status >= 1 && status <= 4) {
-    return uid !== undefined
+  // 只有订单参与者（发布者或接单者）才能举报，且只能在状态1-4举报
+  const isParticipant = uid === task.value.publisher.id || uid === task.value.runner.id
+  if (status >= 1 && status <= 4 && isParticipant) {
+    return true
   }
   return false
 })
