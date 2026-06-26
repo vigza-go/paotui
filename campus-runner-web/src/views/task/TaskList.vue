@@ -130,8 +130,19 @@ const loadTasks = async () => {
 
 const getUserLocation = () => {
   if (navigator.geolocation) {
+    console.log('[定位] 正在请求用户位置...')
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        console.log('[定位] 成功获取位置:', {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy,
+          altitude: position.coords.altitude,
+          altitudeAccuracy: position.coords.altitudeAccuracy,
+          heading: position.coords.heading,
+          speed: position.coords.speed,
+          timestamp: new Date(position.timestamp).toLocaleString()
+        })
         userLocation.value = {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude
@@ -139,6 +150,13 @@ const getUserLocation = () => {
         loadTasks()
       },
       (err) => {
+        console.error('[定位] 获取位置失败:', {
+          code: err.code,
+          message: err.message,
+          PERMISSION_DENIED: err.PERMISSION_DENIED,
+          POSITION_UNAVAILABLE: err.POSITION_UNAVAILABLE,
+          TIMEOUT: err.TIMEOUT
+        })
         let msg = '无法获取您的位置，已切换为按时间排序'
         if (err.code === 2) {
           msg = '定位服务不可用，请在任务详情页通过地图选点来设置您的位置'
@@ -154,6 +172,7 @@ const getUserLocation = () => {
       { enableHighAccuracy: true, timeout: 5000 }
     )
   } else {
+    console.warn('[定位] 浏览器不支持 Geolocation API')
     ElMessage.warning('您的浏览器不支持定位功能，已切换为按时间排序')
     sortBy.value = 'time'
     loadTasks()
