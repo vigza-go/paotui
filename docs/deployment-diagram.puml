@@ -1,0 +1,86 @@
+@startuml Campus_Runner_Deployment
+
+skinparam componentStyle uml2
+
+title 校园跑腿互助平台部署架构图
+
+' === 外部节点 ===
+
+node "客户端" as client {
+    component "浏览器\n(paotui.vigza.top)" as browser
+}
+
+cloud "Cloudflare" as cloudflare {
+    component "Cloudflare Tunnel" as tunnel
+}
+
+' === 服务器节点 ===
+
+node "vigza.top 服务器" as server {
+
+    component "nginx\n:80" as nginx {
+        file "paotui.conf"
+    }
+
+    folder "/opt/paotui" as app_folder {
+        folder "web" as frontend {
+            file "index.html"
+            file "assets/" as static_assets
+        }
+
+        folder "backend" as backend {
+            file "runner-api.jar\n:8080" as api_jar
+            file "runner-admin.jar\n:8081" as admin_jar
+        }
+    }
+
+    database "MariaDB\n:3306" as mariadb
+
+    database "Redis\n:6379" as redis
+
+    note bottom of server
+        OpenJDK 17 | 8GB RAM | ARMv8
+    end note
+}
+
+' === 连接关系 ===
+
+browser --> tunnel : HTTPS\n443
+tunnel --> nginx : HTTP\n:80
+nginx --> frontend : static files
+nginx --> api_jar : proxy /api/*
+nginx --> admin_jar : proxy /admin/*
+nginx --> tunnel : X-Real-IP
+
+api_jar --> mariadb : JDBC
+api_jar --> redis : Lettuce
+
+admin_jar --> mariadb : JDBC
+
+' === 端口说明 ===
+
+note bottom of nginx
+    **端口映射**
+    ┌────────┬──────────────┬─────────────────┐
+    │ 端口   │ 服务          │ 说明            │
+    ├────────┼──────────────┼─────────────────┤
+    │ 80     │ nginx        │ Web入口         │
+    │ 8080   │ runner-api   │ 用户端API       │
+    │ 8081   │ runner-admin │ 管理后台API     │
+    │ 3306   │ MariaDB      │ 数据库          │
+    │ 6379   │ Redis        │ 缓存            │
+    └────────┴──────────────┴─────────────────┘
+end note
+
+' === 访问路径 ===
+
+note as AccessPath
+    **访问路径**
+    用户 → paotui.vigza.top → Cloudflare Tunnel → nginx:80
+                            ↓
+                      /api/* → runner-api:8080
+                      /admin/* → runner-admin:8081
+                      /* → 前端静态文件
+end note
+
+@enduml

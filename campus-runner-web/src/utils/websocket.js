@@ -60,9 +60,8 @@ class ChatWebSocketService {
   getWebSocketUrl() {
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
     const host = window.location.host
-    // 后端WebSocket服务端口
-    const wsPort = 8080
-    return `${protocol}//${host.replace(/:\d+$/, '')}:${wsPort}`
+    // 使用与页面相同的协议和主机，WebSocket通过nginx代理
+    return `${protocol}//${host}`
   }
 
   /**
