@@ -97,7 +97,7 @@
         <div class="map-search">
           <el-input v-model="searchKeyword" placeholder="搜索地址" @keyup.enter="searchAddress">
             <template #append>
-              <el-button :icon="Search" @click="searchAddress" />
+              <el-button :icon="Search" @click="searchAddress(1)" />
             </template>
           </el-input>
         </div>
@@ -185,7 +185,7 @@ const currentPickerType = ref(null) // 'pickup' or 'delivery'
 const searchKeyword = ref('')
 const searchResults = ref([])
 const selectedLocation = ref(null)
-const searchPageIndex = ref(1)
+const searchPageIndex =ref(1)
 const searchPageSize = 10
 const searchTotal = ref(0)
 
@@ -315,7 +315,7 @@ const createMapInstance = () => {
   if (!container || mapInstance.value) return
 
   // 默认位置（北京大学附近作为示例）
-  const defaultCenter = [116.404, 39.915]
+  const defaultCenter = [ 110.416,25.311]
 
   mapInstance.value = new window.AMap.Map('map-container', {
     zoom: 15,
@@ -359,12 +359,12 @@ const updateMarker = (lng, lat) => {
 
 const searchAddress = (pageIndex = 1) => {
   if (!searchKeyword.value || !window.AMap) return
-
-  searchPageIndex.value = pageIndex
+  const actualPage = typeof pageIndex === 'number' ? pageIndex : 1;
+  searchPageIndex.value = actualPage
 
   const placeSearch = new window.AMap.PlaceSearch({
     pageSize: searchPageSize,
-    pageIndex: pageIndex,
+    pageIndex: actualPage,
     city: '全国'
   })
 
