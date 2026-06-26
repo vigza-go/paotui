@@ -9,6 +9,8 @@ import com.campus.runner.service.service.UserAuthService;
 import com.campus.runner.service.vo.UserAuthVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -50,6 +52,23 @@ public class AdminAuthController {
         voPage.setSize(resultPage.getSize());
         voPage.setTotal(resultPage.getTotal());
         voPage.setPages(resultPage.getPages());
+
+        // 转换记录列表
+        if (resultPage.getRecords() != null && !resultPage.getRecords().isEmpty()) {
+            List<UserAuthVO> voList = resultPage.getRecords().stream().map(auth -> {
+                UserAuthVO vo = new UserAuthVO();
+                cn.hutool.core.bean.BeanUtil.copyProperties(auth, vo);
+                // 设置状态描述
+                for (com.campus.runner.common.enums.AuthStatusEnum statusEnum : com.campus.runner.common.enums.AuthStatusEnum.values()) {
+                    if (statusEnum.getCode().equals(auth.getAuthStatus())) {
+                        vo.setAuthStatusDesc(statusEnum.getDesc());
+                        break;
+                    }
+                }
+                return vo;
+            }).collect(java.util.stream.Collectors.toList());
+            voPage.setRecords(voList);
+        }
 
         return Result.success(voPage);
     }
