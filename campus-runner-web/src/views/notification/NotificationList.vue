@@ -74,8 +74,8 @@ const handleItemClick = async (item) => {
     await markAsRead(item.id)
     item.isRead = true
   }
-  if (item.relatedId) {
-    router.push(`/task/${item.relatedId}`)
+  if (item.extraData) {
+    router.push(`/task/${item.extraData}`)
   }
 }
 
