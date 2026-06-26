@@ -226,3 +226,76 @@ UC15. 数据监控与统计
 设置“赏金”，系统给出附近类似任务赏金区间作为参考。
 点击“下一步”，进入信息预览页，确认无误后点击“发布并支付”。
 调起支付密码验证，支付成功后，显示“发布成功”提示，并自动返回首页，该任务进入“我的发布-待接单”列表。
+
+
+
+---
+@startuml Campus_Errand_Use_Case
+left to right direction
+skinparam packageStyle rectangle
+
+actor "系统用户" as User
+actor "发单用户" as Issuer
+actor "接单用户 (跑腿侠)" as Runner
+actor "平台运营者" as Admin
+
+' 角色继承
+Issuer --|> User
+Runner --|> User
+
+rectangle "校园跑腿互助平台" {
+    ' 共同用例
+    usecase "UC1 实名注册与登录" as UC1
+    usecase "UC11 管理个人订单" as UC11
+    usecase "UC12 举报与发起纠纷" as UC12
+    
+    User --> UC1
+    User --> UC11
+    User --> UC12
+
+    ' 发单专属
+    package "发单模块" {
+        usecase "UC2 创建并发布跑腿任务" as UC2
+        usecase "UC4 确认服务完成并支付" as UC4
+        usecase "UC5 评价接单者服务" as UC5
+        
+        Issuer --> UC2
+        Issuer --> UC4
+        UC4 <.. UC5 : <<extend>>
+    }
+
+    ' 接单专属
+    package "履约模块" {
+        usecase "UC6 浏览与筛选待接任务" as UC6
+        usecase "UC7 抢单与接受任务" as UC7
+        usecase "UC8 更新任务执行进度" as UC8
+        usecase "UC9 提交任务完成凭证" as UC9
+        usecase "UC10 提现收益" as UC10
+        
+        Runner --> UC6
+        Runner --> UC7
+        Runner --> UC8
+        Runner --> UC9
+        Runner --> UC10
+    }
+
+    ' 互动模块
+    usecase "UC3 与接单者沟通任务细节" as UC3
+    Issuer --> UC3
+    Runner --> UC3
+
+    ' 运营专属
+    package "后台管理" {
+        usecase "UC13 用户与内容管理" as UC13
+        usecase "UC14 订单与纠纷处理" as UC14
+        usecase "UC15 数据监控与统计" as UC15
+        
+        Admin --> UC13
+        Admin --> UC14
+        Admin --> UC15
+    }
+    
+    ' 纠纷关联
+    UC12 ..> UC14 : <<triggers>>
+}
+@enduml
