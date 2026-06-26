@@ -413,6 +413,34 @@ remotePort = 6000
 
 ---
 
+## 第二十九轮更新 (2026-06-26) - 阿里云短信服务启用
+
+### 配置变更
+- **provider**: `console` → `aliyun`
+- **AccessKey ID**: `LTAI5t9qUJY8KfH2KRLW8nnh` (已硬编码)
+- **AccessKey Secret**: `01jkCes92M162rn7JXuimhAmjjthyv` (已硬编码)
+- **sign-name / template-code**: 通过环境变量配置
+
+### 提测须知
+短信服务已启用，用户注册时将发送真实验证码短信。
+需在阿里云控制台配置：
+1. SMS签名名称 (`ALIYUN_SMS_SIGN_NAME`)
+2. SMS模板CODE (`ALIYUN_SMS_TEMPLATE_CODE`)
+
+### 文档更新
+- 新增 `docs/diagrams/` 目录，包含21个PlantUML图表
+  - 类图(8): 业务层和实体层完整建模
+  - 时序图(5): 核心流程交互
+  - 状态图(3): 订单/钱包/认证状态流转
+
+### Git提交
+```
+300d4d7 feat: 启用阿里云短信服务并配置AccessKey
+78fa9e2 docs: 添加架构设计文档 (PlantUML图表)
+```
+
+---
+
 ## 待完成工作
 
 | 序号 | 任务 | 优先级 |
