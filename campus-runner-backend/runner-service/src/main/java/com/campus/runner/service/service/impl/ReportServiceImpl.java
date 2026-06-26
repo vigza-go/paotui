@@ -41,6 +41,11 @@ public class ReportServiceImpl extends ServiceImpl<ReportAppealMapper, ReportApp
         report.setReporterId(userId);
         report.setStatus(0); // 待处理
 
+        // 空字符串转为 null，避免插入时报错
+        if (StrUtil.isBlank(report.getReason())) {
+            report.setReason(null);
+        }
+
         if (dto.getImages() != null && !dto.getImages().isEmpty()) {
             report.setImages(JSONUtil.toJsonStr(dto.getImages()));
         }
