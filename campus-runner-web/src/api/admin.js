@@ -183,7 +183,7 @@ export function handleReport(id, result) {
   return adminRequest({
     url: `/report/${id}/handle`,
     method: 'post',
-    data: { result }
+    params: { result }
   })
 }
 
@@ -191,7 +191,7 @@ export function rejectReport(id, result) {
   return adminRequest({
     url: `/report/${id}/reject`,
     method: 'post',
-    data: { result }
+    params: { result }
   })
 }
 
