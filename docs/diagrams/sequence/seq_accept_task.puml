@@ -1,0 +1,52 @@
+@startuml seq_accept_task
+' 抢单接单顺序图
+
+title 抢单接单顺序图
+
+actor 跑腿侠 as runner
+participant "TaskController" as controller
+participant "TaskOrderService" as service
+participant "MySQL" as mysql
+participant "NotificationService" as notify
+
+runner -> controller : acceptTask(taskId)
+activate controller
+controller -> service : acceptTask(taskId, userId)
+activate service
+
+service -> mysql : SELECT ... FOR UPDATE (锁定订单行)
+activate mysql
+mysql --> service : TaskOrder
+deactivate mysql
+
+service -> service : 校验用户资格(信用分/账号状态/进行中订单数)
+service -> service : 校验订单状态(status == 0)
+
+service -> mysql : UPDATE task_order (设置runnerId, status=1)
+activate mysql
+mysql --> service : 1
+deactivate mysql
+
+service -> notify : sendNotification(publisherId, "订单已被接单")
+activate notify
+notify -> mysql : INSERT user_notification
+activate mysql
+mysql --> notify : OK
+deactivate mysql
+notify --> service : OK
+deactivate notify
+
+service --> controller : OK
+deactivate service
+controller --> runner : Result<Void>
+deactivate controller
+
+note right of mysql::SELECT
+  SELECT ... FOR UPDATE
+  使用悲观锁防止并发抢单
+end note
+
+note right of service::acceptTask
+  status!=0时抛出"订单已被接单"异常
+end note
+@enduml

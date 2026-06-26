@@ -1,0 +1,69 @@
+@startuml business_wallet
+' 钱包业务类图
+
+package "控制层" {
+  class WalletController {
+    + getWalletInfo(): Result<WalletVO>
+    + getTransactionList(pageNum: Integer, pageSize: Integer): Result<Page<TransactionVO>>
+    + withdraw(WithdrawDTO): Result<Void>
+    + rechargeCallback(params: Map): Result<Void>
+  }
+
+  class PaymentController {
+    + createPayOrder(orderId: String): Result<String>
+    + queryPayStatus(orderId: String): Result<Boolean>
+    + payCallback(params: Map): Result<Void>
+  }
+}
+
+package "DTO/VO" {
+  class WithdrawDTO {
+    - amount: BigDecimal
+    - way: String
+  }
+
+  class TransactionVO {
+    - id: Long
+    - transNo: String
+    - type: Integer
+    - typeDesc: String
+    - amount: BigDecimal
+    - status: Integer
+    - createTime: String
+  }
+}
+
+package "服务层" {
+  interface WalletService {
+    + getWalletInfo(userId: Long): WalletVO
+    + recharge(userId: Long, amount: BigDecimal, orderId: String): void
+    + withdraw(userId: Long, amount: BigDecimal, way: String): void
+    + freeze(userId: Long, amount: BigDecimal): void
+    + unfreeze(userId: Long, amount: BigDecimal): void
+    + deduct(userId: Long, amount: BigDecimal, orderId: String, desc: String): void
+    + income(userId: Long, amount: BigDecimal, orderId: String, desc: String): void
+  }
+
+  class WalletServiceImpl {
+    - walletMapper: WalletMapper
+    - transactionRecordMapper: TransactionRecordMapper
+    + getWalletInfo(userId: Long): WalletVO
+    + recharge(userId: Long, amount: BigDecimal, orderId: String): void
+    + withdraw(userId: Long, amount: BigDecimal, way: String): void
+    + freeze(userId: Long, amount: BigDecimal): void
+    + unfreeze(userId: Long, amount: BigDecimal): void
+    + deduct(userId: Long, amount: BigDecimal, orderId: String, desc: String): void
+    + income(userId: Long, amount: BigDecimal, orderId: String, desc: String): void
+  }
+}
+
+package "数据层" {
+  class WalletMapper
+  class TransactionRecordMapper
+}
+
+WalletController ..> WalletService
+PaymentController ..> WalletService
+WalletServiceImpl ..> WalletMapper
+WalletServiceImpl ..> TransactionRecordMapper
+@enduml

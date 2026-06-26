@@ -1,0 +1,35 @@
+@startuml entity_report_appeal
+' 举报申诉实体类图
+
+package "实体层" {
+  class ReportAppeal {
+    - id: Long {id: PK}
+    - reportNo: String {unique, not null}
+    - type: Integer {not null}
+    - orderId: Long {id: FK}
+    - reporterId: Long {id: FK, not null}
+    - reportedId: Long {id: FK}
+    - reason: String {not null}
+    - description: Text
+    - images: String {length=1000}
+    - status: Integer {not null, default=0}
+    - handlerId: Long {id: FK}
+    - handleResult: Text
+    - handleTime: LocalDateTime
+    - createTime: LocalDateTime {not null}
+    - updateTime: LocalDateTime {not null}
+  }
+}
+
+User "1" -- "N" ReportAppeal : 发起举报
+User "1" -- "N" ReportAppeal : 被举报
+TaskOrder "1" -- "N" ReportAppeal : 订单申诉
+
+note right of ReportAppeal::type
+  1=举报用户 2=举报任务 3=订单申诉
+end note
+
+note right of ReportAppeal::status
+  0=待处理 1=处理中 2=已处理 3=已驳回
+end note
+@enduml

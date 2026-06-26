@@ -1,0 +1,37 @@
+@startuml entity_notification_chat
+' 通知聊天实体类图
+
+package "实体层" {
+  class UserNotification {
+    - id: Long {id: PK}
+    - userId: Long {id: FK, not null}
+    - type: Integer {not null}
+    - title: String {not null}
+    - content: String {length=512}
+    - extraData: String
+    - isRead: Integer {default=0}
+    - createTime: LocalDateTime {not null}
+  }
+
+  class ChatMessage {
+    - id: Long {id: PK}
+    - orderId: Long {id: FK, not null}
+    - senderId: Long {id: FK, not null}
+    - messageType: Integer {not null}
+    - content: Text
+    - createTime: LocalDateTime {not null}
+  }
+}
+
+User "1" -- "N" UserNotification : 通知
+TaskOrder "1" -- "N" ChatMessage : 订单会话
+User "1" -- "N" ChatMessage : 发送消息
+
+note right of UserNotification::type
+  1=系统通知 2=订单提醒 3=评价通知 4=提现通知
+end note
+
+note right of ChatMessage::messageType
+  1=文本 2=图片
+end note
+@enduml

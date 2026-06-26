@@ -1,0 +1,77 @@
+@startuml seq_report
+' 举报申诉顺序图
+
+title 举报申诉顺序图
+
+actor 用户 as user
+participant "ReportController" as controller
+participant "ReportService" as service
+participant "MySQL" as mysql
+participant "AdminReportController" as admin
+participant "NotificationService" as notify
+
+user -> controller : createReport(dto)
+activate controller
+controller -> service : createReport(dto, userId)
+activate service
+
+service -> service : 校验不能举报自己
+service -> service : 敏感词检查
+
+service -> mysql : INSERT report_appeal (status=0)
+activate mysql
+mysql --> service : reportId
+deactivate mysql
+
+service --> controller : OK
+deactivate service
+controller --> user : Result<Void>
+deactivate controller
+
+== 运营者处理举报 ==
+
+admin -> admin : 查询待处理举报列表
+admin -> admin : handle(id, result) 或 reject(id, result)
+
+alt 处理通过
+    admin -> mysql : UPDATE report_appeal (status=2, handleResult)
+    activate mysql
+    mysql --> admin : OK
+    deactivate mysql
+
+    admin -> mysql : 扣除被举报人信用分10分
+    activate mysql
+    mysql --> admin : OK
+    deactivate mysql
+
+    admin -> admin : 严重违规(信用分<40)累计3次则封号
+
+    admin -> notify : sendNotification(reporterId, "您的举报已被处理")
+    activate notify
+    notify -> mysql : INSERT user_notification
+    activate mysql
+    mysql --> notify : OK
+    deactivate mysql
+    notify --> admin : OK
+    deactivate notify
+
+else 处理驳回
+    admin -> mysql : UPDATE report_appeal (status=3, handleResult)
+    activate mysql
+    mysql --> admin : OK
+    deactivate mysql
+
+    admin -> notify : sendNotification(reporterId, "您的举报已被驳回")
+    activate notify
+    notify -> mysql : INSERT user_notification
+    activate mysql
+    mysql --> notify : OK
+    deactivate mysql
+    notify --> admin : OK
+    deactivate notify
+end
+
+note right of admin::handle
+  status: 0=待处理 1=处理中 2=已处理 3=已驳回
+end note
+@enduml

@@ -1,0 +1,41 @@
+@startuml seq_login
+' 登录模块顺序图
+
+title 登录模块顺序图
+
+actor 用户 as user
+participant "AuthController" as controller
+participant "UserService" as service
+participant "JwtUtils" as jwt
+participant "Redis" as redis
+
+user -> controller : login(loginDTO)
+activate controller
+controller -> service : login(loginDTO)
+activate service
+
+alt loginType == "password"
+    service -> service : 根据手机号查询用户
+    service -> service : BCrypt密码验证
+else loginType == "code"
+    service -> service : 校验短信验证码
+end
+
+service -> jwt : generateToken(userId, phone, userType)
+activate jwt
+jwt -> redis : cacheUserToken(userId, token)
+activate redis
+redis --> redis : OK
+deactivate redis
+jwt --> service : token
+deactivate jwt
+
+service --> controller : loginVO
+deactivate service
+controller --> user : Result<LoginVO>
+deactivate controller
+
+note right of jwt::generateToken
+  生成JWT Token，有效期7天
+end note
+@enduml

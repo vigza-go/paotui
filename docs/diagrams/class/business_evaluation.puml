@@ -1,0 +1,62 @@
+@startuml business_evaluation
+' 评价业务类图
+
+package "控制层" {
+  class EvaluationController {
+    + submitEvaluation(EvaluationDTO): Result<Void>
+    + getOrderEvaluation(orderId: Long): Result<EvaluationVO>
+    + getMyEvaluations(pageNum: Integer, pageSize: Integer): Result<Page<EvaluationVO>>
+  }
+}
+
+package "DTO/VO" {
+  class EvaluationDTO {
+    - orderId: Long
+    - evaluatedId: Long
+    - score: Integer
+    - attitudeScore: Integer
+    - speedScore: Integer
+    - content: String
+  }
+
+  class EvaluationVO {
+    - id: Long
+    - orderId: Long
+    - evaluatorId: Long
+    - evaluatorName: String
+    - evaluatedId: Long
+    - evaluatedName: String
+    - rating: Integer
+    - attitudeScore: Integer
+    - speedScore: Integer
+    - content: String
+    - createTime: String
+  }
+}
+
+package "服务层" {
+  interface EvaluationService {
+    + submitEvaluation(EvaluationDTO, userId: Long): void
+    + getOrderEvaluation(orderId: Long): EvaluationVO
+    + getMyEvaluations(userId: Long, pageNum: Integer, pageSize: Integer): Page<EvaluationVO>
+  }
+
+  class EvaluationServiceImpl {
+    - evaluationMapper: EvaluationMapper
+    - userMapper: UserMapper
+    - taskOrderMapper: TaskOrderMapper
+    - notificationService: NotificationService
+    + submitEvaluation(EvaluationDTO, userId: Long): void
+    + getOrderEvaluation(orderId: Long): EvaluationVO
+    + getMyEvaluations(userId: Long, pageNum: Integer, pageSize: Integer): Page<EvaluationVO>
+  }
+}
+
+package "数据层" {
+  class EvaluationMapper
+}
+
+EvaluationController ..> EvaluationService
+EvaluationServiceImpl ..> EvaluationMapper
+EvaluationServiceImpl ..> NotificationService
+@enduml

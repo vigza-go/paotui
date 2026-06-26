@@ -1,0 +1,73 @@
+@startuml entity_user_auth
+' 用户与认证实体类图
+
+package "实体层" {
+  class User {
+    - id: Long {id: PK}
+    - userNo: String {unique, not null}
+    - realName: String
+    - nickname: String {not null}
+    - avatar: String
+    - phone: String {unique}
+    - password: String {not null}
+    - email: String
+    - userType: Integer {not null, default=1}
+    - gender: Integer
+    - authStatus: Integer {not null, default=0}
+    - creditScore: Integer {default=100}
+    - creditLevel: Integer {default=1}
+    - status: Integer {not null, default=1}
+    - wechatOpenid: String
+    - wechatUnionid: String
+    - lastLoginTime: LocalDateTime
+    - lastLoginIp: String
+    - createTime: LocalDateTime {not null}
+    - updateTime: LocalDateTime {not null}
+    - deleted: Integer {not null, default=0}
+  }
+
+  class UserAuth {
+    - id: Long {id: PK}
+    - userId: Long {id: FK}
+    - userNo: String {not null}
+    - realName: String {not null}
+    - idCard: String
+    - college: String
+    - major: String
+    - grade: String
+    - className: String
+    - eduEmail: String
+    - idCardFront: String
+    - idCardBack: String
+    - studentCard: String
+    - authStatus: Integer {not null, default=0}
+    - rejectReason: String
+    - auditorId: Long
+    - auditTime: LocalDateTime
+    - createTime: LocalDateTime {not null}
+    - updateTime: LocalDateTime {not null}
+  }
+
+  class UserAddress {
+    - id: Long {id: PK}
+    - userId: Long {id: FK}
+    - address: String {not null}
+    - latitude: BigDecimal
+    - longitude: BigDecimal
+    - isDefault: Integer {default=0}
+    - label: String
+    - createTime: LocalDateTime {not null}
+  }
+}
+
+User "1" -- "1" UserAuth : 身份认证
+User "1" -- "N" UserAddress : 常用地址
+
+note right of User::authStatus
+  0=未认证 1=认证中 2=已认证 3=认证失败
+end note
+
+note right of User::userType
+  1=学生 2=教职工
+end note
+@enduml

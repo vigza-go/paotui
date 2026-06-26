@@ -1,0 +1,40 @@
+@startuml entity_wallet_transaction
+' 钱包交易实体类图
+
+package "实体层" {
+  class Wallet {
+    - id: Long {id: PK}
+    - userId: Long {id: FK, unique, not null}
+    - balance: BigDecimal {not null, default=0}
+    - frozenAmount: BigDecimal {not null, default=0}
+    - totalIncome: BigDecimal {default=0}
+    - totalExpense: BigDecimal {default=0}
+    - updateTime: LocalDateTime {not null}
+  }
+
+  class TransactionRecord {
+    - id: Long {id: PK}
+    - transNo: String {unique, not null}
+    - userId: Long {id: FK, not null}
+    - orderId: Long {id: FK}
+    - type: Integer {not null}
+    - amount: BigDecimal {not null}
+    - status: Integer {not null}
+    - paymentMethod: String
+    - description: String
+    - createTime: LocalDateTime {not null}
+  }
+}
+
+User "1" -- "1" Wallet : 钱包
+User "1" -- "N" TransactionRecord : 交易记录
+TaskOrder "1" -- "N" TransactionRecord : 关联订单
+
+note right of TransactionRecord::type
+  1=充值 2=支付 3=收入 4=提现
+end note
+
+note right of TransactionRecord::status
+  0=待支付 1=成功 2=失败 3=已退款
+end note
+@enduml

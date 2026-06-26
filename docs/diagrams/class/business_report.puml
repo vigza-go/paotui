@@ -1,0 +1,48 @@
+@startuml business_report
+' 举报业务类图
+
+package "控制层" {
+  class ReportController {
+    + createReport(ReportCreateDTO): Result<Void>
+  }
+
+  class AdminReportController {
+    + list(type: Integer, status: Integer, pageNum: Integer, pageSize: Integer): Result<PageResult>
+    + handle(id: Long, result: String): Result<Void>
+    + reject(id: Long, result: String): Result<Void>
+  }
+}
+
+package "DTO" {
+  class ReportCreateDTO {
+    - orderId: Long
+    - reportedId: Long
+    - type: Integer
+    - reason: String
+    - description: String
+    - images: List<String>
+  }
+}
+
+package "服务层" {
+  interface ReportService {
+    + createReport(ReportCreateDTO, userId: Long): void
+  }
+
+  class ReportServiceImpl {
+    - reportAppealMapper: ReportAppealMapper
+    - sensitiveWordService: SensitiveWordService
+    + createReport(ReportCreateDTO, userId: Long): void
+  }
+}
+
+package "数据层" {
+  class ReportAppealMapper
+}
+
+ReportController ..> ReportService
+AdminReportController ..> ReportService
+AdminReportController ..> NotificationService
+AdminReportController ..> UserMapper
+ReportServiceImpl ..> ReportAppealMapper
+@enduml

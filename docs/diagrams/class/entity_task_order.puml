@@ -1,0 +1,56 @@
+@startuml entity_task_order
+' 任务订单实体类图
+
+package "实体层" {
+  class TaskOrder {
+    - id: Long {id: PK}
+    - orderNo: String {unique, not null}
+    - publisherId: Long {id: FK, not null}
+    - runnerId: Long {id: FK}
+    - categoryId: Long {id: FK}
+    - status: Integer {not null, default=0}
+    - title: String {not null}
+    - description: Text
+    - itemName: String
+    - remark: String
+    - pickupAddress: String {not null}
+    - pickupPhone: String {not null}
+    - pickupLatitude: BigDecimal
+    - pickupLongitude: BigDecimal
+    - pickupCode: String
+    - deliveryAddress: String {not null}
+    - deliveryPhone: String {not null}
+    - deliveryLatitude: BigDecimal
+    - deliveryLongitude: BigDecimal
+    - expectTime: LocalDateTime
+    - reward: BigDecimal {not null}
+    - platformFee: BigDecimal
+    - actualAmount: BigDecimal
+    - pickupTime: LocalDateTime
+    - deliveryTime: LocalDateTime
+    - completeTime: LocalDateTime
+    - pickupImage: String
+    - deliveryImage: String
+    - cancelReason: String
+    - cancelBy: Long
+    - cancelTime: LocalDateTime
+    - createTime: LocalDateTime {not null}
+    - updateTime: LocalDateTime {not null}
+  }
+
+  class TaskCategory {
+    - id: Long {id: PK}
+    - name: String {not null}
+    - icon: String
+    - description: String
+    - sortOrder: Integer {default=0}
+    - status: Integer {default=1}
+  }
+}
+
+TaskCategory "1" -- "N" TaskOrder : 分类
+
+note right of TaskOrder::status
+  0=待接单 1=已接单 2=执行中 3=待确认 4=已完成 5=已取消 6=申诉中
+end note
+@enduml

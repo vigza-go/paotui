@@ -1,0 +1,101 @@
+@startuml business_auth
+' 用户认证业务类图
+
+package "控制层" {
+  class AuthController {
+    + login(LoginDTO): Result<LoginVO>
+    + register(RegisterDTO): Result<Void>
+    + sendSmsCode(phone: String): Result<Void>
+    + wechatLogin(code: String): Result<LoginVO>
+    + logout(): Result<Void>
+  }
+}
+
+package "DTO/VO" {
+  class LoginDTO {
+    - phone: String
+    - password: String
+    - code: String
+    - loginType: String
+    - wechatCode: String
+  }
+
+  class RegisterDTO {
+    - phone: String
+    - password: String
+    - code: String
+    - userNo: String
+    - realName: String
+    - userType: Integer
+  }
+
+  class LoginVO {
+    - token: String
+    - userId: Long
+    - nickname: String
+    - avatar: String
+    - phone: String
+    - authStatus: Integer
+  }
+}
+
+package "服务层" {
+  interface UserService {
+    + login(LoginDTO): LoginVO
+    + register(RegisterDTO): void
+    + sendSmsCode(phone: String): void
+    + loginByWechat(code: String): LoginVO
+  }
+
+  class UserServiceImpl {
+    - userMapper: UserMapper
+    - smsUtils: SmsUtils
+    - jwtUtils: JwtUtils
+    - wechatService: WechatService
+    + login(LoginDTO): LoginVO
+    + register(RegisterDTO): void
+    + sendSmsCode(phone: String): void
+    + loginByWechat(code: String): LoginVO
+  }
+
+  interface UserAuthService {
+    + applyAuth(UserAuthApplyDTO, userId): void
+    + auditAuth(id: Long, pass: boolean, reason: String): void
+  }
+
+  class UserAuthServiceImpl {
+    - userAuthMapper: UserAuthMapper
+    - userMapper: UserMapper
+    - notificationService: NotificationService
+    + applyAuth(UserAuthApplyDTO, userId): void
+    + auditAuth(id: Long, pass: boolean, reason: String): void
+  }
+}
+
+package "工具层" {
+  class JwtUtils {
+    + generateToken(userId: Long, phone: String, userType: Integer): String
+    + validateToken(token: String): boolean
+    + getUserId(token: String): Long
+  }
+
+  class SmsUtils {
+    + sendCode(phone: String): void
+    + verifyCode(phone: String, code: String): boolean
+  }
+}
+
+package "数据层" {
+  class UserMapper
+  class UserAuthMapper
+}
+
+AuthController ..> UserService
+AuthController ..> UserAuthService
+UserServiceImpl ..> UserMapper
+UserServiceImpl ..> JwtUtils
+UserServiceImpl ..> SmsUtils
+UserServiceImpl ..> WechatService
+UserAuthServiceImpl ..> UserAuthMapper
+UserAuthServiceImpl ..> NotificationService
+@enduml

@@ -1,0 +1,78 @@
+@startuml business_chat
+' 即时通讯业务类图
+
+package "WebSocket处理层" {
+  class ChatWebSocketHandler {
+    - userSessions: Map<Long, Session>
+    - sessionUserMap: Map<String, Long>
+    - userSubscriptions: Map<Long, Set<Long>>
+    + onOpen(session: Session, token: String): void
+    + onMessage(payload: String, session: Session): void
+    + onClose(session: Session): void
+    + onError(session: Session, error: Throwable): void
+    + handleSubscribeSession(userId: Long, chatSessionId: Long): void
+    + handleChatMessage(senderId: Long, message: WebSocketMessage): void
+    + sendToUser(userId: Long, type: String, info: String, data: Object): void
+    + static broadcastToSession(chatSessionId: Long, data: Object): void
+  }
+
+  class WebSocketMessage {
+    - type: String
+    - info: String
+    - sessionId: Long
+    - content: String
+    - messageType: Integer
+    - data: Object
+  }
+
+  class ChatMessageContent {
+    - sessionId: Long
+    - senderId: Long
+    - content: String
+    - type: Integer
+    - mediaUrl: String
+    - timestamp: Long
+  }
+}
+
+package "控制层" {
+  class ChatController {
+    + getHistoryMessages(orderId: Long, pageNum: Integer, pageSize: Integer): Result<Page<ChatMessageVO>>
+  }
+}
+
+package "DTO/VO" {
+  class ChatMessageVO {
+    - id: Long
+    - orderId: Long
+    - senderId: Long
+    - senderName: String
+    - senderAvatar: String
+    - messageType: Integer
+    - content: String
+    - createTime: String
+  }
+}
+
+package "服务层" {
+  interface ChatService {
+    + getHistoryMessages(orderId: Long, pageNum: Integer, pageSize: Integer): Page<ChatMessageVO>
+    + saveMessage(orderId: Long, senderId: Long, messageType: Integer, content: String): void
+  }
+
+  class ChatServiceImpl {
+    - chatMessageMapper: ChatMessageMapper
+    - taskOrderMapper: TaskOrderMapper
+    + getHistoryMessages(orderId: Long, pageNum: Integer, pageSize: Integer): Page<ChatMessageVO>
+    + saveMessage(orderId: Long, senderId: Long, messageType: Integer, content: String): void
+  }
+}
+
+package "数据层" {
+  class ChatMessageMapper
+}
+
+ChatWebSocketHandler ..> ChatService
+ChatServiceImpl ..> ChatMessageMapper
+ChatController ..> ChatService
+@enduml

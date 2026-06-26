@@ -1,0 +1,76 @@
+@startuml seq_confirm_pay
+' 确认收货与支付顺序图
+
+title 确认收货与支付顺序图
+
+actor 发布者 as publisher
+participant "TaskController" as controller
+participant "TaskOrderService" as service
+participant "WalletService" as wallet
+participant "MySQL" as mysql
+participant "NotificationService" as notify
+
+publisher -> controller : confirmTask(taskId)
+activate controller
+controller -> service : confirmTask(taskId, userId)
+activate service
+
+service -> mysql : SELECT task_order
+activate mysql
+mysql --> service : TaskOrder
+deactivate mysql
+
+service -> service : 校验状态(status == 3)
+service -> service : 校验是否为发布者
+
+service -> wallet : unfreeze(publisherId, reward)
+activate wallet
+wallet -> mysql : 解冻钱包余额
+activate mysql
+mysql --> wallet : OK
+deactivate mysql
+wallet --> service : OK
+deactivate wallet
+
+service -> wallet : deduct(publisherId, reward, orderId, "任务完成扣款")
+activate wallet
+wallet -> mysql : 扣除冻结余额
+activate mysql
+mysql --> wallet : OK
+deactivate mysql
+wallet --> service : OK
+deactivate wallet
+
+service -> wallet : income(runnerId, actualAmount, orderId, "任务完成收入")
+activate wallet
+wallet -> mysql : 增加接单人余额
+activate mysql
+mysql --> wallet : OK
+deactivate mysql
+wallet --> service : OK
+deactivate wallet
+
+service -> mysql : UPDATE task_order (status=4, completeTime=NOW())
+activate mysql
+mysql --> service : OK
+deactivate mysql
+
+service -> notify : sendNotification(runnerId, "订单已完成，获得收入")
+activate notify
+notify -> mysql : INSERT user_notification
+activate mysql
+mysql --> notify : OK
+deactivate mysql
+notify --> service : OK
+deactivate notify
+
+service --> controller : OK
+deactivate service
+controller --> publisher : Result<Void>
+deactivate controller
+
+note right
+  actualAmount = reward - platformFee(5%)
+  超时24小时未确认则系统自动确认
+end note
+@enduml

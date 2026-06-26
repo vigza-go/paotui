@@ -1,0 +1,41 @@
+@startuml seq_publish_task
+' 发布任务顺序图
+
+title 发布任务顺序图
+
+actor 发单用户 as publisher
+participant "TaskController" as controller
+participant "TaskOrderService" as service
+participant "WalletService" as wallet
+participant "MySQL" as mysql
+
+publisher -> controller : createTask(taskCreateDTO)
+activate controller
+controller -> service : createTask(dto, userId)
+activate service
+
+service -> service : 敏感词检查
+service -> wallet : freeze(userId, reward)
+activate wallet
+wallet -> mysql : 冻结钱包余额
+activate mysql
+mysql --> wallet : OK
+deactivate mysql
+wallet --> service : OK
+deactivate wallet
+
+service -> mysql : INSERT task_order
+activate mysql
+mysql --> service : orderId
+deactivate mysql
+
+service -> controller : orderId
+deactivate service
+controller --> publisher : Result<Long>
+deactivate controller
+
+note right
+  赏金冻结至平台担保账户
+  订单状态: 待接单(0)
+end note
+@enduml

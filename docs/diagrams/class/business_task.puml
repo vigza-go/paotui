@@ -1,0 +1,112 @@
+@startuml business_task
+' 任务订单业务类图
+
+package "控制层" {
+  class TaskController {
+    + createTask(TaskCreateDTO): Result<Long>
+    + cancelTask(taskId: Long, reason: String): Result<Void>
+    + acceptTask(taskId: Long): Result<Void>
+    + cancelAccept(taskId: Long): Result<Void>
+    + pickupTask(taskId: Long, image: String): Result<Void>
+    + completeTask(taskId: Long, image: String): Result<Void>
+    + confirmTask(taskId: Long): Result<Void>
+    + getTaskList(TaskQueryDTO): Result<Page<TaskListVO>>
+    + getTaskDetail(taskId: Long): Result<TaskDetailVO>
+    + getMyPublishedTasks(userId: Long, status: Integer, pageNum: Integer, pageSize: Integer): Result<Page<TaskListVO>>
+    + getMyAcceptedTasks(userId: Long, status: Integer, pageNum: Integer, pageSize: Integer): Result<Page<TaskListVO>>
+  }
+}
+
+package "DTO/VO" {
+  class TaskCreateDTO {
+    - categoryId: Long
+    - title: String
+    - description: String
+    - pickupAddress: String
+    - pickupPhone: String
+    - deliveryAddress: String
+    - deliveryPhone: String
+    - expectTime: LocalDateTime
+    - reward: BigDecimal
+    - remark: String
+  }
+
+  class TaskQueryDTO {
+    - categoryId: Long
+    - status: Integer
+    - sortBy: String
+    - sortOrder: String
+    - latitude: BigDecimal
+    - longitude: BigDecimal
+    - pageNum: Integer
+    - pageSize: Integer
+  }
+
+  class TaskDetailVO {
+    - id: Long
+    - orderNo: String
+    - status: Integer
+    - statusDesc: String
+    - publisher: UserSimpleVO
+    - runner: UserSimpleVO
+  }
+
+  class TaskListVO {
+    - id: Long
+    - title: String
+    - categoryName: String
+    - reward: BigDecimal
+    - distance: BigDecimal
+    - statusDesc: String
+    - createTime: String
+  }
+}
+
+package "服务层" {
+  interface TaskOrderService {
+    + createTask(TaskCreateDTO, userId: Long): Long
+    + cancelTask(taskId: Long, userId: Long, reason: String): void
+    + acceptTask(taskId: Long, userId: Long): void
+    + cancelAccept(taskId: Long, userId: Long): void
+    + pickupTask(taskId: Long, userId: Long, image: String): void
+    + completeTask(taskId: Long, userId: Long, image: String): void
+    + confirmTask(taskId: Long, userId: Long): void
+    + queryTaskList(TaskQueryDTO): Page<TaskListVO>
+    + getTaskDetail(taskId: Long): TaskDetailVO
+  }
+
+  class TaskOrderServiceImpl {
+    - taskOrderMapper: TaskOrderMapper
+    - userMapper: UserMapper
+    - categoryMapper: TaskCategoryMapper
+    - walletService: WalletService
+    - notificationService: NotificationService
+    - sensitiveWordService: SensitiveWordService
+    + createTask(TaskCreateDTO, userId: Long): Long
+    + cancelTask(taskId: Long, userId: Long, reason: String): void
+    + acceptTask(taskId: Long, userId: Long): void
+    + cancelAccept(taskId: Long, userId: Long): void
+    + pickupTask(taskId: Long, userId: Long, image: String): void
+    + completeTask(taskId: Long, userId: Long, image: String): void
+    + confirmTask(taskId: Long, userId: Long): void
+    + queryTaskList(TaskQueryDTO): Page<TaskListVO>
+    + getTaskDetail(taskId: Long): TaskDetailVO
+  }
+
+  class OrderTaskScheduler {
+    + autoConfirmOrder(): void
+    + cancelTimeoutOrder(): void
+    + pushTaskReminders(): void
+  }
+}
+
+package "数据层" {
+  class TaskOrderMapper
+  class TaskCategoryMapper
+}
+
+TaskController ..> TaskOrderService
+TaskOrderServiceImpl ..> TaskOrderMapper
+TaskOrderServiceImpl ..> WalletService
+TaskOrderServiceImpl ..> NotificationService
+@enduml

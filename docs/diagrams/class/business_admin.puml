@@ -1,0 +1,65 @@
+@startuml business_admin
+' 后台管理业务类图
+
+package "控制层" {
+  class AdminAuthController {
+    + listAuthApplications(status: Integer, pageNum: Integer, pageSize: Integer): Result<Page<UserAuthVO>>
+    + getAuthDetail(id: Long): Result<UserAuthVO>
+    + auditAuth(id: Long, pass: boolean, rejectReason: String): Result<Void>
+    + getPendingCount(): Result<Long>
+  }
+
+  class AdminUserController {
+    + listUsers(pageNum: Integer, pageSize: Integer, status: Integer): Result<PageResult>
+    + getUserDetail(id: Long): Result<UserVO>
+    + updateUserStatus(id: Long, status: Integer): Result<Void>
+  }
+
+  class AdminReportController {
+    + list(type: Integer, status: Integer, pageNum: Integer, pageSize: Integer): Result<PageResult>
+    + handle(id: Long, result: String): Result<Void>
+    + reject(id: Long, result: String): Result<Void>
+  }
+
+  class AdminOrderController {
+    + listOrders(params: Map, pageNum: Integer, pageSize: Integer): Result<PageResult>
+    + getOrderDetail(id: Long): Result<TaskDetailVO>
+  }
+
+  class DashboardController {
+    + getStatistics(): Result<DashboardVO>
+    + getRecentOrders(limit: Integer): Result<List<TaskOrder>>
+  }
+}
+
+package "VO" {
+  class UserAuthVO {
+    - id: Long
+    - userId: Long
+    - userNo: String
+    - realName: String
+    - authStatus: Integer
+    - authStatusDesc: String
+    - createTime: String
+  }
+
+  class DashboardVO {
+    - totalUsers: Long
+    - totalOrders: Long
+    - totalAmount: BigDecimal
+    - todayOrders: Long
+    - pendingAuthCount: Long
+    - pendingReportCount: Long
+  }
+}
+
+AdminAuthController ..> UserAuthService
+AdminUserController ..> UserService
+AdminReportController ..> ReportService
+AdminReportController ..> NotificationService
+AdminReportController ..> UserMapper
+AdminOrderController ..> TaskOrderService
+DashboardController ..> UserMapper
+DashboardController ..> TaskOrderMapper
+DashboardController ..> WalletMapper
+@enduml
