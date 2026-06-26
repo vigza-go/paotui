@@ -173,7 +173,11 @@ public class TaskOrderServiceImpl extends ServiceImpl<TaskOrderMapper, TaskOrder
             throw new BusinessException("进行中的订单已达上限，请先完成现有订单");
         }
 
-        TaskOrder order = getById(taskId);
+        // 使用悲观锁锁定订单行，防止并发抢单
+        TaskOrder order = lambdaQuery()
+                .eq(TaskOrder::getId, taskId)
+                .last("FOR UPDATE")
+                .one();
 
         if (order == null) {
             throw OrderException.notFound();
