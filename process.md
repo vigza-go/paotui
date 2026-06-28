@@ -3,6 +3,13 @@
 ## 项目概述
 本项目是一个服务于本校师生的校园跑腿互助平台，集任务发布、接单执行、即时沟通、担保支付与信用评价于一体。
 
+## 团队成员与分工
+
+| 角色 | 姓名 | 主要职责 | 提交数 |
+|------|------|---------|--------|
+| 后端开发 | 曹轩伟 (caoxuanwei) | 数据库设计、Spring Boot API、钱包支付核心、WebSocket即时通讯、Docker部署 | 64 |
+| 前端开发 | 张国立 (zhangguoyu) | Vue 3全部页面、用户端UI、后管UI、接口对接、前端样式与交互 | 46 |
+
 ## 技术栈选型
 - **后端**: Spring Boot 3.x + MyBatis Plus + MySQL 8.0 + Redis + WebSocket
 - **前端**: Vue 3 + Element Plus + Vite + Pinia
